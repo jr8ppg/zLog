@@ -234,6 +234,7 @@ begin
    labelMemScan.Caption := '';
    labelScanMemchNo.Caption := '';
    buttonImportAuto.Down := True;
+   timerRigUpdate.Interval := dmZLogGlobal.Settings._rigupdate_interval;
 end;
 
 procedure TRigControl.FormDestroy(Sender: TObject);
