@@ -454,15 +454,15 @@ end;
 
 procedure TRig.UpdateStatus;
 begin
-   if Assigned(FOnUpdateStatus) then begin
-      FOnUpdateStatus(Self, _rignumber,
-                      _currentvfo,
-                      _freqoffset + _currentfreq[0],
-                      _freqoffset + _currentfreq[1],
-                      _freqoffset + _currentfreq[_currentvfo],
-                      _currentband,
-                      _currentmode);
-   end;
+//   if Assigned(FOnUpdateStatus) then begin
+//      FOnUpdateStatus(Self, _rignumber,
+//                      _currentvfo,
+//                      _freqoffset + _currentfreq[0],
+//                      _freqoffset + _currentfreq[1],
+//                      _freqoffset + _currentfreq[_currentvfo],
+//                      _currentband,
+//                      _currentmode);
+//   end;
 end;
 
 function TRig.CurrentFreqHz(): TFrequency;

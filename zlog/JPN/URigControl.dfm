@@ -611,4 +611,11 @@ object RigControl: TRigControl
       OnClick = menuMnClick
     end
   end
+  object timerRigUpdate: TTimer
+    Enabled = False
+    Interval = 100
+    OnTimer = timerRigUpdateTimer
+    Left = 156
+    Top = 160
+  end
 end

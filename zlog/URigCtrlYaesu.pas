@@ -556,6 +556,20 @@ begin
          CompletePoll(strCommand);
       end;
 
+      // VFO-A FA07011210
+      if strCommand = 'FA' then begin
+         strTemp := string(Copy(S, 3, 8));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[0] := i;
+      end;
+
+      // VFO-B FB07033520;
+      if strCommand = 'FB' then begin
+         strTemp := string(Copy(S, 3, 8));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[1] := i;
+      end;
+
       // RXØ‚è‘Ö‚¦VFO A/BØ‚è‘Ö‚¦
       if strCommand = 'FR' then begin
          if Length(S) < 4 then Exit;
