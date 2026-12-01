@@ -16,6 +16,7 @@ type
     procedure SetXit(flag: Boolean); override;
   private
     FFineStep: Boolean;
+    FPendingPoll: Boolean;
   public
     _CWR : boolean; // CW-R flag
     constructor Create(RigNum: Integer; APort: Integer; AComm: TCommPortDriver; ATimer: TTimer; MinBand, MaxBand: TBand); override;
@@ -27,8 +28,12 @@ type
     procedure InquireStatus; override;
     procedure ParseBufferString; override;
     procedure RitClear; override;
+    procedure RitUp(); override;
+    procedure RitDown(); override;
     procedure Reset; override;
     procedure SetFreq(Hz: TFrequency; fSetLastFreq: Boolean); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
     procedure SetMode(Q : TQSO); override;
     procedure SetVFO(i : integer); override;
     procedure ControlPTT(fOn: Boolean); override;
@@ -38,10 +43,15 @@ type
   TTS2000 = class(TTS690)
   protected
     procedure SetRitOffset(offset: Integer); override;
+    procedure SetRitOffsetSub(offset: Integer);
   public
     constructor Create(RigNum: Integer; APort: Integer; AComm: TCommPortDriver; ATimer: TTimer; MinBand, MaxBand: TBand); override;
     destructor Destroy; override;
     procedure Initialize(); override;
+    procedure RitUp(); override;
+    procedure RitDown(); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
     procedure SetWPM(wpm: Integer); override;
     procedure PlayMessageCW(msg: string); override;
     procedure StopMessageCW(); override;
@@ -53,11 +63,19 @@ type
     procedure Initialize(); override;
   end;
 
+  TTS590 = class(TTS2000)
+  public
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
+  end;
+
   TTS890 = class(TTS2000)
   public
     constructor Create(RigNum: Integer; APort: Integer; AComm: TCommPortDriver; ATimer: TTimer; MinBand, MaxBand: TBand); override;
     procedure FixEdgeSelect(no: Integer); override;
     procedure AudioInputSelect(input: TAudioInput); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
   end;
 
   TTS990 = class(TTS2000)
@@ -65,9 +83,14 @@ type
     constructor Create(RigNum: Integer; APort: Integer; AComm: TCommPortDriver; ATimer: TTimer; MinBand, MaxBand: TBand); override;
     procedure AntSelect(no: Integer); override;
     procedure AudioInputSelect(input: TAudioInput); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
   end;
 
 implementation
+
+const
+   KENWOOD_POLL_TIMEOUT = 1000; // milliseconds
 
 { TTS690 }
 
@@ -79,6 +102,7 @@ begin
    _CWR := False;
    FFineStep := False;
    FControlPTTSupported := True;
+   FVfoCtrlSupported := True;
    FSMeterMax := 15;
 end;
 
@@ -215,7 +239,15 @@ begin
          strTemp := string(Copy(S, 25, 1));
          FXit := StrToBoolDef(strTemp, False);
 
-         Inc(FPollingCount);
+         if FPendingPoll then begin
+            FPendingPoll := False;
+            if FPollingCount = 0 then begin
+               FPollingCount := 1;
+            end
+            else begin
+               FInitialPolling := True;
+            end;
+         end;
       end;
 
       if Command = 'MD' then begin
@@ -261,11 +293,26 @@ begin
          FSMeterValue[_currentvfo] := Round(StrToFloatDef(Copy(string(S), 4, 3), 0) * (100 / FSMeterMax));
       end;
 
+      // RITèÛë‘
+      if Command = 'RT' then begin
+         FRit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+      end;
+
+      // XITèÛë‘
+      if Command = 'XT' then begin
+         FXit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+      end;
+
       if Selected then begin
          UpdateStatus;
       end;
    finally
-      if (FUsePolling = True) or (FInitialPolling = False) then begin
+      if FStopRequest or ((not FUsePolling) and FInitialPolling) then begin
+         FPollingTimer.Enabled := False;
+      end
+      else if not FPendingPoll then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
          FPollingTimer.Enabled := True;
       end;
    end;
@@ -273,6 +320,9 @@ end;
 
 procedure TTS690.Initialize();
 begin
+   FPendingPoll := False;
+   FPollingCount := 0;
+   FInitialPolling := False;
    Inherited;
 
    if FUsePolling = True then begin
@@ -292,13 +342,20 @@ begin
       Exit;
    end;
 
-   if FPollingCount = 0 then begin
-      WriteData('IF;');
-   end
-   else begin
-      WriteData('IF;');
-      FInitialPolling := True;
+   if (not FUsePolling) and FInitialPolling then begin
+      Exit;
    end;
+
+   // Discard an incomplete response after a timeout.
+   if FPendingPoll then begin
+      BufferString := '';
+   end;
+
+   FPendingPoll := True;
+   // Arm the timeout before sending, including synchronous responses.
+   FPollingTimer.Interval := KENWOOD_POLL_TIMEOUT;
+   FPollingTimer.Enabled := True;
+   WriteData('IF;');
 end;
 
 procedure TTS690.InquireStatus;
@@ -330,6 +387,18 @@ begin
    WriteData('RC;');
 end;
 
+procedure TTS690.RitUp();
+begin
+   Inherited;
+   WriteData('RU;');
+end;
+
+procedure TTS690.RitDown();
+begin
+   Inherited;
+   WriteData('RD;');
+end;
+
 procedure TTS690.SetFreq(Hz: TFrequency; fSetLastFreq: Boolean);
 var
    fstr: AnsiString;
@@ -346,6 +415,36 @@ begin
       WriteData('FA' + fstr + ';')
    else
       WriteData('FB' + fstr + ';');
+end;
+
+procedure TTS690.VfoUp(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('UP;');
+   end
+   else begin
+      WriteData('UP;');
+      WriteData('UP;');
+      WriteData('UP;');
+      WriteData('UP;');
+      WriteData('UP;');
+   end;
+end;
+
+procedure TTS690.VfoDown(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('DN;');
+   end
+   else begin
+      WriteData('DN;');
+      WriteData('DN;');
+      WriteData('DN;');
+      WriteData('DN;');
+      WriteData('DN;');
+   end;
 end;
 
 procedure TTS690.SetMode(Q: TQSO);
@@ -521,13 +620,20 @@ begin
 end;
 
 procedure TTS2000.SetRitOffset(offset: Integer);
-var
-   CMD: AnsiString;
 begin
    if FRitOffset = offset then begin
       Exit;
    end;
 
+   SetRitOffsetSub(offset);
+
+   Inherited;
+end;
+
+procedure TTS2000.SetRitOffsetSub(offset: Integer);
+var
+   CMD: AnsiString;
+begin
    if offset = 0 then begin
       WriteData('RC;');
    end
@@ -541,8 +647,52 @@ begin
       CMD := AnsiString('RU' + RightStr('00000' + IntToStr(Abs(offset)), 5) + ';');
       WriteData(CMD);
    end;
+end;
 
+procedure TTS2000.RitUp();
+begin
    Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RU00010;'));
+//   SetRitOffsetSub(FRitOffset);
+end;
+
+procedure TTS2000.RitDown();
+begin
+   Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RD00010;'));
+//   SetRitOffsetSub(FRitOffset);
+end;
+
+procedure TTS2000.VfoUp(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('UP01;');
+   end
+   else begin
+      WriteData('UP05;');
+   end;
+end;
+
+procedure TTS2000.VfoDown(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('DN01;');
+   end
+   else begin
+      WriteData('DN05;');
+   end;
 end;
 
 procedure TTS2000.SetWPM(wpm: Integer);
@@ -631,6 +781,32 @@ begin
    FPollingTimer.Enabled := True;
 end;
 
+{ TTS590 }
+
+procedure TTS590.VfoUp(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'UD0', 'UD1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '001;');
+   end
+   else begin
+      WriteData(command[dial] + '005;');
+   end;
+end;
+
+procedure TTS590.VfoDown(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'UD0', 'UD1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '101;');
+   end
+   else begin
+      WriteData(command[dial] + '105;');
+   end;
+end;
+
 { TTS890 }
 
 constructor TTS890.Create(RigNum: Integer; APort: Integer; AComm: TCommPortDriver; ATimer: TTimer; MinBand, MaxBand: TBand);
@@ -659,6 +835,30 @@ begin
       aiAcc:      ;
       aiMicUsb:   WriteData('MS012;');
       aiMicAcc:   ;
+   end;
+end;
+
+procedure TTS890.VfoUp(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'UD0', 'UD1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '001;');
+   end
+   else begin
+      WriteData(command[dial] + '005;');
+   end;
+end;
+
+procedure TTS890.VfoDown(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'UD0', 'UD1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '101;');
+   end
+   else begin
+      WriteData(command[dial] + '105;');
    end;
 end;
 
@@ -691,6 +891,30 @@ begin
       aiAcc:      WriteData('MS00100;');
       aiMicUsb:   WriteData('MS01010;');
       aiMicAcc:   WriteData('MS01100;');
+   end;
+end;
+
+procedure TTS990.VfoUp(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'FC0', 'FC1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '00;');
+   end
+   else begin
+      WriteData(command[dial] + '02;');
+   end;
+end;
+
+procedure TTS990.VfoDown(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of AnsiString = ( 'FC0', 'FC1' );
+begin
+   if speed = dsSlow then begin
+      WriteData(command[dial] + '10;');
+   end
+   else begin
+      WriteData(command[dial] + '12;');
    end;
 end;
 

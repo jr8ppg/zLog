@@ -6909,7 +6909,12 @@ object MainForm: TMainForm
       end
       object Export1: TMenuItem
         Caption = #12456#12463#12473#12509#12540#12488'...(&E)'
+        Visible = False
         OnClick = Export1Click
+      end
+      object menuExportWizard: TMenuItem
+        Caption = #12456#12463#12473#12509#12540#12488#12454#12451#12470#12540#12489
+        OnClick = menuExportWizardClick
       end
       object mPXListWPX: TMenuItem
         Caption = #12503#12522#12501#12451#12483#12463#12473#12522#12473#12488'(WPX)'
@@ -8964,6 +8969,42 @@ object MainForm: TMainForm
     object actionRttyGrab: TAction
       Caption = 'actionRttyGrab'
       OnExecute = actionRttyGrabExecute
+    end
+    object actionRttyGrabRev: TAction
+      Caption = 'actionRttyGrabRev'
+      OnExecute = actionRttyGrabRevExecute
+    end
+    object actionRitUp: TAction
+      Caption = 'RIT Up'
+      OnExecute = actionRitUpExecute
+    end
+    object actionRitDown: TAction
+      Caption = 'RIT Down'
+      OnExecute = actionRitDownExecute
+    end
+    object actionXitUp: TAction
+      Caption = 'actionXitUp'
+      OnExecute = actionXitUpExecute
+    end
+    object actionXitDown: TAction
+      Caption = 'actionXitDown'
+      OnExecute = actionXitDownExecute
+    end
+    object actionDialUpSlow: TAction
+      Caption = 'actionDialUpSlow'
+      OnExecute = actionDialUpSlowExecute
+    end
+    object actionDialUpFast: TAction
+      Caption = 'actionDialUpFast'
+      OnExecute = actionDialUpFastExecute
+    end
+    object actionDialDownSlow: TAction
+      Caption = 'actionDialDownSlow'
+      OnExecute = actionDialDownSlowExecute
+    end
+    object actionDialDownFast: TAction
+      Caption = 'actionDialDownFast'
+      OnExecute = actionDialDownFastExecute
     end
   end
   object SPCMenu: TPopupMenu

@@ -20,6 +20,9 @@ type
   TRigUpdateStatusEvent = procedure(Sender: TObject; rigno: Integer; currentvfo, VfoA, VfoB, Last: TFrequency; b: TBand; m: TMode) of object;
   TRigErrorEvent = procedure(Sender: TObject; msg: string) of object;
 
+  TRigDial = ( rdMain = 0, rdSub );
+  TDialSpeed = ( dsSlow = 0, dsHigh );
+
   TRig = class;
 
   TMemCh = class
@@ -59,6 +62,7 @@ type
     _rignumber : Integer;
     FRitCtrlSupported: Boolean;
     FXitCtrlSupported: Boolean;
+    FVfoCtrlSupported: Boolean;
 
     FRit: Boolean;
     FXit: Boolean;
@@ -118,7 +122,12 @@ type
     procedure PassOnRxData(S : AnsiString); virtual;
     procedure ParseBufferString; virtual; abstract;
     procedure RitClear(); virtual;
+    procedure RitUp();  virtual;
+    procedure RitDown();  virtual;
     procedure SetFreq(Hz: TFrequency; fSetLastFreq: Boolean); virtual;
+    procedure SetFreqEx(dial: TRigDial; Hz: TFrequency; fSetLastFreq: Boolean); virtual;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed);  virtual;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed);  virtual;
     procedure Reset; virtual; abstract; // called when user wants to reset the rig
                                         // after power outage etc
     procedure SetVFO(i : integer); virtual; abstract; // A:0, B:1
@@ -162,6 +171,7 @@ type
 
     property RitCtrlSupported: Boolean read FRitCtrlSupported write FRitCtrlSupported;
     property XitCtrlSupported: Boolean read FXitCtrlSupported write FXitCtrlSupported;
+    property VfoCtrlSupported: Boolean read FVfoCtrlSupported write FVfoCtrlSupported;
 
     property Rit: Boolean read FRit write SetRit;
     property Xit: Boolean read FXit write SetXit;
@@ -330,6 +340,7 @@ begin
 
    FRitCtrlSupported := True;
    FXitCtrlSupported := True;
+   FVfoCtrlSupported := False;
 
    FRit := False;
    FXit := False;
@@ -443,15 +454,15 @@ end;
 
 procedure TRig.UpdateStatus;
 begin
-   if Assigned(FOnUpdateStatus) then begin
-      FOnUpdateStatus(Self, _rignumber,
-                      _currentvfo,
-                      _freqoffset + _currentfreq[0],
-                      _freqoffset + _currentfreq[1],
-                      _freqoffset + _currentfreq[_currentvfo],
-                      _currentband,
-                      _currentmode);
-   end;
+//   if Assigned(FOnUpdateStatus) then begin
+//      FOnUpdateStatus(Self, _rignumber,
+//                      _currentvfo,
+//                      _freqoffset + _currentfreq[0],
+//                      _freqoffset + _currentfreq[1],
+//                      _freqoffset + _currentfreq[_currentvfo],
+//                      _currentband,
+//                      _currentmode);
+//   end;
 end;
 
 function TRig.CurrentFreqHz(): TFrequency;
@@ -728,10 +739,36 @@ begin
    FRitOffset := 0;
 end;
 
+procedure TRig.RitUp();
+begin
+   FRitOffset := FRitOffset + 10;
+end;
+
+procedure TRig.RitDown();
+begin
+   FRitOffset := FRitOffset - 10;
+end;
+
 procedure TRig.SetFreq(Hz: TFrequency; fSetLastFreq: Boolean);
 begin
+   _currentFreq[_currentvfo] := Hz;
    if fSetLastFreq = True then begin
    end;
+end;
+
+procedure TRig.SetFreqEx(dial: TRigDial; Hz: TFrequency; fSetLastFreq: Boolean);
+begin
+//
+end;
+
+procedure TRig.VfoUp(dial: TRigDial; speed: TDialSpeed);
+begin
+//
+end;
+
+procedure TRig.VfoDown(dial: TRigDial; speed: TDialSpeed);
+begin
+//
 end;
 
 function TRig.GetCurrentFreq(Index: Integer): TFrequency;

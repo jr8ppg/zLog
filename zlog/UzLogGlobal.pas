@@ -58,6 +58,8 @@ type
     ColorCoding: TStringList;
     UseTxUos: Boolean;
     CallsignFilter: string;
+    AutoFillNR: Boolean;
+    AutoPttOff: Boolean;
   end;
 
   TCommParam = record
@@ -196,6 +198,10 @@ type
     FRigShowRitInfo: Boolean;
     FExtAntSelWndClass: string;
 
+    _polling_delay: Integer;
+    _thread_sleep_time: Integer;
+    _rigupdate_interval: Integer;
+
     _icom_polling_freq_and_mode: Boolean;       // ICOM only
     _icom_response_timeout: Integer;
     _usbif4cw_sync_wpm: Boolean;
@@ -309,6 +315,8 @@ type
     _use_band_updown: Boolean;
     _use_band_select: Boolean;
     _set_initfreq_chgmode: Boolean;
+    _use_rc28: Boolean;
+    _use_dial_main: Boolean;
     _turnoff_sleep: Boolean;
     _turnon_resume: Boolean;
 
@@ -787,6 +795,9 @@ function GetDisplayScalingFactor(x, y: Integer): double;
 procedure ExecProgram(handle: THandle; strExeName: string);
 function EnumUSBDevices(List: TStrings): Integer;
 
+function MessageBoxTimeOut(hWnd: HWND; lpText: PChar; lpCaption: PChar;
+                           uType: UINT; wLanguageId: WORD; dwMilliseconds: DWORD): Integer; stdcall;
+
 resourcestring
   MSG_INVALID_CHARACTER = 'Invalid character [%s]';
 
@@ -812,6 +823,8 @@ uses
 {%CLASSGROUP 'Vcl.Controls.TControl'}
 
 {$R *.dfm}
+
+function MessageBoxTimeOut; external user32 name 'MessageBoxTimeoutW';
 
 procedure TdmZLogGlobal.DataModuleCreate(Sender: TObject);
 var
@@ -1152,6 +1165,8 @@ begin
       end;
 
       Settings.RTTY.CallsignFilter := ini.ReadString('RTTY', 'CallsignFilter', '^(?=.{3,15}$)(?=.*[0-9])(?=.*[A-Z])[A-Z0-9]+(?:/[A-Z0-9]+)*$');
+      Settings.RTTY.AutoFillNR := ini.ReadBool('RTTY', 'AutoFillNR', True);
+      Settings.RTTY.AutoPttOff := ini.ReadBool('RTTY', 'AutoPttOff', False);
 
       //
       // Hardware
@@ -1374,6 +1389,12 @@ begin
       // Set the initial frequency when changing modes.
       Settings._set_initfreq_chgmode := ini.ReadBool('Rig', 'SetInitFreqWhenChangeMode', False);
 
+      // Use RC-28
+      Settings._use_rc28 := ini.ReadBool('Rig', 'UseRc28', False);
+
+      // Select Main Dial or Sub Dial for RC-28
+      Settings._use_dial_main := ini.ReadBool('Rig', 'UseDialMain', True);
+
       // Turn off when in sleep mode
       Settings._turnoff_sleep := ini.ReadBool('Rig', 'TurnOffWhenSleepMode', True);
 
@@ -1499,6 +1520,10 @@ begin
       //
       // ここから隠し設定
       //
+      Settings._polling_delay := ini.ReadInteger('Hardware', 'PollingDelayTime', 100);
+      Settings._thread_sleep_time := ini.ReadInteger('Hardware', 'ThreadSleepTime', 100);
+      Settings._rigupdate_interval := ini.ReadInteger('Hardware', 'RigUpdateInterval', 50);
+
       Settings.FInfoUpdateInterval := ini.ReadInteger('Preferences', 'InfoUpdateInterval', 1000);
       Settings.FCommPortTest := ini.ReadBool('Preferences', 'CommPortTest', False);
       Settings._movetomemo := ini.ReadBool('Preferences', 'MoveToMemoWithSpace', False);
@@ -1524,6 +1549,7 @@ begin
       Settings.FRigShowRitInfo := ini.ReadBool('Rig', 'ShowRitInfo', False);
 
       Settings.FExtAntSelWndClass := ini.ReadString('ExtAntSel', 'WndClass', '');
+      // ここまで
 
       // QuickQSY
       for i := 1 to 8 do begin
@@ -2064,6 +2090,8 @@ begin
       end;
 
       ini.WriteString('RTTY', 'CallsignFilter', Settings.RTTY.CallsignFilter);
+      ini.WriteBool('RTTY', 'AutoFillNR', Settings.RTTY.AutoFillNR);
+      ini.WriteBool('RTTY', 'AutoPttOff', Settings.RTTY.AutoPttOff);
 
       //
       // Hardware
@@ -2269,6 +2297,12 @@ begin
 
       // Set the initial frequency when changing modes.
       ini.WriteBool('Rig', 'SetInitFreqWhenChangeMode', Settings._set_initfreq_chgmode);
+
+      // Use RC-28
+      ini.WriteBool('Rig', 'UseRc28', Settings._use_rc28);
+
+      // Select Main Dial or Sub Dial for RC-28
+      ini.WriteBool('Rig', 'UseDialMain', Settings._use_dial_main);
 
       // Turn off when in sleep mode
       ini.WriteBool('Rig', 'TurnOffWhenSleepMode', Settings._turnoff_sleep);
@@ -2656,11 +2690,15 @@ procedure TdmZLogGlobal.InitializeCW();
 var
    i: Integer;
 begin
+   dmZLogKeyer.PollingDelay := Settings._polling_delay;
+   dmZLogKeyer.ThreadSleepTime := Settings._thread_sleep_time;
    dmZLogKeyer.UseWinKeyer := Settings._use_winkeyer;
    dmZLogKeyer.UseWk9600 := Settings._use_wk_9600;
    dmZLogKeyer.UseWkOutpSelect := Settings._use_wk_outp_select;
    dmZLogKeyer.UseWkIgnoreSpeedPot := Settings._use_wk_ignore_speed_pot;
    dmZLogKeyer.UseWkAlways9600 := Settings._use_wk_always9600;
+   dmZLogKeyer.UseWkDelay := dmZLogGlobal.Settings._use_wk_delay;
+   dmZLogKeyer.WkDelayTime := dmZLogGlobal.Settings._wk_delaytime;
    dmZLogKeyer.So2rType := Settings._so2r_type;
    dmZLogKeyer.So2rRxSelectPort := TKeyingPort(Settings._so2r_rx_port);
    dmZLogKeyer.So2rTxSelectPort := TKeyingPort(Settings._so2r_tx_port);
@@ -2708,6 +2746,9 @@ begin
    dmZLogKeyer.MarkFreq := dmZLogGlobal.Settings.RTTY.MarkFreq;
    dmZLogKeyer.FskReverse := dmZLogGlobal.Settings.RTTY.FskReverse;
    dmZLogKeyer.UseTxUOS := dmZLogGlobal.Settings.RTTY.UseTxUOS;
+
+   // RC-28
+   dmZLogKeyer.UseRC28 := dmZLogGlobal.Settings._use_rc28;
 end;
 
 function TdmZLogGlobal.GetAge(aQSO: TQSO): string;

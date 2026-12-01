@@ -6909,7 +6909,12 @@ object MainForm: TMainForm
       end
       object Export1: TMenuItem
         Caption = '&Export...'
+        Visible = False
         OnClick = Export1Click
+      end
+      object menuExportWizard: TMenuItem
+        Caption = 'Export wizard'
+        OnClick = menuExportWizardClick
       end
       object mPXListWPX: TMenuItem
         Caption = 'Prefix List (WPX)'
@@ -8958,6 +8963,42 @@ object MainForm: TMainForm
     object actionRttyGrab: TAction
       Caption = 'actionRttyGrab'
       OnExecute = actionRttyGrabExecute
+    end
+    object actionRttyGrabRev: TAction
+      Caption = 'actionRttyGrabRev'
+      OnExecute = actionRttyGrabRevExecute
+    end
+    object actionRitUp: TAction
+      Caption = 'RIT Up'
+      OnExecute = actionRitUpExecute
+    end
+    object actionRitDown: TAction
+      Caption = 'RIT Down'
+      OnExecute = actionRitDownExecute
+    end
+    object actionXitUp: TAction
+      Caption = 'actionXitUp'
+      OnExecute = actionXitUpExecute
+    end
+    object actionXitDown: TAction
+      Caption = 'actionXitDown'
+      OnExecute = actionXitDownExecute
+    end
+    object actionDialUpSlow: TAction
+      Caption = 'actionDialUpSlow'
+      OnExecute = actionDialUpSlowExecute
+    end
+    object actionDialUpFast: TAction
+      Caption = 'actionDialUpFast'
+      OnExecute = actionDialUpFastExecute
+    end
+    object actionDialDownSlow: TAction
+      Caption = 'actionDialDownSlow'
+      OnExecute = actionDialDownSlowExecute
+    end
+    object actionDialDownFast: TAction
+      Caption = 'actionDialDownFast'
+      OnExecute = actionDialDownFastExecute
     end
   end
   object SPCMenu: TPopupMenu

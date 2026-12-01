@@ -15,6 +15,7 @@ type
     procedure SetRit(flag: Boolean); override;
     procedure SetXit(flag: Boolean); override;
     procedure SetRitOffset(offset: Integer); override;
+    procedure SetRitOffsetSub(offset: Integer);
   private
     FCwReverse: Boolean; // CW-R flag
   public
@@ -27,7 +28,11 @@ type
     procedure ParseBufferString; override;
     procedure Reset; override;
     procedure RitClear; override;
+    procedure RitUp(); override;
+    procedure RitDown(); override;
     procedure SetFreq(Hz: TFrequency; fSetLastFreq: Boolean); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
     procedure SetMode(Q : TQSO); override;
     procedure SetVFO(i : integer); override;
   end;
@@ -222,9 +227,20 @@ begin
       end;
 
       FreqMem[_currentband, M] := _currentfreq[_currentvfo];
+   end;
 
-      if Selected then
-         UpdateStatus;
+   // RITèÛë‘
+   if Command = 'RT' then begin
+      FRit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+   end;
+
+   // XITèÛë‘
+   if Command = 'XT' then begin
+      FXit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+   end;
+
+   if Selected then begin
+      UpdateStatus;
    end;
 end;
 
@@ -307,6 +323,30 @@ begin
    WriteData('RC;');
 end;
 
+procedure TElecraft.RitUp();
+begin
+   Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RO+0010;'));
+//   SetRitOffsetSub(FRitOffset);
+end;
+
+procedure TElecraft.RitDown();
+begin
+   Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RO-0010;'));
+//   SetRitOffsetSub(FRitOffset);
+end;
+
 // FA and FB (VFO A/B Frequency; GET/SET)
 // SET/RSP format: FAxxxxxxxxxxx; or FBxxxxxxxxxxx; where xxxxxxxxxxx is the frequency in Hz. Example:
 // FA00014060000; sets VFO A to 14060 kHz. The Hz digit is ignored if the K3 is not in FINE mode (1-Hz tuning;
@@ -335,6 +375,34 @@ begin
       WriteData('FA' + fstr + ';')
    else
       WriteData('FB' + fstr + ';');
+end;
+
+// DN/DNB (Move VFO A or B or a Displayed Parameter Down; SET only; also pertains to UP/UPB)
+// SET format: DN; or DNB; or DNn; or DNBn; where n is an optional VFO change specification. DN; and
+// DNn; move VFO A down. DNB; and DNBn; move VFO B down. DN; and DNB; also change parameters
+// shown on VFO B (menu or switch settings). VFO displacement, n: 0=1 Hz; 1 or not used=10 Hz; 2=20 Hz; 3=50
+// Hz; 4=1 kHz; 5=2 kHz; 6=3 kHz; 7=5 kHz; 8=100 Hz; 9=200 Hz.
+// Note: If the VFOs are linked (non-SPLIT), DN; and DNn; set VFO B to the same frequency as VFO A.
+procedure TElecraft.VfoUp(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('UP1;');
+   end
+   else begin
+      WriteData('UP3;');
+   end;
+end;
+
+procedure TElecraft.VfoDown(dial: TRigDial; speed: TDialSpeed);
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData('DN1;');
+   end
+   else begin
+      WriteData('DN3;');
+   end;
 end;
 
 // MD $ (Operating Mode; GET/SET)
@@ -403,6 +471,15 @@ begin
       Exit;
    end;
 
+   SetRitOffsetSub(offset);
+
+   Inherited;
+end;
+
+procedure TElecraft.SetRitOffsetSub(offset: Integer);
+var
+   CMD: AnsiString;
+begin
    if offset = 0 then begin
       WriteData('RC;');
    end
@@ -418,8 +495,6 @@ begin
       CMD := AnsiString('RO+' + RightStr('0000' + IntToStr(Abs(offset)), 4) + ';');
       WriteData(CMD);
    end;
-
-   Inherited;
 end;
 
 // FR (RX VFO Assignment [K2 only] and SPLIT Cancel; GET/SET)

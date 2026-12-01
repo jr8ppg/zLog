@@ -31,7 +31,7 @@ uses
   UWWMulti, UWWScore, UWWZone, UARRLWMulti, UQTCForm, UzLogQSO, UzLogConst, UzLogSpc,
   UCwMessagePad, UNRDialog, UzLogOperatorInfo, UFunctionKeyPanel, Progress, Progress2,
   UQsyInfo, UserDefinedContest, UPluginManager, USo2rNeoCp, UInformation,
-  UStatusEdit, UMessageManager, UzLogContest, UBandPlan,
+  UStatusEdit, UMessageManager, UzLogContest, UBandPlan, URC28,
   UCWMonitor, UzLogForm, UzFreqMemory, USearch, UParallelPort, UEntityInfo, UGrayline, USentNumber;
 
 const
@@ -76,6 +76,11 @@ const
   WM_ZLOG_CQABORT = (WM_USER + 208);
   WM_ZLOG_SETFONTSIZE = (WM_USER + 209);
   WM_ZLOG_RESETCOLUMNWIDTH = (WM_USER + 210);
+  WM_ZLOG_RC28_DIAL = (WM_USER + 300);
+  WM_ZLOG_RC28_KEYDOWN = (WM_USER + 301);
+  WM_ZLOG_RC28_KEYUP = (WM_USER + 302);
+  WM_ZLOG_RC28_KEYSHORTPRESS = (WM_USER + 303);
+  WM_ZLOG_RC28_KEYLONGPRESS = (WM_USER + 304);
 
 type
   TEditPanel = record
@@ -745,6 +750,16 @@ type
     actionRttyGrab: TAction;
     OpEdit2RH: TEdit;
     OpEdit2RV: TEdit;
+    actionRttyGrabRev: TAction;
+    actionRitUp: TAction;
+    actionRitDown: TAction;
+    actionXitUp: TAction;
+    actionXitDown: TAction;
+    menuExportWizard: TMenuItem;
+    actionDialUpSlow: TAction;
+    actionDialUpFast: TAction;
+    actionDialDownSlow: TAction;
+    actionDialDownFast: TAction;
     procedure FormCreate(Sender: TObject);
     procedure FormCloseQuery(Sender: TObject; var CanClose: Boolean);
     procedure ShowHint(Sender: TObject);
@@ -889,6 +904,11 @@ type
     procedure OnPowerBroadcast( var Message: TMessage ); message WM_POWERBROADCAST;
     procedure OnZLogNonconvertKeyPress( var Message: TMessage ); message WM_ZLOG_NONCONVERTKEYPRESS;
     procedure OnZLogSetEditFields( var Message: TMessage ); message WM_ZLOG_SETEDITFIELDS;
+    procedure OnZLogRc28Dial( var Message: TMessage ); message WM_ZLOG_RC28_DIAL;
+    procedure OnZLogRc28KeyDown( var Message: TMessage ); message WM_ZLOG_RC28_KEYDOWN;
+    procedure OnZLogRc28KeyUp( var Message: TMessage ); message WM_ZLOG_RC28_KEYUP;
+    procedure OnZLogRc28KeyShortPress( var Message: TMessage ); message WM_ZLOG_RC28_KEYSHORTPRESS;
+    procedure OnZLogRc28KeyLongPress( var Message: TMessage ); message WM_ZLOG_RC28_KEYLONGPRESS;
     procedure actionQuickQSYExecute(Sender: TObject);
     procedure actionPlayMessageAExecute(Sender: TObject);
     procedure actionPlayMessageBExecute(Sender: TObject);
@@ -1093,6 +1113,16 @@ type
     procedure menuLogCheckerClick(Sender: TObject);
     procedure actionResetFontSizeExecute(Sender: TObject);
     procedure actionRttyGrabExecute(Sender: TObject);
+    procedure actionRttyGrabRevExecute(Sender: TObject);
+    procedure actionRitUpExecute(Sender: TObject);
+    procedure actionRitDownExecute(Sender: TObject);
+    procedure actionXitUpExecute(Sender: TObject);
+    procedure actionXitDownExecute(Sender: TObject);
+    procedure menuExportWizardClick(Sender: TObject);
+    procedure actionDialUpSlowExecute(Sender: TObject);
+    procedure actionDialUpFastExecute(Sender: TObject);
+    procedure actionDialDownSlowExecute(Sender: TObject);
+    procedure actionDialDownFastExecute(Sender: TObject);
   private
     FClosing: Boolean;
     FRigControl: TRigControl;
@@ -1337,6 +1367,7 @@ type
     procedure ResetTx(rigset: Integer);
     procedure StopMessage(mode: TMode);
     procedure ControlPTT(fOn: Boolean);
+    procedure ControlPTTEx(fOn: Boolean);
     procedure VoiceControl(fOn: Boolean; msgno: Integer);
     procedure TogglePTTfor2bsiq();
     procedure OnNonconvertKeyPress();
@@ -1363,6 +1394,7 @@ type
     procedure StartCqRepeatTimer();
     procedure StopCqRepeatTimer();
     function Is2bsiq(): Boolean;
+    function IsAlternatingCq(): Boolean;
     procedure LogButtonProc(nID: Integer; Q: TQSO);
     function InputStartTime(fNeedSave: Boolean; fSetDefault: Boolean): Boolean;
     procedure EnableShiftKeyAction(fEnable: Boolean);
@@ -1633,7 +1665,7 @@ uses
   UWAEScore, UWAEMulti, UBandPlanEditDialog, UGraphColorDialog,
   UMultipliers, UUTCDialog, UNewIOTARef, UzLogExtension,
   UTargetEditor, UExportHamlog, UExportCabrillo, UStartTimeDialog, UDateDialog,
-  UCountryChecker, USelectClusterLog, USpcViewer, UOptions3, UStartup;
+  UCountryChecker, USelectClusterLog, USpcViewer, UOptions3, UStartup, UExportWizard;
 
 {$R *.DFM}
 
@@ -6239,6 +6271,14 @@ begin
             // InvertTx();
             FMessageManager.AddQue(WM_ZLOG_INVERT_TX, 0, 0);
          end;
+      end
+      else begin
+         // 交互CQモード
+         if IsAlternatingCq() = True then begin
+            if FCQLoopCount > 0 then begin
+               FMessageManager.AddQue(WM_ZLOG_SWITCH_RIG, 0, 0);
+            end;
+         end;
       end;
 
       // 何かキーが押された
@@ -7006,6 +7046,18 @@ begin
    end;
 
    { Add code to save current file under SaveDialog.FileName }
+end;
+
+procedure TMainForm.menuExportWizardClick(Sender: TObject);
+var
+   f: TformExportWizard;
+begin
+   f := TformExportWizard.Create(Self);
+   try
+      f.ShowModal();
+   finally
+      f.Release();
+   end;
 end;
 
 procedure TMainForm.SpeedButton9Click(Sender: TObject);
@@ -10407,6 +10459,162 @@ begin
    SetEditFields();
 end;
 
+procedure TMainForm.OnZLogRc28Dial( var Message: TMessage );
+var
+   direction: TRc28DialDirection;
+   accelerator: Integer;
+   rig: TRig;
+   freq: TFrequency;
+   offset: TFrequency;
+   speed: TDialSpeed;
+   dial: TRigDial;
+begin
+   direction := TRc28DialDirection(Message.WParam);
+   accelerator := Message.LParam;
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig = nil then begin
+      Exit;
+   end;
+
+   // 加速度に合わせてステップ数を設定
+   case accelerator of
+      1..10: begin speed := dsSlow; offset := 10; end;
+      else   begin speed := dsHigh; offset := 50; end;
+   end;
+
+   // MAIN or SUB
+   dial := FRigControl.CtrlDial;
+
+   case direction of
+      // 右回転
+      ddRight: begin
+         if rig.Rit = True then begin
+            rig.RitUp();
+         end
+         else if rig.Xit = True then begin
+            rig.RitUp();
+         end
+         else begin  // VFO
+            if rig.VfoCtrlSupported = True then begin
+               rig.VfoUp(dial, speed);
+            end
+            else begin
+               freq := rig.CurrentFreq[rig.CurrentVFO] + offset;
+               rig.SetFreqEx(dial, freq, False);
+            end;
+         end;
+      end;
+
+      // 左回転
+      ddLeft: begin
+         if rig.Rit = True then begin
+            rig.RitDown();
+         end
+         else if rig.Xit = True then begin
+            rig.RitDown();
+         end
+         else begin  // VFO
+            if rig.VfoCtrlSupported = True then begin
+               rig.VfoDown(dial, speed);
+            end
+            else begin
+               freq := rig.CurrentFreq[rig.CurrentVFO] - offset;
+               rig.SetFreqEx(dial, freq, False);
+            end;
+         end;
+      end;
+   end;
+
+end;
+
+procedure TMainForm.OnZLogRc28KeyDown( var Message: TMessage );
+var
+   key: TRc28Key;
+begin
+   key := TRc28Key(Message.WParam);
+   case key of
+      rkTransmit: begin
+         ControlPTTEx(True);
+      end;
+   end;
+end;
+
+procedure TMainForm.OnZLogRc28KeyUp( var Message: TMessage );
+var
+   key: TRc28Key;
+begin
+   key := TRc28Key(Message.WParam);
+
+   case key of
+      rkTransmit: begin
+         ControlPTTEx(False);
+      end;
+   end;
+end;
+
+procedure TMainForm.OnZLogRc28KeyShortPress( var Message: TMessage );
+var
+   key: TRc28Key;
+   rig: TRig;
+begin
+   key := TRc28Key(Message.WParam);
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig = nil then begin
+      Exit;
+   end;
+
+   case key of
+      rkF1: begin
+         if rig.Rit = False then begin
+            rig.Rit := True;
+         end
+         else begin
+            rig.Rit := False;
+         end;
+      end;
+
+      rkF2: begin
+         if rig.Xit = False then begin
+            rig.Xit := True;
+         end
+         else begin
+            rig.Xit := False;
+         end;
+      end;
+   end;
+end;
+
+procedure TMainForm.OnZLogRc28KeyLongPress( var Message: TMessage );
+var
+   key: TRc28Key;
+   rig: TRig;
+   freq: TFrequency;
+begin
+   key := TRc28Key(Message.WParam);
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig = nil then begin
+      Exit;
+   end;
+
+   case key of
+      rkF1: begin
+         rig.RitClear();
+      end;
+
+      rkF2: begin
+         if rig.RitOffset > 0 then begin
+            freq := rig.CurrentFreq[rig.CurrentVFO] + rig.RitOffset;
+         end
+         else if rig.RitOffset < 0 then begin
+            freq := rig.CurrentFreq[rig.CurrentVFO] - rig.RitOffset;
+         end;
+         rig.SetFreq(freq, False);
+         rig.RitClear();
+         rig.Xit := False;
+      end;
+   end;
+end;
+
 procedure TMainForm.ShowBandMenu(b: TBand);
 begin
    BandMenu.Items[Ord(b)].Visible := True;
@@ -12807,57 +13015,6 @@ begin
    FSo2rNeoCp.ToggleAfBlend();
 end;
 
-procedure TMainForm.RestoreWindowsPos();
-var
-   X, Y, W, H: Integer;
-   B, BB: Boolean;
-   mon: TMonitor;
-   pt: TPoint;
-   ini: TMemIniFile;
-begin
-   ini := TMemIniFile.Create(ChangeFileExt(Application.ExeName, '.ini'));
-   try
-      dmZLogGlobal.ReadMainFormState(ini, X, Y, W, H, B, BB);
-
-      if (W > 0) and (H > 0) then begin
-         pt.X := X;
-         pt.Y := Y;
-         mon := Screen.MonitorFromPoint(pt, mdNearest);
-         if X < mon.Left then begin
-            X := mon.Left;
-         end;
-         if X > (mon.Left + mon.Width) then begin
-            X := (mon.Left + mon.Width) - W;
-         end;
-         if Y < mon.Top then begin
-            Y := mon.Top;
-         end;
-         if Y > (mon.Top + mon.Height) then begin
-            Y := (mon.Top + mon.Height) - H;
-         end;
-
-         if B then begin
-            mnHideCWPhToolBar.Checked := True;
-         end;
-         if BB then begin
-            mnHideMenuToolbar.Checked := True;
-         end;
-         ShowToolBar(mOther);
-
-         Position := poDesigned;
-         Left := X;
-         top := Y;
-         Width := W;
-         Height := H;
-      end
-      else begin
-         Position := poScreenCenter;
-      end;
-   finally
-      ini.Free();
-   end;
-end;
-
 // #169 Entity information
 procedure TMainForm.actionShowEntityInfoExecute(Sender: TObject);
 begin
@@ -12956,6 +13113,143 @@ end;
 procedure TMainForm.actionRttyGrabExecute(Sender: TObject);
 begin
    FTTYConsole.Grab();
+end;
+
+// #175 RTTY Grab reverse
+procedure TMainForm.actionRttyGrabRevExecute(Sender: TObject);
+begin
+   FTTYConsole.GrabReverse();
+end;
+
+// #176 RIT Up
+procedure TMainForm.actionRitUpExecute(Sender: TObject);
+var
+   rig: TRig;
+begin
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig <> nil then begin
+      if rig.Rit = False then begin
+         rig.Rit := True;
+      end;
+      rig.RitUp();
+   end;
+end;
+
+// #177 RIT Down
+procedure TMainForm.actionRitDownExecute(Sender: TObject);
+var
+   rig: TRig;
+begin
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig <> nil then begin
+      if rig.Rit = False then begin
+         rig.Rit := True;
+      end;
+      rig.RitDown();
+   end;
+end;
+
+// #178 XIT Up
+procedure TMainForm.actionXitUpExecute(Sender: TObject);
+var
+   rig: TRig;
+begin
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig <> nil then begin
+      if rig.Xit = False then begin
+         rig.Xit := True;
+      end;
+      rig.RitUp();
+   end;
+end;
+
+// #179 XIT Down
+procedure TMainForm.actionXitDownExecute(Sender: TObject);
+var
+   rig: TRig;
+begin
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
+   if rig <> nil then begin
+      if rig.Xit = False then begin
+         rig.Xit := True;
+      end;
+      rig.RitDown();
+   end;
+end;
+
+// #180 DIAL UP SLOW(10Hz)
+procedure TMainForm.actionDialUpSlowExecute(Sender: TObject);
+begin
+   PostMessage(Handle, WM_ZLOG_RC28_DIAL, WPARAM(ddRight), LPARAM(1));
+end;
+
+// #181 DIAL UP FAST(50Hz)
+procedure TMainForm.actionDialUpFastExecute(Sender: TObject);
+begin
+   PostMessage(Handle, WM_ZLOG_RC28_DIAL, WPARAM(ddRight), LPARAM(11));
+end;
+
+// #182 DIAL DOWN SLOW(10Hz)
+procedure TMainForm.actionDialDownSlowExecute(Sender: TObject);
+begin
+   PostMessage(Handle, WM_ZLOG_RC28_DIAL, WPARAM(ddLeft), LPARAM(1));
+end;
+
+// #183 DIAL DOWN FAST(50Hz)
+procedure TMainForm.actionDialDownFastExecute(Sender: TObject);
+begin
+   PostMessage(Handle, WM_ZLOG_RC28_DIAL, WPARAM(ddLeft), LPARAM(11));
+end;
+
+procedure TMainForm.RestoreWindowsPos();
+var
+   X, Y, W, H: Integer;
+   B, BB: Boolean;
+   mon: TMonitor;
+   pt: TPoint;
+   ini: TMemIniFile;
+begin
+   ini := TMemIniFile.Create(ChangeFileExt(Application.ExeName, '.ini'));
+   try
+      dmZLogGlobal.ReadMainFormState(ini, X, Y, W, H, B, BB);
+
+      if (W > 0) and (H > 0) then begin
+         pt.X := X;
+         pt.Y := Y;
+         mon := Screen.MonitorFromPoint(pt, mdNearest);
+         if X < mon.Left then begin
+            X := mon.Left;
+         end;
+         if X > (mon.Left + mon.Width) then begin
+            X := (mon.Left + mon.Width) - W;
+         end;
+         if Y < mon.Top then begin
+            Y := mon.Top;
+         end;
+         if Y > (mon.Top + mon.Height) then begin
+            Y := (mon.Top + mon.Height) - H;
+         end;
+
+         if B then begin
+            mnHideCWPhToolBar.Checked := True;
+         end;
+         if BB then begin
+            mnHideMenuToolbar.Checked := True;
+         end;
+         ShowToolBar(mOther);
+
+         Position := poDesigned;
+         Left := X;
+         top := Y;
+         Width := W;
+         Height := H;
+      end
+      else begin
+         Position := poScreenCenter;
+      end;
+   finally
+      ini.Free();
+   end;
 end;
 
 procedure TMainForm.WriteKeymap();
@@ -14702,6 +14996,59 @@ begin
    else begin
       dmZLogKeyer.ControlPTT(nID, fOn);
    end;
+
+   dmZLogKeyer.RC28.Transmit := fOn;
+end;
+
+procedure TMainForm.ControlPTTEx(fOn: Boolean);
+var
+   rig: TRig;
+   band: TBand;
+   mode: TMode;
+begin
+   band := TextToBand(BandEdit.Text);
+   mode := TextToMode(ModeEdit.Text);
+   rig := RigControl.GetRig(FCurrentRigSet, band);
+   if rig = nil then begin
+      Exit;
+   end;
+
+   if (rig <> nil) and (rig.ControlPTTSupported = True) and
+      (dmZLogGlobal.Settings._use_ptt_command = True) then begin
+      if mode = mCW then begin
+         if dmZLogGlobal.Settings._pttenabled_cw = True then begin
+            rig.ControlPTT(fOn);
+         end;
+      end
+      else if mode = mRTTY then begin
+         //
+      end
+      else begin
+         if dmZLogGlobal.Settings._pttenabled_ph = True then begin
+            rig.ControlPTT(fOn);
+         end;
+      end;
+   end;
+
+   case mode of
+      mCW: begin
+         if dmZLogGlobal.Settings._pttenabled_cw = True then begin
+            ControlPTT(fOn);
+         end;
+      end;
+
+      mRTTY: begin
+         if Assigned(FTTYConsole) then begin
+            FTTYConsole.ToggleTXRX();
+         end;
+      end;
+
+      else begin
+         if dmZLogGlobal.Settings._pttenabled_ph = True then begin
+            VoiceControl(fOn, 0);
+         end;
+      end;
+   end;
 end;
 
 procedure TMainForm.View1Click(Sender: TObject);
@@ -14729,6 +15076,7 @@ begin
    r := nID + 1;
 
    fPhonePTT := dmZLogGlobal.Settings.FRigControl[r].FPhoneChgPTT;
+   rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
 
    if fOn = True then begin
       // #735
@@ -14740,7 +15088,6 @@ begin
       end;
 
       // #340
-      rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
       if rig <> nil then begin
          input := dmZLogGlobal.Settings.FRigControl[rig.RigNumber].FPrePlayback;
          rig.AudioInputSelect(input);
@@ -14748,21 +15095,35 @@ begin
 
       dmZLogKeyer.SetVoiceFlag(1);
 
+      // PHでPTT制御する
       if dmZLogGlobal.Settings._pttenabled_ph then begin
-         dmZLogKeyer.ControlPTT(nID, True, fPhonePTT);
+         if dmZLogGlobal.Settings._use_ptt_command = True then begin
+            if rig <> nil then begin
+               rig.ControlPTT(True);
+            end;
+         end
+         else begin
+            dmZLogKeyer.ControlPTT(nID, True, fPhonePTT);
+         end;
          Sleep(dmZLogGlobal.Settings._pttbefore_ph);
       end;
    end
    else begin
       if dmZLogGlobal.Settings._pttenabled_ph then begin
          Sleep(dmZLogGlobal.Settings._pttafter_ph);
-         dmZLogKeyer.ControlPTT(nID, False, fPhonePTT);
+         if dmZLogGlobal.Settings._use_ptt_command = True then begin
+            if rig <> nil then begin
+               rig.ControlPTT(False);
+            end;
+         end
+         else begin
+            dmZLogKeyer.ControlPTT(nID, False, fPhonePTT);
+         end;
       end;
 
       dmZLogKeyer.SetVoiceFlag(0);
 
       // #340
-      rig := RigControl.GetRig(FCurrentRigSet, TextToBand(BandEdit.Text));
       if rig <> nil then begin
          input := dmZLogGlobal.Settings.FRigControl[rig.RigNumber].FPostPlayback;
          rig.AudioInputSelect(input);
@@ -14776,6 +15137,9 @@ begin
          end;
       end;
    end;
+
+   // RC-28
+   dmZLogKeyer.RC28.Transmit := fOn;
 end;
 
 procedure TMainForm.TogglePTTfor2bsiq();
@@ -15341,6 +15705,11 @@ begin
    else begin
       Result := False;
    end;
+end;
+
+function TMainForm.IsAlternatingCq(): Boolean;
+begin
+   Result := FInformation.IsAlternatingCQ;
 end;
 
 procedure TMainForm.AddTaskbar(Handle: THandle);

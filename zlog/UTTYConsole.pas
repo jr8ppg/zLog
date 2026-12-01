@@ -94,6 +94,10 @@ type
     buttonCallMessage3: TSpeedButton;
     popupMessageList: TPopupMenu;
     checkAutoPttOff: TCheckBox;
+    actionRttyGrabRev: TAction;
+    checkAutoFillNR: TCheckBox;
+    buttonRxPause: TSpeedButton;
+    buttonRxRecord: TSpeedButton;
     procedure FormCreate(Sender: TObject);
     procedure FormClose(Sender: TObject; var Action: TCloseAction);
     procedure FormShow(Sender: TObject);
@@ -128,6 +132,10 @@ type
     procedure buttonCallMessageClick(Sender: TObject);
     procedure buttonSendClick(Sender: TObject);
     procedure editMessageKeyPress(Sender: TObject; var Key: Char);
+    procedure actionRttyGrabRevExecute(Sender: TObject);
+    procedure checkboxClick(Sender: TObject);
+    procedure buttonRxRecordClick(Sender: TObject);
+    procedure buttonRxPauseClick(Sender: TObject);
   private
     { Private declarations }
     FTTYSendBuffer: string;
@@ -144,10 +152,11 @@ type
     function Sending(): Boolean;
     procedure RXChar(C: AnsiChar);
     procedure TXChar(C: AnsiChar);
-    procedure ExtractRcvdNumber(strLine: string);
+    function ExtractRcvdNumber(strLine: string): string;
     procedure PlayMessageRTTY(no: Integer);
     procedure ApplyShortcut();
     procedure ImplementOptions();
+    procedure RenewOptions();
     procedure SendTtyMessage(n: Integer);
   public
     { Public declarations }
@@ -155,6 +164,7 @@ type
     procedure TxClear();
     procedure ToggleTXRX();
     procedure Grab();
+    procedure GrabReverse();
     procedure RemoveCallsign(strCall: string);
     procedure OneCharSentProc();
 
@@ -187,6 +197,7 @@ end;
 procedure TTTYConsole.FormClose(Sender: TObject; var Action: TCloseAction);
 begin
    MainForm.DelTaskbar(Handle);
+   RenewOptions();
 end;
 
 procedure TTTYConsole.FormShow(Sender: TObject);
@@ -333,8 +344,11 @@ begin
          end;
       end;
 
-      if dmZLogKeyer.IsPlaying = False then begin
-         ExtractRcvdNumber(S);
+      if (dmZLogKeyer.IsPlaying = False) and (checkAutoFillNR.Checked = True) then begin
+         S := ExtractRcvdNumber(S);
+         if S <> '' then begin
+            MainForm.SetYourNumber(S);
+         end;
       end;
    end
    else begin
@@ -344,13 +358,14 @@ begin
    L.Free();
 end;
 
-procedure TTTYConsole.ExtractRcvdNumber(strLine: string);
+function TTTYConsole.ExtractRcvdNumber(strLine: string): string;
 var
    i: Integer;
    S: string;
 begin
    i := Pos('599', strLine);
    if i = 0 then begin
+      Result := '';
       Exit;
    end;
 
@@ -359,6 +374,7 @@ begin
 
    S := TrimLeft(S);
    if S = '' then begin
+      Result := '';
       Exit;
    end;
 
@@ -377,11 +393,7 @@ begin
       S := copy(S, 1, i - 1);
    end;
 
-   if S = '' then begin
-      Exit;
-   end;
-
-   MainForm.SetYourNumber(S);
+   Result := S;
 end;
 
 procedure TTTYConsole.TXChar(C: AnsiChar);
@@ -599,6 +611,25 @@ begin
    TXLog.SetFocus();
 end;
 
+procedure TTTYConsole.buttonRxPauseClick(Sender: TObject);
+begin
+   RXLog.Pause := buttonRxPause.Down;
+end;
+
+procedure TTTYConsole.buttonRxRecordClick(Sender: TObject);
+var
+   filename: string;
+begin
+   if buttonRxRecord.Down = True then begin
+      filename := ExtractFilePath(Application.ExeName);
+      RxLog.RecordLog := filename + 'zlog_rtty_' + FormatDateTime('yyyymmddhhnnss', Now) + '.txt';
+      RXLog.Recording := True;
+   end
+   else begin
+      RXLog.Recording := False;
+   end;
+end;
+
 procedure TTTYConsole.buttonSendClick(Sender: TObject);
 var
    n: Integer;
@@ -632,6 +663,11 @@ begin
       S := CallsignList.Items[CallsignList.ItemIndex];
       MainForm.SetYourCallsign(S, '', True);
    end;
+end;
+
+procedure TTTYConsole.checkboxClick(Sender: TObject);
+begin
+   RenewOptions();
 end;
 
 procedure TTTYConsole.editMessageKeyPress(Sender: TObject; var Key: Char);
@@ -717,6 +753,31 @@ begin
    else begin
       if CallsignList.ItemIndex < (CallsignList.Items.Count - 1) then begin
          CallsignList.ItemIndex := CallsignList.ItemIndex + 1;
+         S := CallsignList.Items[CallsignList.ItemIndex];
+         MainForm.SetYourCallsign(S, '', True);
+      end
+      else begin
+         CallsignList.ItemIndex := -1;
+      end;
+   end;
+end;
+
+procedure TTTYConsole.actionRttyGrabRevExecute(Sender: TObject);
+var
+   S: string;
+begin
+   if CallsignList.Items.Count = 0 then begin
+      Exit;
+   end;
+
+   if CallsignList.ItemIndex = -1 then begin
+      CallsignList.ItemIndex := CallsignList.Items.Count - 1;
+      S := CallsignList.Items[CallsignList.ItemIndex];
+      MainForm.SetYourCallsign(S, '', True);
+   end
+   else begin
+      if CallsignList.ItemIndex > 0 then begin
+         CallsignList.ItemIndex := CallsignList.ItemIndex - 1;
          S := CallsignList.Items[CallsignList.ItemIndex];
          MainForm.SetYourCallsign(S, '', True);
       end
@@ -869,6 +930,7 @@ begin
 
    actionControlPTT.ShortCut := MainForm.actionControlPTT.ShortCut;
    actionRttyGrab.ShortCut := MainForm.actionRttyGrab.ShortCut;
+   actionRttyGrabRev.ShortCut := MainForm.actionRttyGrabRev.ShortCut;
 
    actionPlayMessageA01.SecondaryShortCuts.Assign(MainForm.actionPlayMessageA01.SecondaryShortCuts);
    actionPlayMessageA02.SecondaryShortCuts.Assign(MainForm.actionPlayMessageA02.SecondaryShortCuts);
@@ -903,6 +965,7 @@ begin
 
    actionControlPTT.SecondaryShortCuts.Assign(MainForm.actionControlPTT.SecondaryShortCuts);
    actionRttyGrab.SecondaryShortCuts.Assign(MainForm.actionRttyGrab.SecondaryShortCuts);
+   actionRttyGrabRev.SecondaryShortCuts.Assign(MainForm.actionRttyGrabRev.SecondaryShortCuts);
 end;
 
 function TTTYConsole.GetFontSize(): Integer;
@@ -974,6 +1037,11 @@ begin
    actionRttyGrabExecute(nil);
 end;
 
+procedure TTTYConsole.GrabReverse();
+begin
+   actionRttyGrabRevExecute(nil);
+end;
+
 procedure TTTYConsole.RemoveCallsign(strCall: string);
 var
    Index: Integer;
@@ -1011,6 +1079,15 @@ begin
 
    CallsignList.Color := dmZLogGlobal.Settings.RTTY.BackColor;
    CallsignList.Font.Color := dmZLogGlobal.Settings.RTTY.ForeColor;
+
+   checkAutoFillNR.Checked := dmZLogGlobal.Settings.RTTY.AutoFillNR;
+   checkAutoPttOff.Checked := dmZLogGlobal.Settings.RTTY.AutoPttOff;
+end;
+
+procedure TTTYConsole.RenewOptions();
+begin
+   dmZLogGlobal.Settings.RTTY.AutoFillNR := checkAutoFillNR.Checked;
+   dmZLogGlobal.Settings.RTTY.AutoPttOff := checkAutoPttOff.Checked;
 end;
 
 procedure TTTYConsole.OneCharSentProc();

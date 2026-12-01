@@ -499,7 +499,7 @@ type
     procedure SaveToFileAsHamlog(Filename: string; nRemarks1Option: Integer; nRemarks2Option: Integer; strRemarks1: string; strRemarks2: string; nCodeOption: Integer; nNameOption: Integer; nTimeOption: Integer; strQslStateText: string; nFreqOption: Integer);
     procedure SaveToFileAsHamSupport(Filename: string);
     procedure SaveToFileAsAdif(Filename: string);
-    procedure SaveToFileAsSpc(Filename: string);
+    procedure SaveToFileAsSpc(Filename: string; fCutPowerCode: Boolean = False);
     function SplitIotaNr(NR: string): string;
     {$ENDIF}
     function IsDupe(aQSO : TQSO) : Integer;
@@ -3404,11 +3404,21 @@ begin
       ReWrite(F);
 
       offsetmin := FQsoList[0].RSTsent;
-      if offsetmin = _USEUTC then begin
-         offsethour := 0;
+      if offsetmin = _USEUTC then begin   // FROM UTC
+         if nTimeOption = 1 then begin // TO JST
+            offsethour := 9;
+         end
+         else begin     // TO UTC
+            offsethour := 0;
+         end;
       end
-      else begin
-         offsethour := offsetmin div 60;
+      else begin  // FROM JST
+         if nTimeOption = 2 then begin // TO UTC
+            offsethour := offsetmin div 60;
+         end
+         else begin  // TO JST
+            offsethour := 0;
+         end;
       end;
 
       for i := 1 to FQSOList.Count - 1 do begin
@@ -3428,7 +3438,7 @@ begin
                if offsetmin = _USEUTC then begin
                   qsotime := IncHour(qsotime, offsethour);
                end;
-               newoffsetmin := offsetmin;
+               newoffsetmin := 0;
             end;
 
             // UTCìùàÍ
@@ -3957,12 +3967,14 @@ begin
    CloseFile(f);
 end;
 
-procedure TLog.SaveToFileAsSpc(Filename: string);
+procedure TLog.SaveToFileAsSpc(Filename: string; fCutPowerCode: Boolean);
 var
    S: string;
    i: Integer;
    Q: TQSO;
    L: TStringList;
+   nr: string;
+   pwr: string;
 begin
    L := TStringList.Create();
    try
@@ -3974,9 +3986,18 @@ begin
 
          S := Q.Callsign;
          if Q.NrRcvd <> '' then begin
+            nr := Q.NrRcvd;
+
+            if fCutPowerCode = True then begin
+               pwr := RightStr(nr, 1);
+               if (pwr = 'H') or (pwr = 'M') or (pwr = 'L') or (pwr = 'P') then begin
+                  nr := LeftStr(nr, Length(nr) - 1);
+               end;
+            end;
+
             S := S + DupeString(' ', 11);
             S := Copy(S, 1, 11);
-            S := S + Q.NrRcvd;
+            S := S + nr;
          end;
 
          L.Add(S);

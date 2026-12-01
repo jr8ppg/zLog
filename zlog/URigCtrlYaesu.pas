@@ -9,6 +9,7 @@ uses
   URigCtrlLib, UzLogConst, UzLogGlobal, UzLogQSO, CPDrv;
 
 const
+  YAESU_POLL_TIMEOUT = 1000; // milliseconds
   _nil2: AnsiString = AnsiChar($00) + AnsiChar($00);
   _nil3: AnsiString = AnsiChar($00) + AnsiChar($00) + AnsiChar($00);
   _nil4: AnsiString = AnsiChar($00) + AnsiChar($00) + AnsiChar($00) + AnsiChar($00);
@@ -32,9 +33,15 @@ type
   end;
 
   TFT2000 = class(TRig)
+  private
+    FPendingPoll: string;
   protected
+    procedure PollAscii(const LastCommand: AnsiString);
+    procedure CompletePoll(const Command: string);
+    procedure ResumePolling;
     procedure SetRit(flag: Boolean); override;
     procedure SetRitOffset(offset: Integer); override;
+    procedure SetRitOffsetSub(offset: Integer);
     procedure SetXit(flag: Boolean); override;
     procedure FunctionRx(param: string); virtual;
     procedure FunctionTx(param: string); virtual;
@@ -52,7 +59,11 @@ type
     procedure PollingProcess; override;
     procedure Reset; override;
     procedure RitClear; override;
+    procedure RitUp(); override;
+    procedure RitDown(); override;
     procedure SetFreq(Hz: TFrequency; fSetLastFreq: Boolean); override;
+    procedure VfoUp(dial: TRigDial; speed: TDialSpeed); override;
+    procedure VfoDown(dial: TRigDial; speed: TDialSpeed); override;
     procedure SetMode(Q : TQSO); override;
     procedure SetVFO(i : integer); override;
     procedure SetWPM(wpm: Integer); override;
@@ -270,7 +281,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -322,11 +337,15 @@ end;
 
 procedure TFT1000MP.PollingProcess;
 begin
+   if FPollingTimer.Interval = YAESU_POLL_TIMEOUT then
+      BufferString := '';
    FPollingTimer.Enabled := False;
    if FStopRequest = True then begin
       Exit;
    end;
 
+   FPollingTimer.Interval := YAESU_POLL_TIMEOUT;
+   FPollingTimer.Enabled := True;
    WriteData(_nil3 + AnsiChar($03) + AnsiChar($10));
 end;
 
@@ -436,6 +455,7 @@ begin
    FControlPTTSupported := True;
    FToggleBandSupported := True;
    FSelectBandSupported := True;
+   FVfoCtrlSupported := True;
 end;
 
 destructor TFT2000.Destroy;
@@ -533,13 +553,28 @@ begin
             FXit := StrToBoolDef(strTemp, False);
          end;
 
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
+      end;
+
+      // VFO-A FA07011210
+      if strCommand = 'FA' then begin
+         strTemp := string(Copy(S, 3, 8));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[0] := i;
+      end;
+
+      // VFO-B FB07033520;
+      if strCommand = 'FB' then begin
+         strTemp := string(Copy(S, 3, 8));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[1] := i;
       end;
 
       // RX切り替え＝VFO A/B切り替え
       if strCommand = 'FR' then begin
+         if Length(S) < 4 then Exit;
          FunctionRx(string(Copy(S, 3)));
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // メーター値読み出し（0-255を0-100にマップする）
@@ -547,13 +582,21 @@ begin
          ReadMeter(string(Copy(S, 3)));
       end;
 
+      // RIT状態
+      if strCommand = 'RT' then begin
+         FRit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+      end;
+
+      // XIT状態
+      if strCommand = 'XT' then begin
+         FXit := StrToBoolDef(string(Copy(S, 3, 1)), False);
+      end;
+
       if Selected then begin
          UpdateStatus;
       end;
    finally
-      if (FUsePolling = True) or (FInitialPolling = False) then begin
-         FPollingTimer.Enabled := True;
-      end;
+      ResumePolling;
    end;
 end;
 
@@ -598,6 +641,9 @@ end;
 
 procedure TFT2000.Initialize();
 begin
+   FPendingPoll := '';
+   FPollingCount := 0;
+   FInitialPolling := False;
    Inherited;
 
    if FUsePolling = True then begin
@@ -663,28 +709,70 @@ end;
 // P9: Tone Number
 // P10: 0:Simplex 1:Plus Shift 2:Minus Shift
 //
-procedure TFT2000.PollingProcess;
+procedure TFT2000.PollAscii(const LastCommand: AnsiString);
+var
+   Command: AnsiString;
 begin
    FPollingTimer.Enabled := False;
-   if FStopRequest = True then begin
+   if FStopRequest or ((not FUsePolling) and FInitialPolling) then
+      Exit;
+
+   // A pending command here means that its response timed out.
+   if FPendingPoll <> '' then begin
+      BufferString := '';
+   end;
+
+   if (FPollingCount < 0) or (FPollingCount > 3) then
+      FPollingCount := 0;
+
+   case FPollingCount of
+      0, 1: Command := 'IF';
+      2: Command := 'OI';
+      3: Command := LastCommand;
+   end;
+
+   FPendingPoll := string(Command);
+   // Arm before sending, including when the port is disconnected.
+   FPollingTimer.Interval := YAESU_POLL_TIMEOUT;
+   FPollingTimer.Enabled := True;
+   WriteData(Command + ';');
+end;
+
+procedure TFT2000.CompletePoll(const Command: string);
+begin
+   // Unsolicited and extra replies must not advance the polling sequence.
+   if (FPendingPoll = '') or (Command <> FPendingPoll) then
+      Exit;
+
+   FPendingPoll := '';
+   if FPollingCount = 3 then begin
+      FInitialPolling := True;
+      FPollingCount := 1;
+   end
+   else begin
+      Inc(FPollingCount);
+   end;
+end;
+
+procedure TFT2000.ResumePolling;
+begin
+   if FStopRequest or ((not FUsePolling) and FInitialPolling) then begin
+      FPollingTimer.Enabled := False;
       Exit;
    end;
 
-   case FPollingCount of
-      0, 1: begin
-         WriteData('IF;');
-      end;
+   // An unrelated or invalid reply must not cancel the response timeout.
+   if FPendingPoll <> '' then
+      Exit;
 
-      2: begin
-         WriteData('OI;');
-      end;
+   FPollingTimer.Enabled := False;
+   FPollingTimer.Interval := FPollingInterval;
+   FPollingTimer.Enabled := True;
+end;
 
-      3: begin
-         WriteData('FR;');
-         FInitialPolling := True;
-         FPollingCount := 0;
-      end;
-   end;
+procedure TFT2000.PollingProcess;
+begin
+   PollAscii('FR');
 end;
 
 procedure TFT2000.Reset;
@@ -700,6 +788,54 @@ procedure TFT2000.RitClear;
 begin
    Inherited;
    WriteData('RC;');
+end;
+
+procedure TFT2000.RitUp();
+begin
+   Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RU0010;'));
+end;
+
+procedure TFT2000.RitDown();
+begin
+   Inherited;
+
+   if FRitCtrlSupported = False then begin
+      Exit;
+   end;
+
+   WriteData(AnsiString('RD0010;'));
+end;
+
+procedure TFT2000.VfoUp(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of string = ( 'EU0', 'EU1' );
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData(AnsiString(command[dial] + '01;'));
+   end
+   else begin
+      WriteData(AnsiString(command[dial] + '05;'));
+   end;
+end;
+
+procedure TFT2000.VfoDown(dial: TRigDial; speed: TDialSpeed);
+const
+   command: array[rdMain..rdSub] of string = ( 'ED0', 'ED1' );
+begin
+   Inherited;
+   if speed = dsSlow then begin
+      WriteData(AnsiString(command[dial] + '01;'));
+   end
+   else begin
+      WriteData(AnsiString(command[dial] + '05;'));
+   end;
 end;
 
 //
@@ -773,16 +909,24 @@ begin
    else begin
       WriteData('RT0;');
    end;
+   WriteData('RT;');
 end;
 
 procedure TFT2000.SetRitOffset(offset: Integer);
-var
-   CMD: AnsiString;
 begin
    if FRitOffset = offset then begin
       Exit;
    end;
 
+   SetRitOffsetSub(offset);
+
+   Inherited;
+end;
+
+procedure TFT2000.SetRitOffsetSub(offset: Integer);
+var
+   CMD: AnsiString;
+begin
    if offset = 0 then begin
       WriteData('RC;');
    end
@@ -796,8 +940,6 @@ begin
       CMD := AnsiString('RU' + RightStr('0000' + IntToStr(Abs(offset)), 4) + ';');
       WriteData(CMD);
    end;
-
-   Inherited;
 end;
 
 //
@@ -833,6 +975,7 @@ begin
    else begin
       WriteData('XT0;');
    end;
+   WriteData('XT;');
 end;
 
 procedure TFT2000.ControlPTT(fOn: Boolean);
@@ -929,7 +1072,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -996,7 +1143,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -1217,7 +1368,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -1315,7 +1470,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -1330,11 +1489,15 @@ end;
 
 procedure TFT847.PollingProcess;
 begin
+   if FPollingTimer.Interval = YAESU_POLL_TIMEOUT then
+      BufferString := '';
    FPollingTimer.Enabled := False;
    if FStopRequest = True then begin
       Exit;
    end;
 
+   FPollingTimer.Interval := YAESU_POLL_TIMEOUT;
+   FPollingTimer.Enabled := True;
    WriteData(_nil4 + AnsiChar($03));
 end;
 
@@ -1427,6 +1590,8 @@ end;
 
 procedure TFT817.PollingProcess;
 begin
+   if FPollingTimer.Interval = YAESU_POLL_TIMEOUT then
+      BufferString := '';
    FPollingTimer.Enabled := False;
    if FStopRequest = True then begin
       Exit;
@@ -1436,6 +1601,8 @@ begin
       BufferString :='';
       Fchange := False;
    end;
+   FPollingTimer.Interval := YAESU_POLL_TIMEOUT;
+   FPollingTimer.Enabled := True;
    WriteData(_nil4 + AnsiChar($03));
 end;
 
@@ -1445,9 +1612,15 @@ begin
    Inherited SetFreq(Hz, fSetLastFreq);
 
    FPollingTimer.Enabled := False;
-   Fchange := True;
-   sleep(130);    //waitがないとコマンド連投時に後のコマンドが欠落する
-   FPollingTimer.Enabled := True;
+   try
+      Fchange := True;
+      sleep(130);    //waitがないとコマンド連投時に後のコマンドが欠落する
+   finally
+      if not FStopRequest then begin
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
+   end;
 end;
 
 procedure TFT817.SetMode(Q: TQSO);
@@ -1481,9 +1654,15 @@ begin
    FIgnoreRigMode := fIgnoreRigModeBack;
 
    FPollingTimer.Enabled := False;
-   Fchange := True;
-   sleep(130);  //waitがないとコマンド連投時に後のコマンドが欠落する
-   FPollingTimer.Enabled := True;
+   try
+      Fchange := True;
+      sleep(130);  //waitがないとコマンド連投時に後のコマンドが欠落する
+   finally
+      if not FStopRequest then begin
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
+   end;
 end;
 
 { TFT920 }
@@ -1548,7 +1727,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -1602,7 +1785,11 @@ begin
          UpdateStatus;
       end;
    finally
-      FPollingTimer.Enabled := True;
+      if not FStopRequest then begin
+         FPollingTimer.Enabled := False;
+         FPollingTimer.Interval := FPollingInterval;
+         FPollingTimer.Enabled := True;
+      end;
    end;
 end;
 
@@ -1707,19 +1894,22 @@ begin
          strTemp := string(Copy(S, 21, 1));
          FXit := StrToBoolDef(strTemp, False);
 
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // TX切り替え＝VFO A/B切り替え
       if strCommand = 'FT' then begin
+         if Length(S) < 4 then Exit;
          FunctionTx(string(Copy(S, 3)));
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // RX切り替え＝VFO A/B切り替え
       if strCommand = 'FR' then begin
+         if Length(S) < 4 then Exit;
+         if (Self is TFTDX101) and (Length(S) < 5) then Exit;
          FunctionRx(string(Copy(S, 3)));
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // メーター値読み出し（0-255を0-100にマップする）
@@ -1731,34 +1921,13 @@ begin
          UpdateStatus;
       end;
    finally
-      if (FUsePolling = True) or (FInitialPolling = False) then begin
-         FPollingTimer.Enabled := True;
-      end;
+      ResumePolling;
    end;
 end;
 
 procedure TFT991.PollingProcess;
 begin
-   FPollingTimer.Enabled := False;
-   if FStopRequest = True then begin
-      Exit;
-   end;
-
-   case FPollingCount of
-      0, 1: begin
-         WriteData('IF;');
-      end;
-
-      2: begin
-         WriteData('OI;');
-      end;
-
-      3: begin
-         WriteData('FT;');
-         FInitialPolling := True;
-         FPollingCount := 0;
-      end;
-   end;
+   PollAscii('FT');
 end;
 
 procedure TFT991.SetFreq(Hz: TFrequency; fSetLastFreq: Boolean);
@@ -2069,13 +2238,14 @@ begin
          strTemp := string(Copy(S, 23, 1));
          FXit := StrToBoolDef(strTemp, False);
 
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // TX切り替え＝VFO A/B切り替え
       if strCommand = 'FT' then begin
+         if Length(S) < 4 then Exit;
          FunctionTx(string(Copy(S, 3)));
-         Inc(FPollingCount);
+         CompletePoll(strCommand);
       end;
 
       // メーター値読み出し（0-255を0-100にマップする）
@@ -2087,9 +2257,7 @@ begin
          UpdateStatus;
       end;
    finally
-      if (FUsePolling = True) or (FInitialPolling = False) then begin
-         FPollingTimer.Enabled := True;
-      end;
+      ResumePolling;
    end;
 end;
 
@@ -2263,26 +2431,7 @@ end;
 
 procedure TFTDX101.PollingProcess;
 begin
-   FPollingTimer.Enabled := False;
-   if FStopRequest = True then begin
-      Exit;
-   end;
-
-   case FPollingCount of
-      0, 1: begin
-         WriteData('IF;');
-      end;
-
-      2: begin
-         WriteData('OI;');
-      end;
-
-      3: begin
-         WriteData('FR;');
-         FInitialPolling := True;
-         FPollingCount := 0;
-      end;
-   end;
+   PollAscii('FR');
 end;
 
 procedure TFTDX101.AntSelect(no: Integer);

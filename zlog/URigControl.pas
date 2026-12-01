@@ -68,6 +68,9 @@ type
     buttonReconnectRigs: TSpeedButton;
     ledSMeter1: TRLed;
     ledSMeter2: TRLed;
+    buttonDialMain: TSpeedButton;
+    buttonDialSub: TSpeedButton;
+    timerRigUpdate: TTimer;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure buttonReconnectRigsClick(Sender: TObject);
@@ -90,6 +93,7 @@ type
     procedure popupMemoryChPopup(Sender: TObject);
     procedure buttonMemScanClick(Sender: TObject);
     procedure buttongrpFreqMemoryItems5Click(Sender: TObject);
+    procedure timerRigUpdateTimer(Sender: TObject);
   private
     { Private declarations }
     FRigs: TRigArray;
@@ -116,6 +120,7 @@ type
     procedure CustomReplyEvent(Sender: TObject; RigNumber: Integer; Command, Reply: OleVariant);
     function BuildRigObject(rignum: Integer): TRig;
     procedure OnUpdateStatusProc(Sender: TObject; rigno: Integer; currentvfo, VfoA, VfoB, Last: TFrequency; curband: TBand; curmode: TMode);
+    procedure OnUpdateStatusProcSub();
     procedure OnErrorProc(Sender: TObject; msg: string);
     procedure UpdateFreq(currentvfo, VfoA, VfoB, Last: TFrequency; b: TBand; m: TMode);
     procedure SetSendFreq();
@@ -138,6 +143,8 @@ type
 
     procedure SetMemScanRigNo(no: Integer);
     function GetMemScanRigNo(): Integer;
+
+    function GetCtrlDial(): TRigDial;
   public
     { Public declarations }
     function StatusSummaryFreqHz(b: TBand; m: TMode; Hz : TFrequency): string; // returns current rig's band freq mode
@@ -176,6 +183,8 @@ type
     property LastFreq: TFrequency read GetLastFreq write SetLastFreq;
     property ImportRigNo: Integer read GetImportTo write SetImportTo;
     property RigName: string read GetRigName;
+
+    property CtrlDial: TRigDial read GetCtrlDial;
   end;
 
 resourcestring
@@ -225,6 +234,7 @@ begin
    labelMemScan.Caption := '';
    labelScanMemchNo.Caption := '';
    buttonImportAuto.Down := True;
+   timerRigUpdate.Interval := dmZLogGlobal.Settings._rigupdate_interval;
 end;
 
 procedure TRigControl.FormDestroy(Sender: TObject);
@@ -273,6 +283,11 @@ begin
    finally
       Timer1.Enabled := True;
    end;
+end;
+
+procedure TRigControl.timerRigUpdateTimer(Sender: TObject);
+begin
+   OnUpdateStatusProcSub();
 end;
 
 procedure TRigControl.PollingTimerTimer(Sender: TObject);
@@ -546,7 +561,7 @@ begin
          end;
 
          if rname = 'TS-590' then begin
-            rig := TTS2000.Create(rignum, Port, Comm, Timer, b19, b50);
+            rig := TTS590.Create(rignum, Port, Comm, Timer, b19, b50);
          end;
 
          if rname = 'TS-890' then begin
@@ -676,6 +691,7 @@ begin
             TICOM(rig).AudioAcc := ICOMLIST[i].AudioAcc;
             TICOM(rig).AudioMicUsb := ICOMLIST[i].AudioMicUsb;
             TICOM(rig).AudioMicAcc := ICOMLIST[i].AudioMicAcc;
+            TICOM(rig).Command25Supported := ICOMLIST[i].Command25;
 
             if Pos('IC-731', rname) > 0 then begin
                TICOM(rig).Freq4Bytes := True;
@@ -782,6 +798,17 @@ begin
       rig := 5;
    end;
 
+   // RC-28
+   if dmZLogGlobal.Settings._use_rc28 = True then begin
+      buttonDialMain.Visible := True;
+      buttonDialSub.Visible := True;
+   end
+   else begin
+      buttonDialMain.Visible := False;
+      buttonDialSub.Visible := False;
+   end;
+   buttonDialMain.Down := dmZLogGlobal.Settings._use_dial_main;
+
    SetCurrentRig(rig);
 
    SetSendFreq();
@@ -810,6 +837,8 @@ begin
    end;
 
    FCurrentRig := nil;
+
+   dmZLogGlobal.Settings._use_dial_main := buttonDialMain.Down;
 end;
 
 procedure TRigControl.VisibleChangeEvent(Sender: TObject);
@@ -934,9 +963,32 @@ begin
 end;
 
 procedure TRigControl.OnUpdateStatusProc(Sender: TObject; rigno: Integer; currentvfo, VfoA, VfoB, Last: TFrequency; curband: TBand; curmode: TMode);
+begin
+//   FCurrentRig := TRig(Sender);
+end;
+
+procedure TRigControl.OnUpdateStatusProcSub();
 var
    S: string;
+   currentvfo, VfoA, VfoB, Last: TFrequency;
+   curband: TBand;
+   curmode: TMode;
+   rig: TRig;
+   rigno: Integer;
 begin
+   if FCurrentRig = nil then begin
+      Exit;
+   end;
+
+   rig := FCurrentRig;
+   rigno := rig.RigNumber;
+   currentvfo := rig.CurrentVFO;
+   VfoA := rig.FreqOffset + rig.CurrentFreq[0];
+   VfoB := rig.FreqOffset + rig.CurrentFreq[1];
+   Last := rig.FreqOffset + rig.CurrentFreq[currentvfo];
+   curband := rig.CurrentBand;
+   curMode := rig.CurrentMode;
+
    if FRigs[rigno].IgnoreMode = False then begin
       dispVFO.Caption := VFOString[currentvfo];
       if curmode <> CurrentQSO.Mode then begin
@@ -969,7 +1021,7 @@ begin
    end;
 
    // OmniRigÇÃèÍçá
-   if Sender is TOmni then begin
+   if rig is TOmni then begin
       if rigno = 1 then begin
          if FOmniRig.Rig1.Status <> ST_ONLINE then Exit;
          S := FOmniRig.Rig1.RigType;
@@ -985,8 +1037,8 @@ begin
    // DEBUG:RITèÓïÒï\é¶
    if dmZLogGlobal.Settings.FRigShowRitInfo = True then begin
       if currentvfo = 0 then begin
-         if TRig(Sender).Rit = True then begin
-            S := 'RIT ON ' + IntTostr(TRig(Sender).RitOffset);
+         if rig.Rit = True then begin
+            S := 'RIT ON ' + IntTostr(rig.RitOffset);
          end
          else begin
             S := 'RIT OFF';
@@ -997,8 +1049,12 @@ begin
    end;
 
    // S-Meter
-   ledSMeter1.Position := TRig(Sender).SMeter[0];
-   ledSMeter2.Position := TRig(Sender).SMeter[1];
+   ledSMeter1.Position := rig.SMeter[0];
+   ledSMeter2.Position := rig.SMeter[1];
+
+   // RC-28
+   dmZLogKeyer.RC28.F1 := rig.Rit;
+   dmZLogKeyer.RC28.F2 := rig.Xit;
 end;
 
 procedure TRigControl.OnErrorProc(Sender: TObject; msg: string);
@@ -1169,6 +1225,8 @@ begin
    buttonMemoryClear.Enabled := True;
    buttonMemScan.Enabled := True;
    buttongrpFreqMemory.Enabled := True;
+   buttonDialMain.Enabled := True;
+   buttonDialSub.Enabled := True;
 
    FFreqLabel[0].Font.Color := dmZLogGlobal.ZNormalTextColor1;
    FFreqLabel[1].Font.Color := dmZLogGlobal.ZNormalTextColor1;
@@ -1184,12 +1242,16 @@ begin
          MainForm.RigControl.Rigs[i].SetRttyMonitor(True);
       end;
    end;
+
+   timerRigUpdate.Enabled := True;
 end;
 
 procedure TRigControl.PowerOff();
 var
    i: Integer;
 begin
+   timerRigUpdate.Enabled := False;
+
    // RTTY Monitor
    for i := 1 to 4 do begin
       if (MainForm.RigControl.Rigs[i] <> nil) and
@@ -1234,6 +1296,8 @@ begin
    buttonMemScan.Enabled := False;
    buttonMemScan.Down := False;
    buttongrpFreqMemory.Enabled := False;
+   buttonDialMain.Enabled := False;
+   buttonDialSub.Enabled := False;
 
    ledMemScan.Active := False;
    ledMemScan.Status := False;
@@ -1607,12 +1671,22 @@ begin
    end;
 end;
 
+function TRigControl.GetCtrlDial(): TRigDial;
+begin
+   if buttonDialMain.Down = True then begin
+      Result := rdMain;
+   end
+   else begin
+      Result := rdSub;
+   end;
+end;
+
 function TRigControl.IsPowerOn(): Boolean;
 begin
    Result := (ToggleSwitch1.State = tssOn);
 end;
 
-function TRigCOntrol.GetRigName(): string;
+function TRigControl.GetRigName(): string;
 begin
    Result := RigLabel.Caption;
 end;

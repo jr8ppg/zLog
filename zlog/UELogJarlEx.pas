@@ -243,9 +243,6 @@ uses
 {$R *.dfm}
 
 procedure TformELogJarlEx.FormCreate(Sender: TObject);
-var
-   i: Integer;
-   Q: TQSO;
 begin
    Initializing := True;
    FSorted := False;
@@ -581,8 +578,6 @@ procedure TformELogJarlEx.buttonCreateLogClick(Sender: TObject);
 var
    SL: TStringList;
    fname: string;
-   b: TBand;
-   i: Integer;
 begin
    SL := TStringList.Create();
    try
@@ -1271,7 +1266,7 @@ var
 begin
    SL.Add('<LOGSHEET TYPE="ZLOG_REIWA">');
 
-   if FWorkLog.QsoList[0].RSTsent = _USEUTC then begin
+   if FWorkLog.QsoList[0].RSTSent = _USEUTC then begin
       s := 'DATE (UTC)';
    end
    else begin
@@ -1391,6 +1386,10 @@ begin
          for i := 1 to FWorkLog.TotalQSO do begin
             if FWorkLog.QsoList[i].Band = b then begin
                FWorkLog.QsoList[i].Points := 0;
+               FWorkLog.QsoList[i].NewMulti1 := False;
+               FWorkLog.QsoList[i].Multi1 := '';
+               FWorkLog.QsoList[i].NewMulti2 := False;
+               FWorkLog.QsoList[i].Multi2 := '';
             end;
          end;
       end;
@@ -1564,6 +1563,11 @@ var
    Q2: TQSO;
 begin
    FWorkLog.Clear2();
+
+   // TimeZoneをコピー
+   FWorkLog.QSOList[0].RSTSent := Log.QSOList[0].RSTSent;
+
+   // QSOデータをコピー
    for i := 1 to Log.TotalQSO do begin
       Q1 := TQSO.Create();
       Q2 := Log.QSOList[i];
