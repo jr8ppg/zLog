@@ -8,880 +8,892 @@
 コンパイラ生成リソースはバインドされていません。
 */
 
-#define UExceptionDialog_RsThread 64112
-#define UExceptionDialog_RsMissingVersionInfo 64113
-#define UExceptionDialog_RsExceptionStack 64114
-#define UExceptionDialog_RsMainThreadID 64115
-#define UExceptionDialog_RsExceptionThreadID 64116
-#define UExceptionDialog_RsMainThreadCallStack 64117
-#define UExceptionDialog_RsThreadCallStack 64118
-#define UExceptionDialog_RsErrorMessage 64119
-#define UExceptionDialog_RsDetailsIntro 64120
-#define UExceptionDialog_RsUnitVersioningIntro 64121
-#define Main_TMainForm_Unload_MMTTY 64128
-#define Main_TMainForm_NoCwMessages 64129
-#define Main_TMainForm_LogCheckOk 64130
-#define Main_TMainForm_LogCheckError 64131
-#define Main_TMainForm_ConfirmLogCheck 64132
-#define UExceptionDialog_RsAppError 64133
-#define UExceptionDialog_RsExceptionClass 64134
-#define UExceptionDialog_RsExceptionMessage 64135
-#define UExceptionDialog_RsExceptionAddr 64136
-#define UExceptionDialog_RsStackList 64137
-#define UExceptionDialog_RsModulesList 64138
-#define UExceptionDialog_RsOSVersion 64139
-#define UExceptionDialog_RsProcessor 64140
-#define UExceptionDialog_RsMemory 64141
-#define UExceptionDialog_RsScreenRes 64142
-#define UExceptionDialog_RsActiveControl 64143
-#define Main_TMainForm_ConfirmRewindSerialNumber 64144
-#define Main_TMainForm_ConfirmContestPeriod 64145
-#define Main_TMainForm_ConfirmOverwrite 64146
-#define Main_TMainForm_ConfirmModeConvert 64147
-#define Main_TMainForm_No_QTC_Message 64148
-#define Main_TMainForm_Assigned_Another_Function 64149
-#define Main_TMainForm_To_Change_the_mode 64150
-#define Main_TMainForm_To_Change_the_band 64151
-#define Main_TMainForm_rbn_verified 64152
-#define Main_TMainForm_darkmode_changed 64153
-#define Main_TMainForm_partial_nomatch 64154
-#define Main_TMainForm_prev_used_file_notfound 64155
-#define Main_TMainForm_Check_Multi 64156
-#define Main_TMainForm_Check_Zone 64157
-#define Main_TMainForm_Reset_grid_column_widths 64158
-#define Main_TMainForm_Load_MMTTY 64159
-#define Main_TMainForm_Setup_SentNR_handle 64160
-#define Main_TMainForm_New_QSO_Arrived 64161
-#define Main_TMainForm_Select_Operator 64162
-#define Main_TMainForm_JARL_Member_Info 64163
-#define Main_TMainForm_Inquire_JARL_Member_Info 64164
-#define Main_TMainForm_UserDat_not_loaded 64165
-#define Main_TMainForm_ComfirmUploadOpList 64166
-#define Main_TMainForm_ComfirmDownloadOpList 64167
-#define Main_TMainForm_DownloadFile 64168
-#define Main_TMainForm_UploadFile 64169
-#define Main_TMainForm_SoundFileFolderNotSet 64170
-#define Main_TMainForm_Compressing 64171
-#define Main_TMainForm_FailedToCompressSoundFiles 64172
-#define Main_TMainForm_FileNotFound 64173
-#define Main_TMainForm_ComfirmUploadSound 64174
-#define Main_TMainForm_ComfirmDownloadSound 64175
-#define Main_TMainForm_Cannot_merge_current_file 64176
-#define Main_TMainForm_Merging_now 64177
-#define Main_TMainForm_Some_qsos_merged 64178
-#define Main_TMainForm_CtyDat_not_loaded 64179
-#define Main_TMainForm_RIT_XIT_Cleared 64180
-#define Main_TMainForm_Anti_zeroin 64181
-#define Main_TMainForm_Set_CQ_Repeat_Int 64182
-#define Main_TMainForm_Invalid_zone 64183
-#define Main_TMainForm_JudgePeriod 64184
-#define Main_TMainForm_EmptyOpList 64185
-#define Main_TMainForm_Setup_MyCall_first 64186
-#define Main_TMainForm_Setup_SentNR_first 64187
-#define Main_TMainForm_Setup_SentNR_cqzone 64188
-#define Main_TMainForm_Setup_SentNR_ituzone 64189
-#define Main_TMainForm_Setup_SentNR_age 64190
-#define Main_TMainForm_Setup_SentNR_iota 64191
-#define Main_TMainForm_Change_TXNO_QSOs 64192
-#define Main_TMainForm_Need_File_Name 64193
-#define Main_TMainForm_QTC_Sent 64194
-#define Main_TMainForm_QTC_no_shortcut_keys 64195
-#define Main_TMainForm_Less_Than_10min 64196
-#define Main_TMainForm_QSY_Count_Exceeded 64197
-#define Main_TMainForm_Loading_now 64198
-#define Main_TMainForm_Switch_CW_Bank_A 64199
-#define Main_TMainForm_Switch_CW_Bank_B 64200
-#define Main_TMainForm_This_QSO_is_locked 64201
-#define Main_TMainForm_Invalid_number 64202
-#define Main_TMainForm_Callsign_not_entered 64203
-#define Main_TMainForm_Dupe_qso 64204
-#define Main_TMainForm_Thankyou_for_your_qso 64205
-#define Main_TMainForm_CW_port_is_no_set 64206
-#define Main_TMainForm_Not_a_new_multi 64207
-#define URateDialogEx_HOURCAPTION_SHOWLAST 64208
-#define UCFGEdit_Please_enter_the_prov_code 64209
-#define UCFGEdit_Please_enter_the_city_code 64210
-#define UBandPlanEditDialog_Input_Text 64211
-#define UBandPlanEditDialog_Delete_Preset 64212
-#define Main_TMainForm_Enter_Frequency 64213
-#define Main_TMainForm_Comfirm_Delete_Qso 64214
-#define Main_TMainForm_Comfirm_Delete_Qsos 64215
-#define Main_TMainForm_New_Multi_Only 64216
-#define Main_TMainForm_Change_Date 64217
-#define Main_TMainForm_Confirm_Save_Changes 64218
-#define Main_TMainForm_Active_Band_Adjusted 64219
-#define Main_TMainForm_Change_Band_QSOs 64220
-#define Main_TMainForm_Change_Mode_QSOs 64221
-#define Main_TMainForm_Change_Operator_QSOs 64222
-#define Main_TMainForm_Change_Power_QSOs 64223
-#define Web_WebConst_sHTTPItemDefault 64224
-#define Web_WebConst_sHTTPItemProducer 64225
-#define Web_WebConst_sHTTPItemMethod 64226
-#define Web_WebConst_sInternalApplicationError 64227
-#define URateDialog_HOURCAPTION_SHOWFIRST 64228
-#define URateDialog_HOURCAPTION_SHOWCURRENT 64229
-#define URateDialog_HOURCAPTION_SHOWLAST 64230
-#define URateDialogEx_SCOREGRID_TOTAL 64231
-#define URateDialogEx_SCOREGRID_TARGET 64232
-#define URateDialogEx_SCOREGRID_DIFF 64233
-#define URateDialogEx_SCOREGRID_DIFF2 64234
-#define URateDialogEx_SCOREGRID_CUMULATIVE 64235
-#define URateDialogEx_SCOREGRID_WINLOSS_L 64236
-#define URateDialogEx_SCOREGRID_WINLOSS_S 64237
-#define URateDialogEx_HOURCAPTION_SHOWFIRST 64238
-#define URateDialogEx_HOURCAPTION_SHOWCURRENT 64239
-#define UOptions2_Setup_SentNR_prov 64240
-#define UOptions2_Setup_SentNR_city 64241
-#define UOptions2_Setup_SentNR_cqzone 64242
-#define UOptions2_Setup_SentNR_ituzone 64243
-#define UOptions2_Setup_SentNR_age 64244
-#define UOptions2_Setup_SentNR_iota 64245
-#define UOptions2_Setup_SentNR_handle 64246
-#define UOptions2_DoYouWantTheUpperBandsToHaveTheSameSettins 64247
-#define Vcl_EdgeConst_SWebViewFailure 64248
-#define Vcl_EdgeConst_SNoWebView 64249
-#define IEConst_sNotSupportedByEdge 64250
-#define Web_WebConst_sDuplicateActionName 64251
-#define Web_WebConst_sOnlyOneDispatcher 64252
-#define Web_WebConst_sHTTPItemName 64253
-#define Web_WebConst_sHTTPItemURI 64254
-#define Web_WebConst_sHTTPItemEnabled 64255
-#define System_NetConsts_SMimeDuplicateType 64256
-#define System_NetConsts_SMimeTypeEmpty 64257
-#define System_NetConsts_SMimeValueEmpty 64258
-#define System_NetConsts_SMimeWeightOutOfRange 64259
-#define UzLogGlobal_MSG_INVALID_CHARACTER 64260
-#define UFreqMemDialog_THE_COMMAND_IS_ALREADY_IN_USE 64261
-#define UOptions2_Load_CWA_MyMessages 64262
-#define UOptions2_Load_CWB_MyMessages 64263
-#define UOptions2_Load_RTTY_MyMessages 64264
-#define UOptions2_Save_CWA_MyMessages 64265
-#define UOptions2_Save_CWB_MyMessages 64266
-#define UOptions2_Save_RTTY_MyMessages 64267
-#define UOptions2_Reset_CWA_messages_to_default 64268
-#define UOptions2_Reset_CWB_messages_to_default 64269
-#define UOptions2_Reset_RTTY_messages_to_default 64270
-#define UOptions2_Setup_MyCall 64271
-#define System_NetConsts_SNetHttpUnspecifiedCertificate 64272
-#define System_NetConsts_SNetHttpRejectedCertificate 64273
-#define System_NetConsts_SNetHttpClientUnknownError 64274
-#define System_NetConsts_SNetHttpComponentRequestClient 64275
-#define System_NetConsts_SNetHttpHeadersError 64276
-#define System_NetConsts_SNetHttpClientHandleError 64277
-#define System_NetConsts_SNetHttpClientSendError 64278
-#define System_NetConsts_SNetHttpClientReceiveError 64279
-#define System_NetConsts_SNetHttpRequestConnectError 64280
-#define System_NetConsts_SNetHttpRequestOpenError 64281
-#define System_NetConsts_SNetHttpRequestAddHeaderError 64282
-#define System_NetConsts_SNetHttpRequestRemoveHeaderError 64283
-#define System_NetConsts_SNetHttpRequestReadDataError 64284
-#define System_NetConsts_SNetHttpRequestSetTimeoutError 64285
-#define System_NetConsts_SNetHttpCertFileOpenError 64286
-#define System_NetConsts_SNetHttpCertNotFoundError 64287
-#define System_NetConsts_SSchemeAlreadyRegistered 64288
-#define System_NetConsts_SSchemeNotRegistered 64289
-#define System_NetConsts_SCredentialInvalidUserPassword 64290
-#define System_NetConsts_SNetPlatformFunctionNotImplemented 64291
-#define System_NetConsts_SNetSchemeFunctionNotImplemented 64292
-#define System_NetConsts_SNetUriMethodAlreadyAssigned 64293
-#define System_NetConsts_SNetUriURLAlreadyAssigned 64294
-#define System_NetConsts_SNetUriIndexOutOfRange 64295
-#define System_NetConsts_SNetUriInvalid 64296
-#define System_NetConsts_SNetUriParamNotFound 64297
-#define System_NetConsts_SNetUriInvalidRelPath 64298
-#define System_NetConsts_SNetHttpMaxRedirections 64299
-#define System_NetConsts_SNetHttpGetServerCertificate 64300
-#define System_NetConsts_SNetHttpInvalidServerCertificate 64301
-#define System_NetConsts_SNetHttpServerCertificateNotAccepted 64302
-#define System_NetConsts_SNetHttpEmptyCertificateList 64303
-#define IdResourceStrings_RSSetSizeExceeded 64304
-#define System_JSONConsts_SUTF8Start 64305
-#define System_JSONConsts_SUTF8UnexpectedByte 64306
-#define System_JSONConsts_SUTF8InvalidHeaderByte 64307
-#define System_JSONConsts_SJSONSyntaxError 64308
-#define System_JSONConsts_SJSONLocation 64309
-#define System_JSONConsts_STooMuchNesting 64310
-#define System_JSONConsts_SValueNotFound 64311
-#define System_JSONConsts_SCannotConvertJSONValueToType 64312
-#define System_JSONConsts_SCannotAddJSONValue 64313
-#define System_JSONConsts_SJSONPathUnexpectedRootChar 64314
-#define System_JSONConsts_SJSONPathEndedOpenBracket 64315
-#define System_JSONConsts_SJSONPathEndedOpenString 64316
-#define System_JSONConsts_SJSONPathInvalidArrayIndex 64317
-#define System_JSONConsts_SJSONPathUnexpectedIndexedChar 64318
-#define System_JSONConsts_SJSONPathDotsEmptyName 64319
-#define IdResourceStrings_RSStackETOOMANYREFS 64320
-#define IdResourceStrings_RSStackETIMEDOUT 64321
-#define IdResourceStrings_RSStackECONNREFUSED 64322
-#define IdResourceStrings_RSStackELOOP 64323
-#define IdResourceStrings_RSStackENAMETOOLONG 64324
-#define IdResourceStrings_RSStackEHOSTDOWN 64325
-#define IdResourceStrings_RSStackEHOSTUNREACH 64326
-#define IdResourceStrings_RSStackENOTEMPTY 64327
-#define IdResourceStrings_RSStackHOST_NOT_FOUND 64328
-#define IdResourceStrings_RSStackClassUndefined 64329
-#define IdResourceStrings_RSStackAlreadyCreated 64330
-#define IdResourceStrings_RSInvalidServiceName 64331
-#define IdResourceStrings_RSInvalidIPv6Address 64332
-#define IdResourceStrings_RSIPVersionUnsupported 64333
-#define IdResourceStrings_RSNotAllBytesSent 64334
-#define IdResourceStrings_RSPackageSizeTooBig 64335
-#define IdResourceStrings_RSStackEPROTONOSUPPORT 64336
-#define IdResourceStrings_RSStackESOCKTNOSUPPORT 64337
-#define IdResourceStrings_RSStackEOPNOTSUPP 64338
-#define IdResourceStrings_RSStackEPFNOSUPPORT 64339
-#define IdResourceStrings_RSStackEAFNOSUPPORT 64340
-#define IdResourceStrings_RSStackEADDRINUSE 64341
-#define IdResourceStrings_RSStackEADDRNOTAVAIL 64342
-#define IdResourceStrings_RSStackENETDOWN 64343
-#define IdResourceStrings_RSStackENETUNREACH 64344
-#define IdResourceStrings_RSStackENETRESET 64345
-#define IdResourceStrings_RSStackECONNABORTED 64346
-#define IdResourceStrings_RSStackECONNRESET 64347
-#define IdResourceStrings_RSStackENOBUFS 64348
-#define IdResourceStrings_RSStackEISCONN 64349
-#define IdResourceStrings_RSStackENOTCONN 64350
-#define IdResourceStrings_RSStackESHUTDOWN 64351
-#define IdResourceStrings_RSWinsockLoadError 64352
-#define IdResourceStrings_RSStackError 64353
-#define IdResourceStrings_RSStackEINTR 64354
-#define IdResourceStrings_RSStackEBADF 64355
-#define IdResourceStrings_RSStackEACCES 64356
-#define IdResourceStrings_RSStackEFAULT 64357
-#define IdResourceStrings_RSStackEINVAL 64358
-#define IdResourceStrings_RSStackEMFILE 64359
-#define IdResourceStrings_RSStackEWOULDBLOCK 64360
-#define IdResourceStrings_RSStackEINPROGRESS 64361
-#define IdResourceStrings_RSStackEALREADY 64362
-#define IdResourceStrings_RSStackENOTSOCK 64363
-#define IdResourceStrings_RSStackEDESTADDRREQ 64364
-#define IdResourceStrings_RSStackEMSGSIZE 64365
-#define IdResourceStrings_RSStackEPROTOTYPE 64366
-#define IdResourceStrings_RSStackENOPROTOOPT 64367
-#define System_Bindings_Consts_sStrToFloatDesc 64368
-#define System_Bindings_Consts_sFloatToInteger 64369
-#define System_Bindings_Consts_sFloatToIntegerDesc 64370
-#define System_Bindings_Consts_sTStringsToString 64371
-#define System_Bindings_Consts_sTStringToStringDesc 64372
-#define System_Bindings_Consts_sStringToTStrings 64373
-#define System_Bindings_Consts_sStringToTStringsDesc 64374
-#define System_Bindings_Consts_sStringToChar 64375
-#define System_Bindings_Consts_sStringToCharDesc 64376
-#define IdResourceStrings_RSInvalidSourceArray 64377
-#define IdResourceStrings_RSInvalidDestinationArray 64378
-#define IdResourceStrings_RSCharIndexOutOfBounds 64379
-#define IdResourceStrings_RSInvalidCharCount 64380
-#define IdResourceStrings_RSInvalidDestinationIndex 64381
-#define IdResourceStrings_RSInvalidCodePage 64382
-#define IdResourceStrings_RSWinsockCallError 64383
-#define System_Bindings_Consts_sNilToStringDesc 64384
-#define System_Bindings_Consts_sNilToBoolean 64385
-#define System_Bindings_Consts_sNilToBooleanDesc 64386
-#define System_Bindings_Consts_sNilToVariant 64387
-#define System_Bindings_Consts_sNilToVariantDesc 64388
-#define System_Bindings_Consts_sStringToVariant 64389
-#define System_Bindings_Consts_sStringToVariantDesc 64390
-#define System_Bindings_Consts_sFloatToVariant 64391
-#define System_Bindings_Consts_sFloatToVariantDesc 64392
-#define System_Bindings_Consts_sIntToVariant 64393
-#define System_Bindings_Consts_sIntToVariantDesc 64394
-#define System_Bindings_Consts_sBoolToVariant 64395
-#define System_Bindings_Consts_sBoolToVariantDesc 64396
-#define System_Bindings_Consts_sVariantToBool 64397
-#define System_Bindings_Consts_sVariantToBoolDesc 64398
-#define System_Bindings_Consts_sStrToFloat 64399
-#define System_Bindings_Consts_sNilToNumberDesc 64400
-#define System_Bindings_Consts_sIntegerToString 64401
-#define System_Bindings_Consts_sIntegerToStringDesc 64402
-#define System_Bindings_Consts_sStringToInteger 64403
-#define System_Bindings_Consts_sStringToIntegerDesc 64404
-#define System_Bindings_Consts_sFloatToString 64405
-#define System_Bindings_Consts_sFloatToStringDesc 64406
-#define System_Bindings_Consts_sStrToTDateTime 64407
-#define System_Bindings_Consts_sStrToTDateTimeDesc 64408
-#define System_Bindings_Consts_sTDateTimeToStr 64409
-#define System_Bindings_Consts_sTDateTimeToStrDesc 64410
-#define System_Bindings_Consts_sStrToTDate 64411
-#define System_Bindings_Consts_sStrToTDateDesc 64412
-#define System_Bindings_Consts_sStrToTTime 64413
-#define System_Bindings_Consts_sStrToTTimeDesc 64414
-#define System_Bindings_Consts_sNilToString 64415
-#define System_Bindings_Consts_sPersistentToPersistentDesc 64416
-#define System_Bindings_Consts_sPersistentToString 64417
-#define System_Bindings_Consts_sPersistentToStringDesc 64418
-#define System_Bindings_Consts_sBoolToString 64419
-#define System_Bindings_Consts_sBoolToStringDesc 64420
-#define System_Bindings_Consts_sStringToBool 64421
-#define System_Bindings_Consts_sStringToBoolDesc 64422
-#define System_Bindings_Consts_sBoolToInteger 64423
-#define System_Bindings_Consts_sBoolToIntegerDesc 64424
-#define System_Bindings_Consts_sIntegerToBool 64425
-#define System_Bindings_Consts_sIntegerToBoolDesc 64426
-#define System_Bindings_Consts_sBoolToFloat 64427
-#define System_Bindings_Consts_sBoolToFloatDesc 64428
-#define System_Bindings_Consts_sFloatToBool 64429
-#define System_Bindings_Consts_sFloatToBoolDesc 64430
-#define System_Bindings_Consts_sNilToNumber 64431
-#define System_Bindings_Consts_sUnsupportedGroup 64432
-#define System_Bindings_Consts_sObjectTypeNotRegistered 64433
-#define System_Bindings_Consts_sScopeClassNotRegistered 64434
-#define System_Bindings_Consts_sScopeClassAlreadyRegistered 64435
-#define System_Bindings_Consts_sInvalidCustomWrapper 64436
-#define System_Bindings_Consts_sPropertyNotFound 64437
-#define System_Bindings_Consts_sNoGetterOrSetter 64438
-#define System_Bindings_Consts_sUpdateOutputLocFailed 64439
-#define System_Bindings_Consts_sNoOutputScopes 64440
-#define System_Bindings_Consts_sVirtualMemberReadOnly 64441
-#define System_Bindings_Consts_sConvertWrapperFail 64442
-#define System_Bindings_Consts_sNilToTDateTime 64443
-#define System_Bindings_Consts_sNilToTDateTimeDesc 64444
-#define System_Bindings_Consts_sNilToTStrings 64445
-#define System_Bindings_Consts_sNilToTStringsDesc 64446
-#define System_Bindings_Consts_sPersistentToPersistent 64447
-#define System_Bindings_Consts_sBoolOpFail 64448
-#define System_Bindings_Consts_sBoolNegateOpFail 64449
-#define System_Bindings_Consts_sParserUnexpected 64450
-#define System_Bindings_Consts_sInvalidFloatingPt 64451
-#define System_Bindings_Consts_sInvalidFloatingPtExpt 64452
-#define System_Bindings_Consts_sUnterminatedString 64453
-#define System_Bindings_Consts_sInvalidOperator 64454
-#define System_Bindings_Consts_sInvalidOperatorNum 64455
-#define System_Bindings_Consts_sExpectedEOF 64456
-#define System_Bindings_Consts_sTooManyArgs 64457
-#define System_Bindings_Consts_sExpectedIdentifier 64458
-#define System_Bindings_Consts_sExpressionTooComplex 64459
-#define System_Bindings_Consts_sEvalStackOverflow 64460
-#define System_Bindings_Consts_sLookupError 64461
-#define System_Bindings_Consts_sInvokeError 64462
-#define System_Bindings_Consts_sUnsupportedWrapper 64463
-#define System_Bindings_Consts_sUnsupportedManager 64464
-#define System_Bindings_Consts_sClassTypeNotFound 64465
-#define System_Bindings_Consts_sOutputIsReadOnly 64466
-#define System_Bindings_Consts_sUnavailNotifier 64467
-#define System_Bindings_Consts_sConverterNotFound 64468
-#define System_Bindings_Consts_sConverterIDNotFound 64469
-#define System_Bindings_Consts_sConverterIDNotRegistered 64470
-#define System_Bindings_Consts_sDuplicatedConverterType 64471
-#define System_Bindings_Consts_sDuplicatedConverterType2 64472
-#define System_Bindings_Consts_sMismatchArgCount 64473
-#define System_Bindings_Consts_sAddOpFail 64474
-#define System_Bindings_Consts_sSubtractOpFail 64475
-#define System_Bindings_Consts_sMultiplyOpFail 64476
-#define System_Bindings_Consts_sDivideOpFail 64477
-#define System_Bindings_Consts_sNegateOpFail 64478
-#define System_Bindings_Consts_sCompareOpFail 64479
-#define UQTCForm_QTC_DONE 64480
-#define UQTCForm_QTC_SEND 64481
-#define UQTCForm_QTC_SENT 64482
-#define UOperatorEdit_PLEASE_ENTER_OPS_CALLSIGN 64483
-#define UOptions_SELECT_FOLDER 64484
-#define UOptions_PLEASE_INPUT_OFFSET_FREQ 64485
-#define UOptions_Installed_Plugins_Disabled 64486
-#define UOptions_DoYouWantTheFollowingBandsToHaveTheSameSettins 64487
-#define UOptions_EnterTheFullPathOfRootFolder 64488
-#define UOptions_zLogRootFolderNotExist 64489
-#define UOptions_RigIsNotAssignedToAntBand 64490
-#define UOptions_BandsHaveNoRigsAssigned 64491
-#define URigControl_RECONNECT_ALL_RIGS 64492
-#define System_Bindings_Consts_sOwnerNotFound 64493
-#define System_Bindings_Consts_sScopeObjNull 64494
-#define System_Bindings_Consts_sUncompiledExpression 64495
-#define UZLinkForm_Disconnect_ZSERVER 64496
-#define UZLinkForm_FileDownloadFailed 64497
-#define UZLinkForm_FileDownloadSuccessfully 64498
-#define UZLinkForm_NoFilesFoundToUpload 64499
-#define UZLinkForm_FileUploadSuccessfully 64500
-#define UZLinkForm_ZServerSettingsNotConfigured 64501
-#define UZLinkForm_ZServerSecureNotConfigured 64502
-#define UZLinkForm_ZServerIsNotSecureMode 64503
-#define UZLinkForm_UnableToLoginToZServer 64504
-#define UComm_UComm_Connect 64505
-#define UComm_UComm_Disconnect 64506
-#define UComm_UComm_Connecting 64507
-#define UComm_UComm_Disconnecting 64508
-#define UComm_UComm_SecondsLeft 64509
-#define UComm_UComm_ExceededLimit 64510
-#define UComm_UComm_SiteChanging 64511
-#define OverbyteIcsCharsetUtils_sLatin9 64512
-#define OverbyteIcsCharsetUtils_sThaiWindows 64513
-#define OverbyteIcsCharsetUtils_sTurkishISO 64514
-#define OverbyteIcsCharsetUtils_sTurkishWindows 64515
-#define OverbyteIcsCharsetUtils_sUnicodeUTF7 64516
-#define OverbyteIcsCharsetUtils_sUnicodeUTF8 64517
-#define OverbyteIcsCharsetUtils_sVietnameseWindows 64518
-#define OverbyteIcsCharsetUtils_sWesternEuropeanISO 64519
-#define OverbyteIcsCharsetUtils_sWesternEuropeanWindows 64520
-#define UBandScope2_SHOW_ALLBANDS 64521
-#define UBandScope2_SHOW_CURRENT 64522
-#define UBandScope2_MENU_BLOCK_THIS_SPOT 64523
-#define UBandScope2_MENU_EDIT_BLOCKLIST 64524
-#define UZLinkForm_This_will_delete_all_data_and_loads_data_using_zlink 64525
-#define UZLinkForm_ZServer_connection_failed 64526
-#define UZLinkForm_Connect_ZSERVER 64527
-#define OverbyteIcsCharsetUtils_sChineseSimplifiedGB18030 64528
-#define OverbyteIcsCharsetUtils_sChineseSimplifiedGB2312 64529
-#define OverbyteIcsCharsetUtils_sChineseSimplifiedHZ 64530
-#define OverbyteIcsCharsetUtils_sCyrillicISO 64531
-#define OverbyteIcsCharsetUtils_sCyrillicKOI8R 64532
-#define OverbyteIcsCharsetUtils_sCyrillicKOI8U 64533
-#define OverbyteIcsCharsetUtils_sCyrillicWindows 64534
-#define OverbyteIcsCharsetUtils_sEstonianISO 64535
-#define OverbyteIcsCharsetUtils_sGreekISO 64536
-#define OverbyteIcsCharsetUtils_sGreekWindows 64537
-#define OverbyteIcsCharsetUtils_sHebrewISOLogical 64538
-#define OverbyteIcsCharsetUtils_sHebrewISOVisual 64539
-#define OverbyteIcsCharsetUtils_sHebrewWindows 64540
-#define OverbyteIcsCharsetUtils_sJapaneseJIS 64541
-#define OverbyteIcsCharsetUtils_sKorean 64542
-#define OverbyteIcsCharsetUtils_sKoreanEUC 64543
-#define Vcl_OleConst_sNoRunningObject 64544
-#define Data_DBConsts_SBcdOverflow 64545
-#define Data_DBConsts_SInvalidBcdValue 64546
-#define Data_DBConsts_SCouldNotParseTimeStamp 64547
-#define Data_DBConsts_SInvalidSqlTimeStamp 64548
-#define Vcl_Imaging_JConsts_sChangeJPGSize 64549
-#define Vcl_Imaging_JConsts_sJPEGError 64550
-#define Vcl_Imaging_JConsts_sJPEGImageFile 64551
-#define UOperatorPowerDialog_DoYouWantTheUpperBandsToHaveTheSameSettins 64552
-#define OverbyteIcsCharsetUtils_sArabicISO 64553
-#define OverbyteIcsCharsetUtils_sArabicWindows 64554
-#define OverbyteIcsCharsetUtils_sBalticISO 64555
-#define OverbyteIcsCharsetUtils_sBalticWindows 64556
-#define OverbyteIcsCharsetUtils_sCentralEuropeanISO 64557
-#define OverbyteIcsCharsetUtils_sCentralEuropeanWindows 64558
-#define OverbyteIcsCharsetUtils_sChineseTraditionalBig5 64559
-#define Vcl_Imaging_pnglang_EPNGUnexpectedEndText 64560
-#define Vcl_Imaging_pnglang_EPNGNoImageDataText 64561
-#define Vcl_Imaging_pnglang_EPNGCannotAddChunkText 64562
-#define Vcl_Imaging_pnglang_EPNGCannotAddInvalidImageText 64563
-#define Vcl_Imaging_pnglang_EPNGCouldNotLoadResourceText 64564
-#define Vcl_Imaging_pnglang_EPNGOutMemoryText 64565
-#define Vcl_Imaging_pnglang_EPNGCannotChangeTransparentText 64566
-#define Vcl_Imaging_pnglang_EPNGHeaderNotPresentText 64567
-#define Vcl_Imaging_pnglang_EInvalidNewSize 64568
-#define Vcl_Imaging_pnglang_EInvalidSpec 64569
-#define Vcl_Imaging_pnglang_EPNGInvalidBitDepthText 64570
-#define Vcl_OleConst_SBadPropValue 64571
-#define Vcl_OleConst_SCannotActivate 64572
-#define Vcl_OleConst_SNoWindowHandle 64573
-#define Vcl_OleConst_SInvalidLicense 64574
-#define Vcl_OleConst_SNotLicensed 64575
-#define System_RegularExpressionsConsts_SRegExStringsRequired 64576
-#define System_RegularExpressionsConsts_SRegExIndexOutOfBounds 64577
-#define Vcl_Imaging_pnglang_EPngInvalidCRCText 64578
-#define Vcl_Imaging_pnglang_EPNGInvalidIHDRText 64579
-#define Vcl_Imaging_pnglang_EPNGMissingMultipleIDATText 64580
-#define Vcl_Imaging_pnglang_EPNGZLIBErrorText 64581
-#define Vcl_Imaging_pnglang_EPNGInvalidPaletteText 64582
-#define Vcl_Imaging_pnglang_EPNGInvalidFileHeaderText 64583
-#define Vcl_Imaging_pnglang_EPNGIHDRNotFirstText 64584
-#define Vcl_Imaging_pnglang_EPNGSizeExceedsText 64585
-#define Vcl_Imaging_pnglang_EPNGUnknownPalEntryText 64586
-#define Vcl_Imaging_pnglang_EPNGUnknownCriticalChunkText 64587
-#define Vcl_Imaging_pnglang_EPNGUnknownCompressionText 64588
-#define Vcl_Imaging_pnglang_EPNGUnknownInterlaceText 64589
-#define Vcl_Imaging_pnglang_EPNGUnknownColorTypeText 64590
-#define Vcl_Imaging_pnglang_EPNGCannotAssignChunkText 64591
-#define JclResources_RsProductTypeDatacenterServer 64592
-#define JclResources_RsProductTypeEnterprise 64593
-#define JclResources_RsProductTypeWebEdition 64594
-#define JclResources_RsCannotWriteRefStream 64595
-#define JclResources_RsInvalidMMFName 64596
-#define JclResources_RsInvalidMMFEmpty 64597
-#define JclResources_RsHasNotTD32Info 64598
-#define JclResources_RsEUnexpectedEOSeq 64599
-#define JclResources_RsWin32Error 64600
-#define JclResources_RsELibraryNotFound 64601
-#define JclResources_RsEFunctionNotFound 64602
-#define UzLogConst_RigPortActionList 64603
-#define System_RegularExpressionsConsts_SRegExMissingExpression 64604
-#define System_RegularExpressionsConsts_SRegExExpressionError 64605
-#define System_RegularExpressionsConsts_SRegExStudyError 64606
-#define System_RegularExpressionsConsts_SRegExMatchRequired 64607
-#define JclResources_RsOSVersionWin8RT 64608
-#define JclResources_RsOSVersionWinServer2012 64609
-#define JclResources_RsOSVersionWin81 64610
-#define JclResources_RsOSVersionWin81RT 64611
-#define JclResources_RsOSVersionWinServer2012R2 64612
-#define JclResources_RsOSVersionWin10 64613
-#define JclResources_RsOSVersionWinServer2016 64614
-#define JclResources_RsOSVersionWinServer2019 64615
-#define JclResources_RsOSVersionWinServer2022 64616
-#define JclResources_RsOSVersionWinServer 64617
-#define JclResources_RsOSVersionWin11 64618
-#define JclResources_RsProductTypeWorkStation 64619
-#define JclResources_RsProductTypeServer 64620
-#define JclResources_RsProductTypeAdvancedServer 64621
-#define JclResources_RsProductTypePersonal 64622
-#define JclResources_RsProductTypeProfessional 64623
-#define JclResources_RsOSVersionWin95OSR2 64624
-#define JclResources_RsOSVersionWin98 64625
-#define JclResources_RsOSVersionWin98SE 64626
-#define JclResources_RsOSVersionWinME 64627
-#define JclResources_RsOSVersionWinNT3 64628
-#define JclResources_RsOSVersionWinNT4 64629
-#define JclResources_RsOSVersionWin2000 64630
-#define JclResources_RsOSVersionWinXP 64631
-#define JclResources_RsOSVersionWin2003 64632
-#define JclResources_RsOSVersionWin2003R2 64633
-#define JclResources_RsOSVersionWinXP64 64634
-#define JclResources_RsOSVersionWinVista 64635
-#define JclResources_RsOSVersionWinServer2008 64636
-#define JclResources_RsOSVersionWin7 64637
-#define JclResources_RsOSVersionWinServer2008R2 64638
-#define JclResources_RsOSVersionWin8 64639
-#define JclResources_RsIntelCacheDescrD7 64640
-#define JclResources_RsIntelCacheDescrD8 64641
-#define JclResources_RsIntelCacheDescrDC 64642
-#define JclResources_RsIntelCacheDescrDD 64643
-#define JclResources_RsIntelCacheDescrDE 64644
-#define JclResources_RsIntelCacheDescrE2 64645
-#define JclResources_RsIntelCacheDescrE3 64646
-#define JclResources_RsIntelCacheDescrE4 64647
-#define JclResources_RsIntelCacheDescrEA 64648
-#define JclResources_RsIntelCacheDescrEB 64649
-#define JclResources_RsIntelCacheDescrEC 64650
-#define JclResources_RsIntelCacheDescrF0 64651
-#define JclResources_RsIntelCacheDescrF1 64652
-#define JclResources_RsIntelCacheDescrFF 64653
-#define JclResources_RsUnknownAMDModel 64654
-#define JclResources_RsOSVersionWin95 64655
-#define JclResources_RsIntelCacheDescr84 64656
-#define JclResources_RsIntelCacheDescr85 64657
-#define JclResources_RsIntelCacheDescr86 64658
-#define JclResources_RsIntelCacheDescr87 64659
-#define JclResources_RsIntelCacheDescrB0 64660
-#define JclResources_RsIntelCacheDescrB1 64661
-#define JclResources_RsIntelCacheDescrB2 64662
-#define JclResources_RsIntelCacheDescrB3 64663
-#define JclResources_RsIntelCacheDescrB4 64664
-#define JclResources_RsIntelCacheDescrBA 64665
-#define JclResources_RsIntelCacheDescrC0 64666
-#define JclResources_RsIntelCacheDescrCA 64667
-#define JclResources_RsIntelCacheDescrD0 64668
-#define JclResources_RsIntelCacheDescrD1 64669
-#define JclResources_RsIntelCacheDescrD2 64670
-#define JclResources_RsIntelCacheDescrD6 64671
-#define JclResources_RsIntelCacheDescr68 64672
-#define JclResources_RsIntelCacheDescr70 64673
-#define JclResources_RsIntelCacheDescr71 64674
-#define JclResources_RsIntelCacheDescr72 64675
-#define JclResources_RsIntelCacheDescr73 64676
-#define JclResources_RsIntelCacheDescr76 64677
-#define JclResources_RsIntelCacheDescr78 64678
-#define JclResources_RsIntelCacheDescr79 64679
-#define JclResources_RsIntelCacheDescr7A 64680
-#define JclResources_RsIntelCacheDescr7B 64681
-#define JclResources_RsIntelCacheDescr7C 64682
-#define JclResources_RsIntelCacheDescr7D 64683
-#define JclResources_RsIntelCacheDescr7F 64684
-#define JclResources_RsIntelCacheDescr80 64685
-#define JclResources_RsIntelCacheDescr82 64686
-#define JclResources_RsIntelCacheDescr83 64687
-#define JclResources_RsIntelCacheDescr4E 64688
-#define JclResources_RsIntelCacheDescr4F 64689
-#define JclResources_RsIntelCacheDescr50 64690
-#define JclResources_RsIntelCacheDescr51 64691
-#define JclResources_RsIntelCacheDescr52 64692
-#define JclResources_RsIntelCacheDescr55 64693
-#define JclResources_RsIntelCacheDescr56 64694
-#define JclResources_RsIntelCacheDescr57 64695
-#define JclResources_RsIntelCacheDescr59 64696
-#define JclResources_RsIntelCacheDescr5A 64697
-#define JclResources_RsIntelCacheDescr5B 64698
-#define JclResources_RsIntelCacheDescr5C 64699
-#define JclResources_RsIntelCacheDescr5D 64700
-#define JclResources_RsIntelCacheDescr60 64701
-#define JclResources_RsIntelCacheDescr66 64702
-#define JclResources_RsIntelCacheDescr67 64703
-#define JclResources_RsIntelCacheDescr3D 64704
-#define JclResources_RsIntelCacheDescr3E 64705
-#define JclResources_RsIntelCacheDescr40 64706
-#define JclResources_RsIntelCacheDescr41 64707
-#define JclResources_RsIntelCacheDescr42 64708
-#define JclResources_RsIntelCacheDescr43 64709
-#define JclResources_RsIntelCacheDescr44 64710
-#define JclResources_RsIntelCacheDescr45 64711
-#define JclResources_RsIntelCacheDescr46 64712
-#define JclResources_RsIntelCacheDescr47 64713
-#define JclResources_RsIntelCacheDescr48 64714
-#define JclResources_RsIntelCacheDescr49 64715
-#define JclResources_RsIntelCacheDescr4A 64716
-#define JclResources_RsIntelCacheDescr4B 64717
-#define JclResources_RsIntelCacheDescr4C 64718
-#define JclResources_RsIntelCacheDescr4D 64719
-#define JclResources_RsIntelCacheDescr0A 64720
-#define JclResources_RsIntelCacheDescr0B 64721
-#define JclResources_RsIntelCacheDescr0C 64722
-#define JclResources_RsIntelCacheDescr0D 64723
-#define JclResources_RsIntelCacheDescr0E 64724
-#define JclResources_RsIntelCacheDescr21 64725
-#define JclResources_RsIntelCacheDescr22 64726
-#define JclResources_RsIntelCacheDescr23 64727
-#define JclResources_RsIntelCacheDescr25 64728
-#define JclResources_RsIntelCacheDescr29 64729
-#define JclResources_RsIntelCacheDescr2C 64730
-#define JclResources_RsIntelCacheDescr30 64731
-#define JclResources_RsIntelCacheDescr39 64732
-#define JclResources_RsIntelCacheDescr3A 64733
-#define JclResources_RsIntelCacheDescr3B 64734
-#define JclResources_RsIntelCacheDescr3C 64735
-#define JclResources_RsPePkgImplicit 64736
-#define JclResources_RsUnableToOpenKeyRead 64737
-#define JclResources_RsUnableToAccessValue 64738
-#define JclResources_RsWrongDataType 64739
-#define JclResources_RsInconsistentPath 64740
-#define JclResources_RsSynchCreateMutex 64741
-#define JclResources_RsSynchOpenMutex 64742
-#define JclResources_RsIntelCacheDescr00 64743
-#define JclResources_RsIntelCacheDescr01 64744
-#define JclResources_RsIntelCacheDescr02 64745
-#define JclResources_RsIntelCacheDescr03 64746
-#define JclResources_RsIntelCacheDescr04 64747
-#define JclResources_RsIntelCacheDescr05 64748
-#define JclResources_RsIntelCacheDescr06 64749
-#define JclResources_RsIntelCacheDescr08 64750
-#define JclResources_RsIntelCacheDescr09 64751
-#define JclResources_RsPeDEBUG_OMAP_TO_SRC 64752
-#define JclResources_RsPeDEBUG_OMAP_FROM_SRC 64753
-#define JclResources_RsPePkgExecutable 64754
-#define JclResources_RsPePkgPackage 64755
-#define JclResources_PsPePkgLibrary 64756
-#define JclResources_RsPePkgNeverBuild 64757
-#define JclResources_RsPePkgDesignOnly 64758
-#define JclResources_RsPePkgRunOnly 64759
-#define JclResources_RsPePkgIgnoreDupUnits 64760
-#define JclResources_RsPePkgV3Produced 64761
-#define JclResources_RsPePkgProducerUndefined 64762
-#define JclResources_RsPePkgBCB4Produced 64763
-#define JclResources_RsPePkgDelphi4Produced 64764
-#define JclResources_RsPePkgMain 64765
-#define JclResources_RsPePkgWeak 64766
-#define JclResources_RsPePkgOrgWeak 64767
-#define JclResources_RsPeMACHINE_M32R 64768
-#define JclResources_RsPeMACHINE_CEE 64769
-#define JclResources_RsPeSUBSYSTEM_UNKNOWN 64770
-#define JclResources_RsPeSUBSYSTEM_NATIVE 64771
-#define JclResources_RsPeSUBSYSTEM_WINDOWS_GUI 64772
-#define JclResources_RsPeSUBSYSTEM_WINDOWS_CUI 64773
-#define JclResources_RsPeSUBSYSTEM_OS2_CUI 64774
-#define JclResources_RsPeSUBSYSTEM_POSIX_CUI 64775
-#define JclResources_RsPeSUBSYSTEM_RESERVED8 64776
-#define JclResources_RsPeDEBUG_UNKNOWN 64777
-#define JclResources_RsPeDEBUG_COFF 64778
-#define JclResources_RsPeDEBUG_CODEVIEW 64779
-#define JclResources_RsPeDEBUG_FPO 64780
-#define JclResources_RsPeDEBUG_MISC 64781
-#define JclResources_RsPeDEBUG_EXCEPTION 64782
-#define JclResources_RsPeDEBUG_FIXUP 64783
-#define JclResources_RsPeMACHINE_SH4 64784
-#define JclResources_RsPeMACHINE_SH5 64785
-#define JclResources_RsPeMACHINE_ARM 64786
-#define JclResources_RsPeMACHINE_THUMB 64787
-#define JclResources_RsPeMACHINE_AM33 64788
-#define JclResources_RsPeMACHINE_POWERPC 64789
-#define JclResources_RsPeMACHINE_POWERPCFP 64790
-#define JclResources_RsPeMACHINE_IA64 64791
-#define JclResources_RsPeMACHINE_MIPS16 64792
-#define JclResources_RsPeMACHINE_AMPHA64 64793
-#define JclResources_RsPeMACHINE_MIPSFPU 64794
-#define JclResources_RsPeMACHINE_MIPSFPU16 64795
-#define JclResources_RsPeMACHINE_TRICORE 64796
-#define JclResources_RsPeMACHINE_CEF 64797
-#define JclResources_RsPeMACHINE_EBC 64798
-#define JclResources_RsPeMACHINE_AMD64 64799
-#define JclResources_RsPeVirtualMemoryThreshold 64800
-#define JclResources_RsPeProcessHeapFlags 64801
-#define JclResources_RsPeProcessAffinityMask 64802
-#define JclResources_RsPeCSDVersion 64803
-#define JclResources_RsPeReserved 64804
-#define JclResources_RsPeEditList 64805
-#define JclResources_RsPeMACHINE_UNKNOWN 64806
-#define JclResources_RsPeMACHINE_I386 64807
-#define JclResources_RsPeMACHINE_R3000 64808
-#define JclResources_RsPeMACHINE_R4000 64809
-#define JclResources_RsPeMACHINE_R10000 64810
-#define JclResources_RsPeMACHINE_WCEMIPSV2 64811
-#define JclResources_RsPeMACHINE_ALPHA 64812
-#define JclResources_RsPeMACHINE_SH3 64813
-#define JclResources_RsPeMACHINE_SH3DSP 64814
-#define JclResources_RsPeMACHINE_SH3E 64815
-#define JclResources_RsPeSubsystem 64816
-#define JclResources_RsPeDllCharacteristics 64817
-#define JclResources_RsPeSizeOfStackReserve 64818
-#define JclResources_RsPeSizeOfStackCommit 64819
-#define JclResources_RsPeSizeOfHeapReserve 64820
-#define JclResources_RsPeSizeOfHeapCommit 64821
-#define JclResources_RsPeLoaderFlags 64822
-#define JclResources_RsPeNumberOfRvaAndSizes 64823
-#define JclResources_RsPeVersion 64824
-#define JclResources_RsPeGlobalFlagsClear 64825
-#define JclResources_RsPeGlobalFlagsSet 64826
-#define JclResources_RsPeCriticalSectionDefaultTimeout 64827
-#define JclResources_RsPeDeCommitFreeBlockThreshold 64828
-#define JclResources_RsPeDeCommitTotalFreeThreshold 64829
-#define JclResources_RsPeLockPrefixTable 64830
-#define JclResources_RsPeMaximumAllocationSize 64831
-#define JclResources_RsPeSizeOfCode 64832
-#define JclResources_RsPeSizeOfInitializedData 64833
-#define JclResources_RsPeSizeOfUninitializedData 64834
-#define JclResources_RsPeAddressOfEntryPoint 64835
-#define JclResources_RsPeBaseOfCode 64836
-#define JclResources_RsPeBaseOfData 64837
-#define JclResources_RsPeImageBase 64838
-#define JclResources_RsPeSectionAlignment 64839
-#define JclResources_RsPeFileAlignment 64840
-#define JclResources_RsPeOperatingSystemVersion 64841
-#define JclResources_RsPeImageVersion 64842
-#define JclResources_RsPeSubsystemVersion 64843
-#define JclResources_RsPeWin32VersionValue 64844
-#define JclResources_RsPeSizeOfImage 64845
-#define JclResources_RsPeSizeOfHeaders 64846
-#define JclResources_RsPeCheckSum 64847
-#define JclResources_RsPeImg_10 64848
-#define JclResources_RsPeImg_11 64849
-#define JclResources_RsPeImg_12 64850
-#define JclResources_RsPeImg_13 64851
-#define JclResources_RsPeImg_14 64852
-#define JclResources_RsPeImg_Reserved 64853
-#define JclResources_RsPeSignature 64854
-#define JclResources_RsPeMachine 64855
-#define JclResources_RsPeNumberOfSections 64856
-#define JclResources_RsPeTimeDateStamp 64857
-#define JclResources_RsPePointerToSymbolTable 64858
-#define JclResources_RsPeNumberOfSymbols 64859
-#define JclResources_RsPeSizeOfOptionalHeader 64860
-#define JclResources_RsPeCharacteristics 64861
-#define JclResources_RsPeMagic 64862
-#define JclResources_RsPeLinkerVersion 64863
-#define JclResources_RsPeCantOpen 64864
-#define JclResources_RsPeNotPE 64865
-#define JclResources_RsPeUnknownTarget 64866
-#define JclResources_RsPeNotResDir 64867
-#define JclResources_RsPeNotAvailableForAttached 64868
-#define JclResources_RsPeSectionNotFound 64869
-#define JclResources_RsPeImg_00 64870
-#define JclResources_RsPeImg_01 64871
-#define JclResources_RsPeImg_02 64872
-#define JclResources_RsPeImg_03 64873
-#define JclResources_RsPeImg_04 64874
-#define JclResources_RsPeImg_05 64875
-#define JclResources_RsPeImg_06 64876
-#define JclResources_RsPeImg_07 64877
-#define JclResources_RsPeImg_08 64878
-#define JclResources_RsPeImg_09 64879
-#define JclResources_RsEReplacementChar 64880
-#define JclResources_RsDateConversion 64881
-#define JclResources_RsUnknownFunctionAt 64882
-#define JclResources_RsEWindowsVersionNotSupported 64883
-#define JclResources_RsEWindowNotValid 64884
-#define JclResources_RsEProcessNotValid 64885
-#define JclResources_RsEModuleNotValid 64886
-#define JclResources_RsFileUtilsNoVersionInfo 64887
-#define JclResources_RsFileUtilsFileDoesNotExist 64888
-#define JclResources_RsFileUtilsLanguageIndex 64889
-#define JclResources_RsFileUtilsEmptyValue 64890
-#define JclResources_RsFileUtilsValueNotFound 64891
-#define JclResources_RsCreateFileMapping 64892
-#define JclResources_RsCreateFileMappingView 64893
-#define JclResources_RsFailedToObtainSize 64894
-#define JclResources_RsPeReadOnlyStream 64895
-#define JvResources_RsClHighlightText 64896
-#define JvResources_RsClBtnFace 64897
-#define JvResources_RsClBtnShadow 64898
-#define JvResources_RsClGrayText 64899
-#define JvResources_RsClBtnText 64900
-#define JvResources_RsClInactiveCaptionText 64901
-#define JvResources_RsClBtnHighlight 64902
-#define JvResources_RsCl3DDkShadow 64903
-#define JvResources_RsCl3DLight 64904
-#define JvResources_RsClInfoText 64905
-#define JvResources_RsClInfoBk 64906
-#define JvResources_RsGradientActiveCaption 64907
-#define JvResources_RsGradientInactiveCaption 64908
-#define JvResources_RsHotLight 64909
-#define JvResources_RsMenuBar 64910
-#define JvResources_RsMenuHighlight 64911
-#define JvResources_RsClPaleBlue 64912
-#define JvResources_RsClLavender 64913
-#define JvResources_RsClScrollBar 64914
-#define JvResources_RsClBackground 64915
-#define JvResources_RsClActiveCaption 64916
-#define JvResources_RsClInactiveCaption 64917
-#define JvResources_RsClMenu 64918
-#define JvResources_RsClWindow 64919
-#define JvResources_RsClWindowFrame 64920
-#define JvResources_RsClMenuText 64921
-#define JvResources_RsClWindowText 64922
-#define JvResources_RsClCaptionText 64923
-#define JvResources_RsClActiveBorder 64924
-#define JvResources_RsClInactiveBorder 64925
-#define JvResources_RsClAppWorkSpace 64926
-#define JvResources_RsClHighlight 64927
-#define JvResources_RsClLightOrange 64928
-#define JvResources_RsClSeaGreen 64929
-#define JvResources_RsClLightBlue 64930
-#define JvResources_RsClViolet 64931
-#define JvResources_RsClGray40 64932
-#define JvResources_RsClPink 64933
-#define JvResources_RsClGold 64934
-#define JvResources_RsClBrightGreen 64935
-#define JvResources_RsClTurquoise 64936
-#define JvResources_RsClPlum 64937
-#define JvResources_RsClGray25 64938
-#define JvResources_RsClRose 64939
-#define JvResources_RsClTan 64940
-#define JvResources_RsClLightYellow 64941
-#define JvResources_RsClLightGreen 64942
-#define JvResources_RsClLightTurquoise 64943
-#define JvResources_RsClMoneyGreen 64944
-#define JvResources_RsClSkyBlue 64945
-#define JvResources_RsClCream 64946
-#define JvResources_RsClMedGray 64947
-#define JvResources_RsClBrown 64948
-#define JvResources_RsClOliveGreen 64949
-#define JvResources_RsClDarkGreen 64950
-#define JvResources_RsClDarkTeal 64951
-#define JvResources_RsClDarkBlue 64952
-#define JvResources_RsClIndigo 64953
-#define JvResources_RsClGray80 64954
-#define JvResources_RsClDarkRed 64955
-#define JvResources_RsClOrange 64956
-#define JvResources_RsClDarkYellow 64957
-#define JvResources_RsClBlueGray 64958
-#define JvResources_RsClGray50 64959
-#define JvResources_RsClBlack 64960
-#define JvResources_RsClMaroon 64961
-#define JvResources_RsClGreen 64962
-#define JvResources_RsClOlive 64963
-#define JvResources_RsClNavy 64964
-#define JvResources_RsClPurple 64965
-#define JvResources_RsClTeal 64966
-#define JvResources_RsClGray 64967
-#define JvResources_RsClSilver 64968
-#define JvResources_RsClRed 64969
-#define JvResources_RsClLime 64970
-#define JvResources_RsClYellow 64971
-#define JvResources_RsClBlue 64972
-#define JvResources_RsClFuchsia 64973
-#define JvResources_RsClAqua 64974
-#define JvResources_RsClWhite 64975
-#define JvResources_RsEProviderHasNoContextNameds 64976
-#define JvResources_RsEProviderDoesNotSupportContexts 64977
-#define JvResources_RsETheSpecifiedContextIsNotPartOfTheSa 64978
-#define JvResources_RsEYouMustSpecifyAProviderBeforeSettin_ 64979
-#define JvResources_RsEItemNotFoundInTheSelectedContext 64980
-#define JvResources_RsEViewListOutOfSync 64981
-#define JvResources_RsEExtensibleIntObjDuplicateClass 64982
-#define JvResources_RsEExtensibleIntObjCollectionExpected 64983
-#define JvResources_RsEExtensibleIntObjClassNameExpected 64984
-#define JvResources_RsEExtensibleIntObjInvalidClass 64985
-#define JvResources_RsUnknownLocaleIDFmt 64986
-#define JvResources_RsEDirectThreadCreationNotAllowed 64987
-#define JvResources_RsEDirectHidDeviceCreationNotAllowed 64988
-#define JvResources_RsEDeviceCannotBeIdentified 64989
-#define JvResources_RsEDeviceCannotBeOpened 64990
-#define JvResources_RsUnknown 64991
+#define UExceptionDialog_RsExceptionThreadID 64096
+#define UExceptionDialog_RsMainThreadCallStack 64097
+#define UExceptionDialog_RsThreadCallStack 64098
+#define UExceptionDialog_RsErrorMessage 64099
+#define UExceptionDialog_RsDetailsIntro 64100
+#define UExceptionDialog_RsUnitVersioningIntro 64101
+#define Main_TMainForm_ConfirmLogCheck 64112
+#define UExceptionDialog_RsAppError 64113
+#define UExceptionDialog_RsExceptionClass 64114
+#define UExceptionDialog_RsExceptionMessage 64115
+#define UExceptionDialog_RsExceptionAddr 64116
+#define UExceptionDialog_RsStackList 64117
+#define UExceptionDialog_RsModulesList 64118
+#define UExceptionDialog_RsOSVersion 64119
+#define UExceptionDialog_RsProcessor 64120
+#define UExceptionDialog_RsMemory 64121
+#define UExceptionDialog_RsScreenRes 64122
+#define UExceptionDialog_RsActiveControl 64123
+#define UExceptionDialog_RsThread 64124
+#define UExceptionDialog_RsMissingVersionInfo 64125
+#define UExceptionDialog_RsExceptionStack 64126
+#define UExceptionDialog_RsMainThreadID 64127
+#define Main_TMainForm_No_QTC_Message 64128
+#define Main_TMainForm_Assigned_Another_Function 64129
+#define Main_TMainForm_To_Change_the_mode 64130
+#define Main_TMainForm_To_Change_the_band 64131
+#define Main_TMainForm_rbn_verified 64132
+#define Main_TMainForm_darkmode_changed 64133
+#define Main_TMainForm_partial_nomatch 64134
+#define Main_TMainForm_prev_used_file_notfound 64135
+#define Main_TMainForm_Check_Multi 64136
+#define Main_TMainForm_Check_Zone 64137
+#define Main_TMainForm_Reset_grid_column_widths 64138
+#define Main_TMainForm_Load_MMTTY 64139
+#define Main_TMainForm_Unload_MMTTY 64140
+#define Main_TMainForm_NoCwMessages 64141
+#define Main_TMainForm_LogCheckOk 64142
+#define Main_TMainForm_LogCheckError 64143
+#define Main_TMainForm_Inquire_JARL_Member_Info 64144
+#define Main_TMainForm_UserDat_not_loaded 64145
+#define Main_TMainForm_ComfirmUploadOpList 64146
+#define Main_TMainForm_ComfirmDownloadOpList 64147
+#define Main_TMainForm_DownloadFile 64148
+#define Main_TMainForm_UploadFile 64149
+#define Main_TMainForm_SoundFileFolderNotSet 64150
+#define Main_TMainForm_Compressing 64151
+#define Main_TMainForm_FailedToCompressSoundFiles 64152
+#define Main_TMainForm_FileNotFound 64153
+#define Main_TMainForm_ComfirmUploadSound 64154
+#define Main_TMainForm_ComfirmDownloadSound 64155
+#define Main_TMainForm_ConfirmRewindSerialNumber 64156
+#define Main_TMainForm_ConfirmContestPeriod 64157
+#define Main_TMainForm_ConfirmOverwrite 64158
+#define Main_TMainForm_ConfirmModeConvert 64159
+#define Main_TMainForm_RIT_XIT_Cleared 64160
+#define Main_TMainForm_Anti_zeroin 64161
+#define Main_TMainForm_Set_CQ_Repeat_Int 64162
+#define Main_TMainForm_Invalid_zone 64163
+#define Main_TMainForm_JudgePeriod 64164
+#define Main_TMainForm_EmptyOpList 64165
+#define Main_TMainForm_Setup_MyCall_first 64166
+#define Main_TMainForm_Setup_SentNR_first 64167
+#define Main_TMainForm_Setup_SentNR_cqzone 64168
+#define Main_TMainForm_Setup_SentNR_ituzone 64169
+#define Main_TMainForm_Setup_SentNR_age 64170
+#define Main_TMainForm_Setup_SentNR_iota 64171
+#define Main_TMainForm_Setup_SentNR_handle 64172
+#define Main_TMainForm_New_QSO_Arrived 64173
+#define Main_TMainForm_Select_Operator 64174
+#define Main_TMainForm_JARL_Member_Info 64175
+#define Main_TMainForm_Less_Than_10min 64176
+#define Main_TMainForm_QSY_Count_Exceeded 64177
+#define Main_TMainForm_Loading_now 64178
+#define Main_TMainForm_Switch_CW_Bank_A 64179
+#define Main_TMainForm_Switch_CW_Bank_B 64180
+#define Main_TMainForm_This_QSO_is_locked 64181
+#define Main_TMainForm_Invalid_number 64182
+#define Main_TMainForm_Callsign_not_entered 64183
+#define Main_TMainForm_Dupe_qso 64184
+#define Main_TMainForm_Thankyou_for_your_qso 64185
+#define Main_TMainForm_CW_port_is_no_set 64186
+#define Main_TMainForm_Not_a_new_multi 64187
+#define Main_TMainForm_Cannot_merge_current_file 64188
+#define Main_TMainForm_Merging_now 64189
+#define Main_TMainForm_Some_qsos_merged 64190
+#define Main_TMainForm_CtyDat_not_loaded 64191
+#define UTargetEditor_AreYouSureYouWantToResetAllTargetValuesTo0 64192
+#define Main_TMainForm_Enter_Frequency 64193
+#define Main_TMainForm_Comfirm_Delete_Qso 64194
+#define Main_TMainForm_Comfirm_Delete_Qsos 64195
+#define Main_TMainForm_New_Multi_Only 64196
+#define Main_TMainForm_Change_Date 64197
+#define Main_TMainForm_Confirm_Save_Changes 64198
+#define Main_TMainForm_Active_Band_Adjusted 64199
+#define Main_TMainForm_Change_Band_QSOs 64200
+#define Main_TMainForm_Change_Mode_QSOs 64201
+#define Main_TMainForm_Change_Operator_QSOs 64202
+#define Main_TMainForm_Change_Power_QSOs 64203
+#define Main_TMainForm_Change_TXNO_QSOs 64204
+#define Main_TMainForm_Need_File_Name 64205
+#define Main_TMainForm_QTC_Sent 64206
+#define Main_TMainForm_QTC_no_shortcut_keys 64207
+#define URateDialog_HOURCAPTION_SHOWCURRENT 64208
+#define URateDialog_HOURCAPTION_SHOWLAST 64209
+#define URateDialogEx_SCOREGRID_TOTAL 64210
+#define URateDialogEx_SCOREGRID_TARGET 64211
+#define URateDialogEx_SCOREGRID_DIFF 64212
+#define URateDialogEx_SCOREGRID_DIFF2 64213
+#define URateDialogEx_SCOREGRID_CUMULATIVE 64214
+#define URateDialogEx_SCOREGRID_WINLOSS_L 64215
+#define URateDialogEx_SCOREGRID_WINLOSS_S 64216
+#define URateDialogEx_HOURCAPTION_SHOWFIRST 64217
+#define URateDialogEx_HOURCAPTION_SHOWCURRENT 64218
+#define URateDialogEx_HOURCAPTION_SHOWLAST 64219
+#define UCFGEdit_Please_enter_the_prov_code 64220
+#define UCFGEdit_Please_enter_the_city_code 64221
+#define UBandPlanEditDialog_Input_Text 64222
+#define UBandPlanEditDialog_Delete_Preset 64223
+#define UOptions2_Setup_SentNR_iota 64224
+#define UOptions2_Setup_SentNR_handle 64225
+#define UOptions2_DoYouWantTheUpperBandsToHaveTheSameSettins 64226
+#define Vcl_EdgeConst_SWebViewFailure 64227
+#define Vcl_EdgeConst_SNoWebView 64228
+#define IEConst_sNotSupportedByEdge 64229
+#define Web_WebConst_sDuplicateActionName 64230
+#define Web_WebConst_sOnlyOneDispatcher 64231
+#define Web_WebConst_sHTTPItemName 64232
+#define Web_WebConst_sHTTPItemURI 64233
+#define Web_WebConst_sHTTPItemEnabled 64234
+#define Web_WebConst_sHTTPItemDefault 64235
+#define Web_WebConst_sHTTPItemProducer 64236
+#define Web_WebConst_sHTTPItemMethod 64237
+#define Web_WebConst_sInternalApplicationError 64238
+#define URateDialog_HOURCAPTION_SHOWFIRST 64239
+#define UFreqMemDialog_THE_COMMAND_IS_ALREADY_IN_USE 64240
+#define UOptions2_Load_CWA_MyMessages 64241
+#define UOptions2_Load_CWB_MyMessages 64242
+#define UOptions2_Load_RTTY_MyMessages 64243
+#define UOptions2_Save_CWA_MyMessages 64244
+#define UOptions2_Save_CWB_MyMessages 64245
+#define UOptions2_Save_RTTY_MyMessages 64246
+#define UOptions2_Reset_CWA_messages_to_default 64247
+#define UOptions2_Reset_CWB_messages_to_default 64248
+#define UOptions2_Reset_RTTY_messages_to_default 64249
+#define UOptions2_Setup_MyCall 64250
+#define UOptions2_Setup_SentNR_prov 64251
+#define UOptions2_Setup_SentNR_city 64252
+#define UOptions2_Setup_SentNR_cqzone 64253
+#define UOptions2_Setup_SentNR_ituzone 64254
+#define UOptions2_Setup_SentNR_age 64255
+#define System_NetConsts_SNetHttpClientHandleError 64256
+#define System_NetConsts_SNetHttpClientSendError 64257
+#define System_NetConsts_SNetHttpClientReceiveError 64258
+#define System_NetConsts_SNetHttpRequestConnectError 64259
+#define System_NetConsts_SNetHttpRequestOpenError 64260
+#define System_NetConsts_SNetHttpRequestAddHeaderError 64261
+#define System_NetConsts_SNetHttpRequestRemoveHeaderError 64262
+#define System_NetConsts_SNetHttpRequestReadDataError 64263
+#define System_NetConsts_SNetHttpRequestSetTimeoutError 64264
+#define System_NetConsts_SNetHttpCertFileOpenError 64265
+#define System_NetConsts_SNetHttpCertNotFoundError 64266
+#define System_NetConsts_SMimeDuplicateType 64267
+#define System_NetConsts_SMimeTypeEmpty 64268
+#define System_NetConsts_SMimeValueEmpty 64269
+#define System_NetConsts_SMimeWeightOutOfRange 64270
+#define UzLogGlobal_MSG_INVALID_CHARACTER 64271
+#define System_NetConsts_SNetUriMethodAlreadyAssigned 64272
+#define System_NetConsts_SNetUriURLAlreadyAssigned 64273
+#define System_NetConsts_SNetUriIndexOutOfRange 64274
+#define System_NetConsts_SNetUriInvalid 64275
+#define System_NetConsts_SNetUriParamNotFound 64276
+#define System_NetConsts_SNetUriInvalidRelPath 64277
+#define System_NetConsts_SNetHttpMaxRedirections 64278
+#define System_NetConsts_SNetHttpGetServerCertificate 64279
+#define System_NetConsts_SNetHttpInvalidServerCertificate 64280
+#define System_NetConsts_SNetHttpServerCertificateNotAccepted 64281
+#define System_NetConsts_SNetHttpEmptyCertificateList 64282
+#define System_NetConsts_SNetHttpUnspecifiedCertificate 64283
+#define System_NetConsts_SNetHttpRejectedCertificate 64284
+#define System_NetConsts_SNetHttpClientUnknownError 64285
+#define System_NetConsts_SNetHttpComponentRequestClient 64286
+#define System_NetConsts_SNetHttpHeadersError 64287
+#define System_JSONConsts_SJSONLocation 64288
+#define System_JSONConsts_STooMuchNesting 64289
+#define System_JSONConsts_SValueNotFound 64290
+#define System_JSONConsts_SCannotConvertJSONValueToType 64291
+#define System_JSONConsts_SCannotAddJSONValue 64292
+#define System_JSONConsts_SJSONPathUnexpectedRootChar 64293
+#define System_JSONConsts_SJSONPathEndedOpenBracket 64294
+#define System_JSONConsts_SJSONPathEndedOpenString 64295
+#define System_JSONConsts_SJSONPathInvalidArrayIndex 64296
+#define System_JSONConsts_SJSONPathUnexpectedIndexedChar 64297
+#define System_JSONConsts_SJSONPathDotsEmptyName 64298
+#define System_NetConsts_SSchemeAlreadyRegistered 64299
+#define System_NetConsts_SSchemeNotRegistered 64300
+#define System_NetConsts_SCredentialInvalidUserPassword 64301
+#define System_NetConsts_SNetPlatformFunctionNotImplemented 64302
+#define System_NetConsts_SNetSchemeFunctionNotImplemented 64303
+#define IdResourceStrings_RSStackEHOSTDOWN 64304
+#define IdResourceStrings_RSStackEHOSTUNREACH 64305
+#define IdResourceStrings_RSStackENOTEMPTY 64306
+#define IdResourceStrings_RSStackHOST_NOT_FOUND 64307
+#define IdResourceStrings_RSStackClassUndefined 64308
+#define IdResourceStrings_RSStackAlreadyCreated 64309
+#define IdResourceStrings_RSInvalidServiceName 64310
+#define IdResourceStrings_RSInvalidIPv6Address 64311
+#define IdResourceStrings_RSIPVersionUnsupported 64312
+#define IdResourceStrings_RSNotAllBytesSent 64313
+#define IdResourceStrings_RSPackageSizeTooBig 64314
+#define IdResourceStrings_RSSetSizeExceeded 64315
+#define System_JSONConsts_SUTF8Start 64316
+#define System_JSONConsts_SUTF8UnexpectedByte 64317
+#define System_JSONConsts_SUTF8InvalidHeaderByte 64318
+#define System_JSONConsts_SJSONSyntaxError 64319
+#define IdResourceStrings_RSStackEADDRINUSE 64320
+#define IdResourceStrings_RSStackEADDRNOTAVAIL 64321
+#define IdResourceStrings_RSStackENETDOWN 64322
+#define IdResourceStrings_RSStackENETUNREACH 64323
+#define IdResourceStrings_RSStackENETRESET 64324
+#define IdResourceStrings_RSStackECONNABORTED 64325
+#define IdResourceStrings_RSStackECONNRESET 64326
+#define IdResourceStrings_RSStackENOBUFS 64327
+#define IdResourceStrings_RSStackEISCONN 64328
+#define IdResourceStrings_RSStackENOTCONN 64329
+#define IdResourceStrings_RSStackESHUTDOWN 64330
+#define IdResourceStrings_RSStackETOOMANYREFS 64331
+#define IdResourceStrings_RSStackETIMEDOUT 64332
+#define IdResourceStrings_RSStackECONNREFUSED 64333
+#define IdResourceStrings_RSStackELOOP 64334
+#define IdResourceStrings_RSStackENAMETOOLONG 64335
+#define IdResourceStrings_RSStackEFAULT 64336
+#define IdResourceStrings_RSStackEINVAL 64337
+#define IdResourceStrings_RSStackEMFILE 64338
+#define IdResourceStrings_RSStackEWOULDBLOCK 64339
+#define IdResourceStrings_RSStackEINPROGRESS 64340
+#define IdResourceStrings_RSStackEALREADY 64341
+#define IdResourceStrings_RSStackENOTSOCK 64342
+#define IdResourceStrings_RSStackEDESTADDRREQ 64343
+#define IdResourceStrings_RSStackEMSGSIZE 64344
+#define IdResourceStrings_RSStackEPROTOTYPE 64345
+#define IdResourceStrings_RSStackENOPROTOOPT 64346
+#define IdResourceStrings_RSStackEPROTONOSUPPORT 64347
+#define IdResourceStrings_RSStackESOCKTNOSUPPORT 64348
+#define IdResourceStrings_RSStackEOPNOTSUPP 64349
+#define IdResourceStrings_RSStackEPFNOSUPPORT 64350
+#define IdResourceStrings_RSStackEAFNOSUPPORT 64351
+#define System_Bindings_Consts_sStringToTStrings 64352
+#define System_Bindings_Consts_sStringToTStringsDesc 64353
+#define System_Bindings_Consts_sStringToChar 64354
+#define System_Bindings_Consts_sStringToCharDesc 64355
+#define IdResourceStrings_RSInvalidSourceArray 64356
+#define IdResourceStrings_RSInvalidDestinationArray 64357
+#define IdResourceStrings_RSCharIndexOutOfBounds 64358
+#define IdResourceStrings_RSInvalidCharCount 64359
+#define IdResourceStrings_RSInvalidDestinationIndex 64360
+#define IdResourceStrings_RSInvalidCodePage 64361
+#define IdResourceStrings_RSWinsockCallError 64362
+#define IdResourceStrings_RSWinsockLoadError 64363
+#define IdResourceStrings_RSStackError 64364
+#define IdResourceStrings_RSStackEINTR 64365
+#define IdResourceStrings_RSStackEBADF 64366
+#define IdResourceStrings_RSStackEACCES 64367
+#define System_Bindings_Consts_sStringToVariant 64368
+#define System_Bindings_Consts_sStringToVariantDesc 64369
+#define System_Bindings_Consts_sFloatToVariant 64370
+#define System_Bindings_Consts_sFloatToVariantDesc 64371
+#define System_Bindings_Consts_sIntToVariant 64372
+#define System_Bindings_Consts_sIntToVariantDesc 64373
+#define System_Bindings_Consts_sBoolToVariant 64374
+#define System_Bindings_Consts_sBoolToVariantDesc 64375
+#define System_Bindings_Consts_sVariantToBool 64376
+#define System_Bindings_Consts_sVariantToBoolDesc 64377
+#define System_Bindings_Consts_sStrToFloat 64378
+#define System_Bindings_Consts_sStrToFloatDesc 64379
+#define System_Bindings_Consts_sFloatToInteger 64380
+#define System_Bindings_Consts_sFloatToIntegerDesc 64381
+#define System_Bindings_Consts_sTStringsToString 64382
+#define System_Bindings_Consts_sTStringToStringDesc 64383
+#define System_Bindings_Consts_sFloatToString 64384
+#define System_Bindings_Consts_sFloatToStringDesc 64385
+#define System_Bindings_Consts_sStrToTDateTime 64386
+#define System_Bindings_Consts_sStrToTDateTimeDesc 64387
+#define System_Bindings_Consts_sTDateTimeToStr 64388
+#define System_Bindings_Consts_sTDateTimeToStrDesc 64389
+#define System_Bindings_Consts_sStrToTDate 64390
+#define System_Bindings_Consts_sStrToTDateDesc 64391
+#define System_Bindings_Consts_sStrToTTime 64392
+#define System_Bindings_Consts_sStrToTTimeDesc 64393
+#define System_Bindings_Consts_sNilToString 64394
+#define System_Bindings_Consts_sNilToStringDesc 64395
+#define System_Bindings_Consts_sNilToBoolean 64396
+#define System_Bindings_Consts_sNilToBooleanDesc 64397
+#define System_Bindings_Consts_sNilToVariant 64398
+#define System_Bindings_Consts_sNilToVariantDesc 64399
+#define System_Bindings_Consts_sStringToBool 64400
+#define System_Bindings_Consts_sStringToBoolDesc 64401
+#define System_Bindings_Consts_sBoolToInteger 64402
+#define System_Bindings_Consts_sBoolToIntegerDesc 64403
+#define System_Bindings_Consts_sIntegerToBool 64404
+#define System_Bindings_Consts_sIntegerToBoolDesc 64405
+#define System_Bindings_Consts_sBoolToFloat 64406
+#define System_Bindings_Consts_sBoolToFloatDesc 64407
+#define System_Bindings_Consts_sFloatToBool 64408
+#define System_Bindings_Consts_sFloatToBoolDesc 64409
+#define System_Bindings_Consts_sNilToNumber 64410
+#define System_Bindings_Consts_sNilToNumberDesc 64411
+#define System_Bindings_Consts_sIntegerToString 64412
+#define System_Bindings_Consts_sIntegerToStringDesc 64413
+#define System_Bindings_Consts_sStringToInteger 64414
+#define System_Bindings_Consts_sStringToIntegerDesc 64415
+#define System_Bindings_Consts_sPropertyNotFound 64416
+#define System_Bindings_Consts_sNoGetterOrSetter 64417
+#define System_Bindings_Consts_sUpdateOutputLocFailed 64418
+#define System_Bindings_Consts_sNoOutputScopes 64419
+#define System_Bindings_Consts_sVirtualMemberReadOnly 64420
+#define System_Bindings_Consts_sConvertWrapperFail 64421
+#define System_Bindings_Consts_sNilToTDateTime 64422
+#define System_Bindings_Consts_sNilToTDateTimeDesc 64423
+#define System_Bindings_Consts_sNilToTStrings 64424
+#define System_Bindings_Consts_sNilToTStringsDesc 64425
+#define System_Bindings_Consts_sPersistentToPersistent 64426
+#define System_Bindings_Consts_sPersistentToPersistentDesc 64427
+#define System_Bindings_Consts_sPersistentToString 64428
+#define System_Bindings_Consts_sPersistentToStringDesc 64429
+#define System_Bindings_Consts_sBoolToString 64430
+#define System_Bindings_Consts_sBoolToStringDesc 64431
+#define System_Bindings_Consts_sUnterminatedString 64432
+#define System_Bindings_Consts_sInvalidOperator 64433
+#define System_Bindings_Consts_sInvalidOperatorNum 64434
+#define System_Bindings_Consts_sExpectedEOF 64435
+#define System_Bindings_Consts_sTooManyArgs 64436
+#define System_Bindings_Consts_sExpectedIdentifier 64437
+#define System_Bindings_Consts_sExpressionTooComplex 64438
+#define System_Bindings_Consts_sEvalStackOverflow 64439
+#define System_Bindings_Consts_sLookupError 64440
+#define System_Bindings_Consts_sInvokeError 64441
+#define System_Bindings_Consts_sUnsupportedWrapper 64442
+#define System_Bindings_Consts_sUnsupportedGroup 64443
+#define System_Bindings_Consts_sObjectTypeNotRegistered 64444
+#define System_Bindings_Consts_sScopeClassNotRegistered 64445
+#define System_Bindings_Consts_sScopeClassAlreadyRegistered 64446
+#define System_Bindings_Consts_sInvalidCustomWrapper 64447
+#define System_Bindings_Consts_sConverterIDNotFound 64448
+#define System_Bindings_Consts_sConverterIDNotRegistered 64449
+#define System_Bindings_Consts_sDuplicatedConverterType 64450
+#define System_Bindings_Consts_sDuplicatedConverterType2 64451
+#define System_Bindings_Consts_sMismatchArgCount 64452
+#define System_Bindings_Consts_sAddOpFail 64453
+#define System_Bindings_Consts_sSubtractOpFail 64454
+#define System_Bindings_Consts_sMultiplyOpFail 64455
+#define System_Bindings_Consts_sDivideOpFail 64456
+#define System_Bindings_Consts_sNegateOpFail 64457
+#define System_Bindings_Consts_sCompareOpFail 64458
+#define System_Bindings_Consts_sBoolOpFail 64459
+#define System_Bindings_Consts_sBoolNegateOpFail 64460
+#define System_Bindings_Consts_sParserUnexpected 64461
+#define System_Bindings_Consts_sInvalidFloatingPt 64462
+#define System_Bindings_Consts_sInvalidFloatingPtExpt 64463
+#define UOptions_PLEASE_INPUT_OFFSET_FREQ 64464
+#define UOptions_Installed_Plugins_Disabled 64465
+#define UOptions_DoYouWantTheFollowingBandsToHaveTheSameSettins 64466
+#define UOptions_EnterTheFullPathOfRootFolder 64467
+#define UOptions_zLogRootFolderNotExist 64468
+#define UOptions_RigIsNotAssignedToAntBand 64469
+#define UOptions_BandsHaveNoRigsAssigned 64470
+#define URigControl_RECONNECT_ALL_RIGS 64471
+#define System_Bindings_Consts_sOwnerNotFound 64472
+#define System_Bindings_Consts_sScopeObjNull 64473
+#define System_Bindings_Consts_sUncompiledExpression 64474
+#define System_Bindings_Consts_sUnsupportedManager 64475
+#define System_Bindings_Consts_sClassTypeNotFound 64476
+#define System_Bindings_Consts_sOutputIsReadOnly 64477
+#define System_Bindings_Consts_sUnavailNotifier 64478
+#define System_Bindings_Consts_sConverterNotFound 64479
+#define UZLinkForm_ZServerSettingsNotConfigured 64480
+#define UZLinkForm_ZServerSecureNotConfigured 64481
+#define UZLinkForm_ZServerIsNotSecureMode 64482
+#define UZLinkForm_UnableToLoginToZServer 64483
+#define UComm_UComm_Connect 64484
+#define UComm_UComm_Disconnect 64485
+#define UComm_UComm_Connecting 64486
+#define UComm_UComm_Disconnecting 64487
+#define UComm_UComm_SecondsLeft 64488
+#define UComm_UComm_ExceededLimit 64489
+#define UComm_UComm_SiteChanging 64490
+#define UQTCForm_QTC_DONE 64491
+#define UQTCForm_QTC_SEND 64492
+#define UQTCForm_QTC_SENT 64493
+#define UOperatorEdit_PLEASE_ENTER_OPS_CALLSIGN 64494
+#define UOptions_SELECT_FOLDER 64495
+#define OverbyteIcsCharsetUtils_sUnicodeUTF8 64496
+#define OverbyteIcsCharsetUtils_sVietnameseWindows 64497
+#define OverbyteIcsCharsetUtils_sWesternEuropeanISO 64498
+#define OverbyteIcsCharsetUtils_sWesternEuropeanWindows 64499
+#define UBandScope2_SHOW_ALLBANDS 64500
+#define UBandScope2_SHOW_CURRENT 64501
+#define UBandScope2_MENU_BLOCK_THIS_SPOT 64502
+#define UBandScope2_MENU_EDIT_BLOCKLIST 64503
+#define UZLinkForm_This_will_delete_all_data_and_loads_data_using_zlink 64504
+#define UZLinkForm_ZServer_connection_failed 64505
+#define UZLinkForm_Connect_ZSERVER 64506
+#define UZLinkForm_Disconnect_ZSERVER 64507
+#define UZLinkForm_FileDownloadFailed 64508
+#define UZLinkForm_FileDownloadSuccessfully 64509
+#define UZLinkForm_NoFilesFoundToUpload 64510
+#define UZLinkForm_FileUploadSuccessfully 64511
+#define OverbyteIcsCharsetUtils_sCyrillicKOI8U 64512
+#define OverbyteIcsCharsetUtils_sCyrillicWindows 64513
+#define OverbyteIcsCharsetUtils_sEstonianISO 64514
+#define OverbyteIcsCharsetUtils_sGreekISO 64515
+#define OverbyteIcsCharsetUtils_sGreekWindows 64516
+#define OverbyteIcsCharsetUtils_sHebrewISOLogical 64517
+#define OverbyteIcsCharsetUtils_sHebrewISOVisual 64518
+#define OverbyteIcsCharsetUtils_sHebrewWindows 64519
+#define OverbyteIcsCharsetUtils_sJapaneseJIS 64520
+#define OverbyteIcsCharsetUtils_sKorean 64521
+#define OverbyteIcsCharsetUtils_sKoreanEUC 64522
+#define OverbyteIcsCharsetUtils_sLatin9 64523
+#define OverbyteIcsCharsetUtils_sThaiWindows 64524
+#define OverbyteIcsCharsetUtils_sTurkishISO 64525
+#define OverbyteIcsCharsetUtils_sTurkishWindows 64526
+#define OverbyteIcsCharsetUtils_sUnicodeUTF7 64527
+#define Vcl_Imaging_JConsts_sChangeJPGSize 64528
+#define Vcl_Imaging_JConsts_sJPEGError 64529
+#define Vcl_Imaging_JConsts_sJPEGImageFile 64530
+#define UOperatorPowerDialog_DoYouWantTheUpperBandsToHaveTheSameSettins 64531
+#define OverbyteIcsCharsetUtils_sArabicISO 64532
+#define OverbyteIcsCharsetUtils_sArabicWindows 64533
+#define OverbyteIcsCharsetUtils_sBalticISO 64534
+#define OverbyteIcsCharsetUtils_sBalticWindows 64535
+#define OverbyteIcsCharsetUtils_sCentralEuropeanISO 64536
+#define OverbyteIcsCharsetUtils_sCentralEuropeanWindows 64537
+#define OverbyteIcsCharsetUtils_sChineseTraditionalBig5 64538
+#define OverbyteIcsCharsetUtils_sChineseSimplifiedGB18030 64539
+#define OverbyteIcsCharsetUtils_sChineseSimplifiedGB2312 64540
+#define OverbyteIcsCharsetUtils_sChineseSimplifiedHZ 64541
+#define OverbyteIcsCharsetUtils_sCyrillicISO 64542
+#define OverbyteIcsCharsetUtils_sCyrillicKOI8R 64543
+#define Vcl_Imaging_pnglang_EPNGOutMemoryText 64544
+#define Vcl_Imaging_pnglang_EPNGCannotChangeTransparentText 64545
+#define Vcl_Imaging_pnglang_EPNGHeaderNotPresentText 64546
+#define Vcl_Imaging_pnglang_EInvalidNewSize 64547
+#define Vcl_Imaging_pnglang_EInvalidSpec 64548
+#define Vcl_Imaging_pnglang_EPNGInvalidBitDepthText 64549
+#define Vcl_OleConst_SBadPropValue 64550
+#define Vcl_OleConst_SCannotActivate 64551
+#define Vcl_OleConst_SNoWindowHandle 64552
+#define Vcl_OleConst_SInvalidLicense 64553
+#define Vcl_OleConst_SNotLicensed 64554
+#define Vcl_OleConst_sNoRunningObject 64555
+#define Data_DBConsts_SBcdOverflow 64556
+#define Data_DBConsts_SInvalidBcdValue 64557
+#define Data_DBConsts_SCouldNotParseTimeStamp 64558
+#define Data_DBConsts_SInvalidSqlTimeStamp 64559
+#define Vcl_Imaging_pnglang_EPNGZLIBErrorText 64560
+#define Vcl_Imaging_pnglang_EPNGInvalidPaletteText 64561
+#define Vcl_Imaging_pnglang_EPNGInvalidFileHeaderText 64562
+#define Vcl_Imaging_pnglang_EPNGIHDRNotFirstText 64563
+#define Vcl_Imaging_pnglang_EPNGSizeExceedsText 64564
+#define Vcl_Imaging_pnglang_EPNGUnknownPalEntryText 64565
+#define Vcl_Imaging_pnglang_EPNGUnknownCriticalChunkText 64566
+#define Vcl_Imaging_pnglang_EPNGUnknownCompressionText 64567
+#define Vcl_Imaging_pnglang_EPNGUnknownInterlaceText 64568
+#define Vcl_Imaging_pnglang_EPNGUnknownColorTypeText 64569
+#define Vcl_Imaging_pnglang_EPNGCannotAssignChunkText 64570
+#define Vcl_Imaging_pnglang_EPNGUnexpectedEndText 64571
+#define Vcl_Imaging_pnglang_EPNGNoImageDataText 64572
+#define Vcl_Imaging_pnglang_EPNGCannotAddChunkText 64573
+#define Vcl_Imaging_pnglang_EPNGCannotAddInvalidImageText 64574
+#define Vcl_Imaging_pnglang_EPNGCouldNotLoadResourceText 64575
+#define JclResources_RsInvalidMMFEmpty 64576
+#define JclResources_RsHasNotTD32Info 64577
+#define JclResources_RsEUnexpectedEOSeq 64578
+#define JclResources_RsWin32Error 64579
+#define JclResources_RsELibraryNotFound 64580
+#define JclResources_RsEFunctionNotFound 64581
+#define UzLogConst_RigPortActionList 64582
+#define System_RegularExpressionsConsts_SRegExMissingExpression 64583
+#define System_RegularExpressionsConsts_SRegExExpressionError 64584
+#define System_RegularExpressionsConsts_SRegExStudyError 64585
+#define System_RegularExpressionsConsts_SRegExMatchRequired 64586
+#define System_RegularExpressionsConsts_SRegExStringsRequired 64587
+#define System_RegularExpressionsConsts_SRegExIndexOutOfBounds 64588
+#define Vcl_Imaging_pnglang_EPngInvalidCRCText 64589
+#define Vcl_Imaging_pnglang_EPNGInvalidIHDRText 64590
+#define Vcl_Imaging_pnglang_EPNGMissingMultipleIDATText 64591
+#define JclResources_RsOSVersionWin10 64592
+#define JclResources_RsOSVersionWinServer2016 64593
+#define JclResources_RsOSVersionWinServer2019 64594
+#define JclResources_RsOSVersionWinServer2022 64595
+#define JclResources_RsOSVersionWinServer 64596
+#define JclResources_RsOSVersionWin11 64597
+#define JclResources_RsProductTypeWorkStation 64598
+#define JclResources_RsProductTypeServer 64599
+#define JclResources_RsProductTypeAdvancedServer 64600
+#define JclResources_RsProductTypePersonal 64601
+#define JclResources_RsProductTypeProfessional 64602
+#define JclResources_RsProductTypeDatacenterServer 64603
+#define JclResources_RsProductTypeEnterprise 64604
+#define JclResources_RsProductTypeWebEdition 64605
+#define JclResources_RsCannotWriteRefStream 64606
+#define JclResources_RsInvalidMMFName 64607
+#define JclResources_RsOSVersionWinNT4 64608
+#define JclResources_RsOSVersionWin2000 64609
+#define JclResources_RsOSVersionWinXP 64610
+#define JclResources_RsOSVersionWin2003 64611
+#define JclResources_RsOSVersionWin2003R2 64612
+#define JclResources_RsOSVersionWinXP64 64613
+#define JclResources_RsOSVersionWinVista 64614
+#define JclResources_RsOSVersionWinServer2008 64615
+#define JclResources_RsOSVersionWin7 64616
+#define JclResources_RsOSVersionWinServer2008R2 64617
+#define JclResources_RsOSVersionWin8 64618
+#define JclResources_RsOSVersionWin8RT 64619
+#define JclResources_RsOSVersionWinServer2012 64620
+#define JclResources_RsOSVersionWin81 64621
+#define JclResources_RsOSVersionWin81RT 64622
+#define JclResources_RsOSVersionWinServer2012R2 64623
+#define JclResources_RsIntelCacheDescrE2 64624
+#define JclResources_RsIntelCacheDescrE3 64625
+#define JclResources_RsIntelCacheDescrE4 64626
+#define JclResources_RsIntelCacheDescrEA 64627
+#define JclResources_RsIntelCacheDescrEB 64628
+#define JclResources_RsIntelCacheDescrEC 64629
+#define JclResources_RsIntelCacheDescrF0 64630
+#define JclResources_RsIntelCacheDescrF1 64631
+#define JclResources_RsIntelCacheDescrFF 64632
+#define JclResources_RsUnknownAMDModel 64633
+#define JclResources_RsOSVersionWin95 64634
+#define JclResources_RsOSVersionWin95OSR2 64635
+#define JclResources_RsOSVersionWin98 64636
+#define JclResources_RsOSVersionWin98SE 64637
+#define JclResources_RsOSVersionWinME 64638
+#define JclResources_RsOSVersionWinNT3 64639
+#define JclResources_RsIntelCacheDescrB1 64640
+#define JclResources_RsIntelCacheDescrB2 64641
+#define JclResources_RsIntelCacheDescrB3 64642
+#define JclResources_RsIntelCacheDescrB4 64643
+#define JclResources_RsIntelCacheDescrBA 64644
+#define JclResources_RsIntelCacheDescrC0 64645
+#define JclResources_RsIntelCacheDescrCA 64646
+#define JclResources_RsIntelCacheDescrD0 64647
+#define JclResources_RsIntelCacheDescrD1 64648
+#define JclResources_RsIntelCacheDescrD2 64649
+#define JclResources_RsIntelCacheDescrD6 64650
+#define JclResources_RsIntelCacheDescrD7 64651
+#define JclResources_RsIntelCacheDescrD8 64652
+#define JclResources_RsIntelCacheDescrDC 64653
+#define JclResources_RsIntelCacheDescrDD 64654
+#define JclResources_RsIntelCacheDescrDE 64655
+#define JclResources_RsIntelCacheDescr76 64656
+#define JclResources_RsIntelCacheDescr78 64657
+#define JclResources_RsIntelCacheDescr79 64658
+#define JclResources_RsIntelCacheDescr7A 64659
+#define JclResources_RsIntelCacheDescr7B 64660
+#define JclResources_RsIntelCacheDescr7C 64661
+#define JclResources_RsIntelCacheDescr7D 64662
+#define JclResources_RsIntelCacheDescr7F 64663
+#define JclResources_RsIntelCacheDescr80 64664
+#define JclResources_RsIntelCacheDescr82 64665
+#define JclResources_RsIntelCacheDescr83 64666
+#define JclResources_RsIntelCacheDescr84 64667
+#define JclResources_RsIntelCacheDescr85 64668
+#define JclResources_RsIntelCacheDescr86 64669
+#define JclResources_RsIntelCacheDescr87 64670
+#define JclResources_RsIntelCacheDescrB0 64671
+#define JclResources_RsIntelCacheDescr55 64672
+#define JclResources_RsIntelCacheDescr56 64673
+#define JclResources_RsIntelCacheDescr57 64674
+#define JclResources_RsIntelCacheDescr59 64675
+#define JclResources_RsIntelCacheDescr5A 64676
+#define JclResources_RsIntelCacheDescr5B 64677
+#define JclResources_RsIntelCacheDescr5C 64678
+#define JclResources_RsIntelCacheDescr5D 64679
+#define JclResources_RsIntelCacheDescr60 64680
+#define JclResources_RsIntelCacheDescr66 64681
+#define JclResources_RsIntelCacheDescr67 64682
+#define JclResources_RsIntelCacheDescr68 64683
+#define JclResources_RsIntelCacheDescr70 64684
+#define JclResources_RsIntelCacheDescr71 64685
+#define JclResources_RsIntelCacheDescr72 64686
+#define JclResources_RsIntelCacheDescr73 64687
+#define JclResources_RsIntelCacheDescr43 64688
+#define JclResources_RsIntelCacheDescr44 64689
+#define JclResources_RsIntelCacheDescr45 64690
+#define JclResources_RsIntelCacheDescr46 64691
+#define JclResources_RsIntelCacheDescr47 64692
+#define JclResources_RsIntelCacheDescr48 64693
+#define JclResources_RsIntelCacheDescr49 64694
+#define JclResources_RsIntelCacheDescr4A 64695
+#define JclResources_RsIntelCacheDescr4B 64696
+#define JclResources_RsIntelCacheDescr4C 64697
+#define JclResources_RsIntelCacheDescr4D 64698
+#define JclResources_RsIntelCacheDescr4E 64699
+#define JclResources_RsIntelCacheDescr4F 64700
+#define JclResources_RsIntelCacheDescr50 64701
+#define JclResources_RsIntelCacheDescr51 64702
+#define JclResources_RsIntelCacheDescr52 64703
+#define JclResources_RsIntelCacheDescr21 64704
+#define JclResources_RsIntelCacheDescr22 64705
+#define JclResources_RsIntelCacheDescr23 64706
+#define JclResources_RsIntelCacheDescr25 64707
+#define JclResources_RsIntelCacheDescr29 64708
+#define JclResources_RsIntelCacheDescr2C 64709
+#define JclResources_RsIntelCacheDescr30 64710
+#define JclResources_RsIntelCacheDescr39 64711
+#define JclResources_RsIntelCacheDescr3A 64712
+#define JclResources_RsIntelCacheDescr3B 64713
+#define JclResources_RsIntelCacheDescr3C 64714
+#define JclResources_RsIntelCacheDescr3D 64715
+#define JclResources_RsIntelCacheDescr3E 64716
+#define JclResources_RsIntelCacheDescr40 64717
+#define JclResources_RsIntelCacheDescr41 64718
+#define JclResources_RsIntelCacheDescr42 64719
+#define JclResources_RsSynchCreateMutex 64720
+#define JclResources_RsSynchOpenMutex 64721
+#define JclResources_RsIntelCacheDescr00 64722
+#define JclResources_RsIntelCacheDescr01 64723
+#define JclResources_RsIntelCacheDescr02 64724
+#define JclResources_RsIntelCacheDescr03 64725
+#define JclResources_RsIntelCacheDescr04 64726
+#define JclResources_RsIntelCacheDescr05 64727
+#define JclResources_RsIntelCacheDescr06 64728
+#define JclResources_RsIntelCacheDescr08 64729
+#define JclResources_RsIntelCacheDescr09 64730
+#define JclResources_RsIntelCacheDescr0A 64731
+#define JclResources_RsIntelCacheDescr0B 64732
+#define JclResources_RsIntelCacheDescr0C 64733
+#define JclResources_RsIntelCacheDescr0D 64734
+#define JclResources_RsIntelCacheDescr0E 64735
+#define JclResources_RsPePkgNeverBuild 64736
+#define JclResources_RsPePkgDesignOnly 64737
+#define JclResources_RsPePkgRunOnly 64738
+#define JclResources_RsPePkgIgnoreDupUnits 64739
+#define JclResources_RsPePkgV3Produced 64740
+#define JclResources_RsPePkgProducerUndefined 64741
+#define JclResources_RsPePkgBCB4Produced 64742
+#define JclResources_RsPePkgDelphi4Produced 64743
+#define JclResources_RsPePkgMain 64744
+#define JclResources_RsPePkgWeak 64745
+#define JclResources_RsPePkgOrgWeak 64746
+#define JclResources_RsPePkgImplicit 64747
+#define JclResources_RsUnableToOpenKeyRead 64748
+#define JclResources_RsUnableToAccessValue 64749
+#define JclResources_RsWrongDataType 64750
+#define JclResources_RsInconsistentPath 64751
+#define JclResources_RsPeSUBSYSTEM_WINDOWS_CUI 64752
+#define JclResources_RsPeSUBSYSTEM_OS2_CUI 64753
+#define JclResources_RsPeSUBSYSTEM_POSIX_CUI 64754
+#define JclResources_RsPeSUBSYSTEM_RESERVED8 64755
+#define JclResources_RsPeDEBUG_UNKNOWN 64756
+#define JclResources_RsPeDEBUG_COFF 64757
+#define JclResources_RsPeDEBUG_CODEVIEW 64758
+#define JclResources_RsPeDEBUG_FPO 64759
+#define JclResources_RsPeDEBUG_MISC 64760
+#define JclResources_RsPeDEBUG_EXCEPTION 64761
+#define JclResources_RsPeDEBUG_FIXUP 64762
+#define JclResources_RsPeDEBUG_OMAP_TO_SRC 64763
+#define JclResources_RsPeDEBUG_OMAP_FROM_SRC 64764
+#define JclResources_RsPePkgExecutable 64765
+#define JclResources_RsPePkgPackage 64766
+#define JclResources_PsPePkgLibrary 64767
+#define JclResources_RsPeMACHINE_POWERPC 64768
+#define JclResources_RsPeMACHINE_POWERPCFP 64769
+#define JclResources_RsPeMACHINE_IA64 64770
+#define JclResources_RsPeMACHINE_MIPS16 64771
+#define JclResources_RsPeMACHINE_AMPHA64 64772
+#define JclResources_RsPeMACHINE_MIPSFPU 64773
+#define JclResources_RsPeMACHINE_MIPSFPU16 64774
+#define JclResources_RsPeMACHINE_TRICORE 64775
+#define JclResources_RsPeMACHINE_CEF 64776
+#define JclResources_RsPeMACHINE_EBC 64777
+#define JclResources_RsPeMACHINE_AMD64 64778
+#define JclResources_RsPeMACHINE_M32R 64779
+#define JclResources_RsPeMACHINE_CEE 64780
+#define JclResources_RsPeSUBSYSTEM_UNKNOWN 64781
+#define JclResources_RsPeSUBSYSTEM_NATIVE 64782
+#define JclResources_RsPeSUBSYSTEM_WINDOWS_GUI 64783
+#define JclResources_RsPeEditList 64784
+#define JclResources_RsPeMACHINE_UNKNOWN 64785
+#define JclResources_RsPeMACHINE_I386 64786
+#define JclResources_RsPeMACHINE_R3000 64787
+#define JclResources_RsPeMACHINE_R4000 64788
+#define JclResources_RsPeMACHINE_R10000 64789
+#define JclResources_RsPeMACHINE_WCEMIPSV2 64790
+#define JclResources_RsPeMACHINE_ALPHA 64791
+#define JclResources_RsPeMACHINE_SH3 64792
+#define JclResources_RsPeMACHINE_SH3DSP 64793
+#define JclResources_RsPeMACHINE_SH3E 64794
+#define JclResources_RsPeMACHINE_SH4 64795
+#define JclResources_RsPeMACHINE_SH5 64796
+#define JclResources_RsPeMACHINE_ARM 64797
+#define JclResources_RsPeMACHINE_THUMB 64798
+#define JclResources_RsPeMACHINE_AM33 64799
+#define JclResources_RsPeSizeOfHeapCommit 64800
+#define JclResources_RsPeLoaderFlags 64801
+#define JclResources_RsPeNumberOfRvaAndSizes 64802
+#define JclResources_RsPeVersion 64803
+#define JclResources_RsPeGlobalFlagsClear 64804
+#define JclResources_RsPeGlobalFlagsSet 64805
+#define JclResources_RsPeCriticalSectionDefaultTimeout 64806
+#define JclResources_RsPeDeCommitFreeBlockThreshold 64807
+#define JclResources_RsPeDeCommitTotalFreeThreshold 64808
+#define JclResources_RsPeLockPrefixTable 64809
+#define JclResources_RsPeMaximumAllocationSize 64810
+#define JclResources_RsPeVirtualMemoryThreshold 64811
+#define JclResources_RsPeProcessHeapFlags 64812
+#define JclResources_RsPeProcessAffinityMask 64813
+#define JclResources_RsPeCSDVersion 64814
+#define JclResources_RsPeReserved 64815
+#define JclResources_RsPeBaseOfData 64816
+#define JclResources_RsPeImageBase 64817
+#define JclResources_RsPeSectionAlignment 64818
+#define JclResources_RsPeFileAlignment 64819
+#define JclResources_RsPeOperatingSystemVersion 64820
+#define JclResources_RsPeImageVersion 64821
+#define JclResources_RsPeSubsystemVersion 64822
+#define JclResources_RsPeWin32VersionValue 64823
+#define JclResources_RsPeSizeOfImage 64824
+#define JclResources_RsPeSizeOfHeaders 64825
+#define JclResources_RsPeCheckSum 64826
+#define JclResources_RsPeSubsystem 64827
+#define JclResources_RsPeDllCharacteristics 64828
+#define JclResources_RsPeSizeOfStackReserve 64829
+#define JclResources_RsPeSizeOfStackCommit 64830
+#define JclResources_RsPeSizeOfHeapReserve 64831
+#define JclResources_RsPeImg_Reserved 64832
+#define JclResources_RsPeSignature 64833
+#define JclResources_RsPeMachine 64834
+#define JclResources_RsPeNumberOfSections 64835
+#define JclResources_RsPeTimeDateStamp 64836
+#define JclResources_RsPePointerToSymbolTable 64837
+#define JclResources_RsPeNumberOfSymbols 64838
+#define JclResources_RsPeSizeOfOptionalHeader 64839
+#define JclResources_RsPeCharacteristics 64840
+#define JclResources_RsPeMagic 64841
+#define JclResources_RsPeLinkerVersion 64842
+#define JclResources_RsPeSizeOfCode 64843
+#define JclResources_RsPeSizeOfInitializedData 64844
+#define JclResources_RsPeSizeOfUninitializedData 64845
+#define JclResources_RsPeAddressOfEntryPoint 64846
+#define JclResources_RsPeBaseOfCode 64847
+#define JclResources_RsPeSectionNotFound 64848
+#define JclResources_RsPeImg_00 64849
+#define JclResources_RsPeImg_01 64850
+#define JclResources_RsPeImg_02 64851
+#define JclResources_RsPeImg_03 64852
+#define JclResources_RsPeImg_04 64853
+#define JclResources_RsPeImg_05 64854
+#define JclResources_RsPeImg_06 64855
+#define JclResources_RsPeImg_07 64856
+#define JclResources_RsPeImg_08 64857
+#define JclResources_RsPeImg_09 64858
+#define JclResources_RsPeImg_10 64859
+#define JclResources_RsPeImg_11 64860
+#define JclResources_RsPeImg_12 64861
+#define JclResources_RsPeImg_13 64862
+#define JclResources_RsPeImg_14 64863
+#define JclResources_RsEProcessNotValid 64864
+#define JclResources_RsEModuleNotValid 64865
+#define JclResources_RsFileUtilsNoVersionInfo 64866
+#define JclResources_RsFileUtilsFileDoesNotExist 64867
+#define JclResources_RsFileUtilsLanguageIndex 64868
+#define JclResources_RsFileUtilsEmptyValue 64869
+#define JclResources_RsFileUtilsValueNotFound 64870
+#define JclResources_RsCreateFileMapping 64871
+#define JclResources_RsCreateFileMappingView 64872
+#define JclResources_RsFailedToObtainSize 64873
+#define JclResources_RsPeReadOnlyStream 64874
+#define JclResources_RsPeCantOpen 64875
+#define JclResources_RsPeNotPE 64876
+#define JclResources_RsPeUnknownTarget 64877
+#define JclResources_RsPeNotResDir 64878
+#define JclResources_RsPeNotAvailableForAttached 64879
+#define JvResources_RsMenuBar 64880
+#define JvResources_RsMenuHighlight 64881
+#define JvResources_RsFirstButtonCaption 64882
+#define JvResources_RsLastButtonCaption 64883
+#define JvResources_RsFinishButtonCaption 64884
+#define JvResources_RsWelcome 64885
+#define JvResources_RsTitle 64886
+#define JvResources_RsSubtitle 64887
+#define JvResources_RsEInvalidParentControl 64888
+#define JvResources_RsEInvalidWizardPage 64889
+#define JvResources_RsETilingError 64890
+#define JclResources_RsEReplacementChar 64891
+#define JclResources_RsDateConversion 64892
+#define JclResources_RsUnknownFunctionAt 64893
+#define JclResources_RsEWindowsVersionNotSupported 64894
+#define JclResources_RsEWindowNotValid 64895
+#define JvResources_RsClAppWorkSpace 64896
+#define JvResources_RsClHighlight 64897
+#define JvResources_RsClHighlightText 64898
+#define JvResources_RsClBtnFace 64899
+#define JvResources_RsClBtnShadow 64900
+#define JvResources_RsClGrayText 64901
+#define JvResources_RsClBtnText 64902
+#define JvResources_RsClInactiveCaptionText 64903
+#define JvResources_RsClBtnHighlight 64904
+#define JvResources_RsCl3DDkShadow 64905
+#define JvResources_RsCl3DLight 64906
+#define JvResources_RsClInfoText 64907
+#define JvResources_RsClInfoBk 64908
+#define JvResources_RsGradientActiveCaption 64909
+#define JvResources_RsGradientInactiveCaption 64910
+#define JvResources_RsHotLight 64911
+#define JvResources_RsClLightGreen 64912
+#define JvResources_RsClLightTurquoise 64913
+#define JvResources_RsClPaleBlue 64914
+#define JvResources_RsClLavender 64915
+#define JvResources_RsClScrollBar 64916
+#define JvResources_RsClBackground 64917
+#define JvResources_RsClActiveCaption 64918
+#define JvResources_RsClInactiveCaption 64919
+#define JvResources_RsClMenu 64920
+#define JvResources_RsClWindow 64921
+#define JvResources_RsClWindowFrame 64922
+#define JvResources_RsClMenuText 64923
+#define JvResources_RsClWindowText 64924
+#define JvResources_RsClCaptionText 64925
+#define JvResources_RsClActiveBorder 64926
+#define JvResources_RsClInactiveBorder 64927
+#define JvResources_RsClBlueGray 64928
+#define JvResources_RsClGray50 64929
+#define JvResources_RsClLightOrange 64930
+#define JvResources_RsClSeaGreen 64931
+#define JvResources_RsClLightBlue 64932
+#define JvResources_RsClViolet 64933
+#define JvResources_RsClGray40 64934
+#define JvResources_RsClPink 64935
+#define JvResources_RsClGold 64936
+#define JvResources_RsClBrightGreen 64937
+#define JvResources_RsClTurquoise 64938
+#define JvResources_RsClPlum 64939
+#define JvResources_RsClGray25 64940
+#define JvResources_RsClRose 64941
+#define JvResources_RsClTan 64942
+#define JvResources_RsClLightYellow 64943
+#define JvResources_RsClAqua 64944
+#define JvResources_RsClWhite 64945
+#define JvResources_RsClMoneyGreen 64946
+#define JvResources_RsClSkyBlue 64947
+#define JvResources_RsClCream 64948
+#define JvResources_RsClMedGray 64949
+#define JvResources_RsClBrown 64950
+#define JvResources_RsClOliveGreen 64951
+#define JvResources_RsClDarkGreen 64952
+#define JvResources_RsClDarkTeal 64953
+#define JvResources_RsClDarkBlue 64954
+#define JvResources_RsClIndigo 64955
+#define JvResources_RsClGray80 64956
+#define JvResources_RsClDarkRed 64957
+#define JvResources_RsClOrange 64958
+#define JvResources_RsClDarkYellow 64959
+#define JvResources_RsEDeviceCannotBeOpened 64960
+#define JvResources_RsUnknown 64961
+#define JvResources_RsClBlack 64962
+#define JvResources_RsClMaroon 64963
+#define JvResources_RsClGreen 64964
+#define JvResources_RsClOlive 64965
+#define JvResources_RsClNavy 64966
+#define JvResources_RsClPurple 64967
+#define JvResources_RsClTeal 64968
+#define JvResources_RsClGray 64969
+#define JvResources_RsClSilver 64970
+#define JvResources_RsClRed 64971
+#define JvResources_RsClLime 64972
+#define JvResources_RsClYellow 64973
+#define JvResources_RsClBlue 64974
+#define JvResources_RsClFuchsia 64975
+#define JvResources_RsECannotCreateAContextWithoutAContext 64976
+#define JvResources_RsEYouMustSpecifyAProviderBeforeSettin 64977
+#define JvResources_RsEProviderHasNoContextNameds 64978
+#define JvResources_RsEProviderDoesNotSupportContexts 64979
+#define JvResources_RsETheSpecifiedContextIsNotPartOfTheSa 64980
+#define JvResources_RsEYouMustSpecifyAProviderBeforeSettin_ 64981
+#define JvResources_RsEItemNotFoundInTheSelectedContext 64982
+#define JvResources_RsEViewListOutOfSync 64983
+#define JvResources_RsEExtensibleIntObjDuplicateClass 64984
+#define JvResources_RsEExtensibleIntObjCollectionExpected 64985
+#define JvResources_RsEExtensibleIntObjClassNameExpected 64986
+#define JvResources_RsEExtensibleIntObjInvalidClass 64987
+#define JvResources_RsUnknownLocaleIDFmt 64988
+#define JvResources_RsEDirectThreadCreationNotAllowed 64989
+#define JvResources_RsEDirectHidDeviceCreationNotAllowed 64990
+#define JvResources_RsEDeviceCannotBeIdentified 64991
 #define Vcl_ComStrs_sUDAssociated 64992
 #define Vcl_ComStrs_sPageIndexError 64993
 #define Vcl_ComStrs_sInvalidComCtl32 64994
@@ -892,12 +904,12 @@
 #define Vcl_ComStrs_sFailSetCalMaxSelRange 64999
 #define Vcl_ComStrs_sFailSetCalMinMaxRange 65000
 #define Vcl_ComStrs_sFailsetCalSelRange 65001
-#define JvResources_RsDataItemRenderHasNoText 65002
-#define JvResources_RsEInternalError 65003
-#define JvResources_RsEItemCanNotBeDeleted 65004
-#define JvResources_RsEAContextWithThatNameAlreadyExists 65005
-#define JvResources_RsECannotCreateAContextWithoutAContext 65006
-#define JvResources_RsEYouMustSpecifyAProviderBeforeSettin 65007
+#define JvResources_RsBackButtonCaption 65002
+#define JvResources_RsNextButtonCaption 65003
+#define JvResources_RsDataItemRenderHasNoText 65004
+#define JvResources_RsEInternalError 65005
+#define JvResources_RsEItemCanNotBeDeleted 65006
+#define JvResources_RsEAContextWithThatNameAlreadyExists 65007
 #define System_Win_ComConst_SOleError 65008
 #define System_Win_ComConst_SNoMethod 65009
 #define System_Win_ComConst_SVarNotObject 65010
@@ -1428,20 +1440,12 @@
 #define System_SysConst_SInvalidUnknownFilename 65535
 STRINGTABLE
 BEGIN
-	UExceptionDialog_RsThread,	L"Thread: %s"
-	UExceptionDialog_RsMissingVersionInfo,	L"(no module version info)"
-	UExceptionDialog_RsExceptionStack,	L"Exception stack"
-	UExceptionDialog_RsMainThreadID,	L"Main thread ID = %d"
 	UExceptionDialog_RsExceptionThreadID,	L"Exception thread ID = %d"
 	UExceptionDialog_RsMainThreadCallStack,	L"Call stack for main thread"
 	UExceptionDialog_RsThreadCallStack,	L"Call stack for thread %d %s ""%s"""
 	UExceptionDialog_RsErrorMessage,	L"There was an error during the execution of this program.\r\nThe application might become unstable and even useless.\r\nIt's recommended that you save your work and close this application.\r\n\r\n"
 	UExceptionDialog_RsDetailsIntro,	L"Exception log with detailed tech info. Generated on %s.\r\nYou may send it to the application vendor, helping him to understand what had happened.\r\n Application title: %s\r\n Application file: %s"
 	UExceptionDialog_RsUnitVersioningIntro,	L"Unit versioning information:"
-	Main_TMainForm_Unload_MMTTY,	L"Unload MMTTY"
-	Main_TMainForm_NoCwMessages,	L"No CW message settings were found. Do you want to load MyMessages (zlog.ini)?"
-	Main_TMainForm_LogCheckOk,	L"Log check completed with no errors."
-	Main_TMainForm_LogCheckError,	L"The log check found %s error(s)."
 	Main_TMainForm_ConfirmLogCheck,	L"Do you want to perform a log check?"
 	UExceptionDialog_RsAppError,	L"%s - application error"
 	UExceptionDialog_RsExceptionClass,	L"Exception class: %s"
@@ -1454,10 +1458,10 @@ BEGIN
 	UExceptionDialog_RsMemory,	L"Memory: %d; free %d"
 	UExceptionDialog_RsScreenRes,	L"Display  : %dx%d pixels, %d bpp"
 	UExceptionDialog_RsActiveControl,	L"Active Controls hierarchy:"
-	Main_TMainForm_ConfirmRewindSerialNumber,	L"Do you want to rewind the serial number?"
-	Main_TMainForm_ConfirmContestPeriod,	L"Do you want to change the contest period to ""not used""?"
-	Main_TMainForm_ConfirmOverwrite,	L"[%s] file already exists. overwrite?"
-	Main_TMainForm_ConfirmModeConvert,	L"Mode contains old Other, convert to new Other?"
+	UExceptionDialog_RsThread,	L"Thread: %s"
+	UExceptionDialog_RsMissingVersionInfo,	L"(no module version info)"
+	UExceptionDialog_RsExceptionStack,	L"Exception stack"
+	UExceptionDialog_RsMainThreadID,	L"Main thread ID = %d"
 	Main_TMainForm_No_QTC_Message,	L"No messages to send in QTC"
 	Main_TMainForm_Assigned_Another_Function,	L"Ctrl+Q is assigned to another function. Do you want to take it?"
 	Main_TMainForm_To_Change_the_mode,	L"To change the operating mode, first turn off the F2A mode."
@@ -1470,10 +1474,10 @@ BEGIN
 	Main_TMainForm_Check_Zone,	L"Check Zone"
 	Main_TMainForm_Reset_grid_column_widths,	L"Reset Column widths to their default values. Are you sure?"
 	Main_TMainForm_Load_MMTTY,	L"Load MMTTY"
-	Main_TMainForm_Setup_SentNR_handle,	L"Setup Handle Name first."
-	Main_TMainForm_New_QSO_Arrived,	L"New QSO data has arrived. click here to view."
-	Main_TMainForm_Select_Operator,	L"Please select an operator."
-	Main_TMainForm_JARL_Member_Info,	L"JARL Member information."
+	Main_TMainForm_Unload_MMTTY,	L"Unload MMTTY"
+	Main_TMainForm_NoCwMessages,	L"No CW message settings were found. Do you want to load MyMessages (zlog.ini)?"
+	Main_TMainForm_LogCheckOk,	L"Log check completed with no errors."
+	Main_TMainForm_LogCheckError,	L"The log check found %s error(s)."
 	Main_TMainForm_Inquire_JARL_Member_Info,	L"Querying QSL transfer status."
 	Main_TMainForm_UserDat_not_loaded,	L" not loaded"
 	Main_TMainForm_ComfirmUploadOpList,	L"Upload the operator list to Z-Server. Are you sure?"
@@ -1486,10 +1490,10 @@ BEGIN
 	Main_TMainForm_FileNotFound,	L"file not found."
 	Main_TMainForm_ComfirmUploadSound,	L"Upload the sound file to Z-Server. Are you sure?"
 	Main_TMainForm_ComfirmDownloadSound,	L"Would you like to download the sound file?\r\nOverwrite the existing sound file."
-	Main_TMainForm_Cannot_merge_current_file,	L"Cannot merge current file"
-	Main_TMainForm_Merging_now,	L"Merging..."
-	Main_TMainForm_Some_qsos_merged,	L"%s QSO(s) merged."
-	Main_TMainForm_CtyDat_not_loaded,	L"CTY.DAT not loaded"
+	Main_TMainForm_ConfirmRewindSerialNumber,	L"Do you want to rewind the serial number?"
+	Main_TMainForm_ConfirmContestPeriod,	L"Do you want to change the contest period to ""not used""?"
+	Main_TMainForm_ConfirmOverwrite,	L"[%s] file already exists. overwrite?"
+	Main_TMainForm_ConfirmModeConvert,	L"Mode contains old Other, convert to new Other?"
 	Main_TMainForm_RIT_XIT_Cleared,	L"RIT/XIT Offset Cleared"
 	Main_TMainForm_Anti_zeroin,	L"** Anti Zeroin **"
 	Main_TMainForm_Set_CQ_Repeat_Int,	L"CQ Repeat Int. %.1f sec."
@@ -1502,10 +1506,10 @@ BEGIN
 	Main_TMainForm_Setup_SentNR_ituzone,	L"Setup ITU Zone number first."
 	Main_TMainForm_Setup_SentNR_age,	L"Setup operator's age first."
 	Main_TMainForm_Setup_SentNR_iota,	L"Setup IOTA number first."
-	Main_TMainForm_Change_TXNO_QSOs,	L"Are you sure to change the TX# for these QSO's?"
-	Main_TMainForm_Need_File_Name,	L"Data will NOT be saved until you enter the file name"
-	Main_TMainForm_QTC_Sent,	L"QTC can be sent by pressing %s"
-	Main_TMainForm_QTC_no_shortcut_keys,	L"No shortcut keys are assigned for QTC"
+	Main_TMainForm_Setup_SentNR_handle,	L"Setup Handle Name first."
+	Main_TMainForm_New_QSO_Arrived,	L"New QSO data has arrived. click here to view."
+	Main_TMainForm_Select_Operator,	L"Please select an operator."
+	Main_TMainForm_JARL_Member_Info,	L"JARL Member information."
 	Main_TMainForm_Less_Than_10min,	L"Less than 10 min since last QSY!"
 	Main_TMainForm_QSY_Count_Exceeded,	L"QSY count exceeded limit!"
 	Main_TMainForm_Loading_now,	L"Loading..."
@@ -1518,11 +1522,11 @@ BEGIN
 	Main_TMainForm_Thankyou_for_your_qso,	L"Thank you for the QSO with JA1ZLO"
 	Main_TMainForm_CW_port_is_no_set,	L"CW port is not set"
 	Main_TMainForm_Not_a_new_multi,	L"NOT a new multiplier. (This is a multi stn)"
-	URateDialogEx_HOURCAPTION_SHOWLAST,	L"Show last"
-	UCFGEdit_Please_enter_the_prov_code,	L"Please enter the Prov/State code"
-	UCFGEdit_Please_enter_the_city_code,	L"Please enter the City code"
-	UBandPlanEditDialog_Input_Text,	L"Please enter preset name"
-	UBandPlanEditDialog_Delete_Preset,	L"Are you sure to delete the bandplan preset [%s]"
+	Main_TMainForm_Cannot_merge_current_file,	L"Cannot merge current file"
+	Main_TMainForm_Merging_now,	L"Merging..."
+	Main_TMainForm_Some_qsos_merged,	L"%s QSO(s) merged."
+	Main_TMainForm_CtyDat_not_loaded,	L"CTY.DAT not loaded"
+	UTargetEditor_AreYouSureYouWantToResetAllTargetValuesTo0,	L"Are you sure you want to clear all target values?"
 	Main_TMainForm_Enter_Frequency,	L"Enter frequency in kHz"
 	Main_TMainForm_Comfirm_Delete_Qso,	L"Are you sure to delete this QSO?"
 	Main_TMainForm_Comfirm_Delete_Qsos,	L"Are you sure to delete these QSO's?"
@@ -1534,11 +1538,10 @@ BEGIN
 	Main_TMainForm_Change_Mode_QSOs,	L"Are you sure to change the mode for these QSO's?"
 	Main_TMainForm_Change_Operator_QSOs,	L"Are you sure to change the operator names for these QSO's?"
 	Main_TMainForm_Change_Power_QSOs,	L"Are you sure to change the power for these QSO's?"
-	Web_WebConst_sHTTPItemDefault,	L"Default"
-	Web_WebConst_sHTTPItemProducer,	L"Producer"
-	Web_WebConst_sHTTPItemMethod,	L"\x30E1\x30BD\x30C3\x30C9"
-	Web_WebConst_sInternalApplicationError,	L"<html><body><h1>Internal Application Error</h1>\r\n<p>%0:s\r\n<p><hr width=""100%%""><i>%1:s</i></body></html>"
-	URateDialog_HOURCAPTION_SHOWFIRST,	L"Show first"
+	Main_TMainForm_Change_TXNO_QSOs,	L"Are you sure to change the TX# for these QSO's?"
+	Main_TMainForm_Need_File_Name,	L"Data will NOT be saved until you enter the file name"
+	Main_TMainForm_QTC_Sent,	L"QTC can be sent by pressing %s"
+	Main_TMainForm_QTC_no_shortcut_keys,	L"No shortcut keys are assigned for QTC"
 	URateDialog_HOURCAPTION_SHOWCURRENT,	L"Show current"
 	URateDialog_HOURCAPTION_SHOWLAST,	L"Show last"
 	URateDialogEx_SCOREGRID_TOTAL,	L"Total"
@@ -1550,11 +1553,11 @@ BEGIN
 	URateDialogEx_SCOREGRID_WINLOSS_S,	L"W/L"
 	URateDialogEx_HOURCAPTION_SHOWFIRST,	L"Show first"
 	URateDialogEx_HOURCAPTION_SHOWCURRENT,	L"Show current"
-	UOptions2_Setup_SentNR_prov,	L"Please enter Prov code."
-	UOptions2_Setup_SentNR_city,	L"Please enter City code."
-	UOptions2_Setup_SentNR_cqzone,	L"Please enter CQ Zone number."
-	UOptions2_Setup_SentNR_ituzone,	L"Please enter ITU Zone number."
-	UOptions2_Setup_SentNR_age,	L"Please enter operator's age."
+	URateDialogEx_HOURCAPTION_SHOWLAST,	L"Show last"
+	UCFGEdit_Please_enter_the_prov_code,	L"Please enter the Prov/State code"
+	UCFGEdit_Please_enter_the_city_code,	L"Please enter the City code"
+	UBandPlanEditDialog_Input_Text,	L"Please enter preset name"
+	UBandPlanEditDialog_Delete_Preset,	L"Are you sure to delete the bandplan preset [%s]"
 	UOptions2_Setup_SentNR_iota,	L"Please enter IOTA number."
 	UOptions2_Setup_SentNR_handle,	L"Please enter your Handle Name."
 	UOptions2_DoYouWantTheUpperBandsToHaveTheSameSettins,	L"Do you want the higher bands to have the same settings?"
@@ -1566,11 +1569,11 @@ BEGIN
 	Web_WebConst_sHTTPItemName,	L"Name"
 	Web_WebConst_sHTTPItemURI,	L"PathInfo"
 	Web_WebConst_sHTTPItemEnabled,	L"Enabled"
-	System_NetConsts_SMimeDuplicateType,	L"\x62E1\x5F35\x5B50\x3068 MIME \x30BF\x30A4\x30D7\x306E\x30DA\x30A2\x304C\x65E2\x306B\x5B58\x5728\x3057\x307E\x3059"
-	System_NetConsts_SMimeTypeEmpty,	L"MIME \x30BF\x30A4\x30D7\x304C\x6307\x5B9A\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SMimeValueEmpty,	L"\x5024\x306E\x540D\x524D\x304C\x5165\x529B\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SMimeWeightOutOfRange,	L"\x54C1\x8CEA\x306E\x91CD\x307F\x304C\x7BC4\x56F2\x5916\x3067\x3059"
-	UzLogGlobal_MSG_INVALID_CHARACTER,	L"Invalid character [%s]"
+	Web_WebConst_sHTTPItemDefault,	L"Default"
+	Web_WebConst_sHTTPItemProducer,	L"Producer"
+	Web_WebConst_sHTTPItemMethod,	L"\x30E1\x30BD\x30C3\x30C9"
+	Web_WebConst_sInternalApplicationError,	L"<html><body><h1>Internal Application Error</h1>\r\n<p>%0:s\r\n<p><hr width=""100%%""><i>%1:s</i></body></html>"
+	URateDialog_HOURCAPTION_SHOWFIRST,	L"Show first"
 	UFreqMemDialog_THE_COMMAND_IS_ALREADY_IN_USE,	L"The command is already in use."
 	UOptions2_Load_CWA_MyMessages,	L"Load CW(Bank-A) messages from My Messages(zlog.ini). Are you sure?"
 	UOptions2_Load_CWB_MyMessages,	L"Load CW(Bank-B) messages from My Messages(zlog.ini). Are you sure?"
@@ -1582,11 +1585,11 @@ BEGIN
 	UOptions2_Reset_CWB_messages_to_default,	L"Reset CW(Bank-B) messages to their default values. Are you sure?"
 	UOptions2_Reset_RTTY_messages_to_default,	L"Reset RTTY messages to their default values. Are you sure?"
 	UOptions2_Setup_MyCall,	L"Please enter your callsign."
-	System_NetConsts_SNetHttpUnspecifiedCertificate,	L"\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x304B\x3089\x306E\x8A3C\x660E\x66F8\x304C\x6307\x5B9A\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SNetHttpRejectedCertificate,	L"\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x306B\x3088\x308A\x8A3C\x660E\x66F8\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F"
-	System_NetConsts_SNetHttpClientUnknownError,	L"\x4E0D\x660E\x306A\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x305F\x305F\x3081\x8981\x6C42\x306E\x5B9F\x884C\x304C\x7D42\x4E86\x3057\x307E\x3057\x305F"
-	System_NetConsts_SNetHttpComponentRequestClient,	L"\x8981\x6C42\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x306B\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x304C\x5272\x308A\x5F53\x3066\x3089\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SNetHttpHeadersError,	L"\x30D8\x30C3\x30C0\x30FC\x306E\x554F\x3044\x5408\x308F\x305B\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
+	UOptions2_Setup_SentNR_prov,	L"Please enter Prov code."
+	UOptions2_Setup_SentNR_city,	L"Please enter City code."
+	UOptions2_Setup_SentNR_cqzone,	L"Please enter CQ Zone number."
+	UOptions2_Setup_SentNR_ituzone,	L"Please enter ITU Zone number."
+	UOptions2_Setup_SentNR_age,	L"Please enter operator's age."
 	System_NetConsts_SNetHttpClientHandleError,	L"\x30BB\x30C3\x30B7\x30E7\x30F3 \x30CF\x30F3\x30C9\x30EB\x306E\x53D6\x5F97\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F"
 	System_NetConsts_SNetHttpClientSendError,	L"\x30C7\x30FC\x30BF\x306E\x9001\x4FE1\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
 	System_NetConsts_SNetHttpClientReceiveError,	L"\x30C7\x30FC\x30BF\x306E\x53D7\x4FE1\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
@@ -1598,11 +1601,11 @@ BEGIN
 	System_NetConsts_SNetHttpRequestSetTimeoutError,	L"\x8981\x6C42\x306E\x30BF\x30A4\x30E0\x30A2\x30A6\x30C8\x306E\x8A2D\x5B9A\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
 	System_NetConsts_SNetHttpCertFileOpenError,	L"\x8A8D\x8A3C\x30D5\x30A1\x30A4\x30EB\x306E\x30AA\x30FC\x30D7\x30F3\x6642\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
 	System_NetConsts_SNetHttpCertNotFoundError,	L"\x30D5\x30A1\x30A4\x30EB\x3067\x8A3C\x660E\x66F8\x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093: (%d) %s"
-	System_NetConsts_SSchemeAlreadyRegistered,	L"\x30B9\x30AD\x30FC\x30E0 ""%s"" \x306F %s \x306B\x65E2\x306B\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x3059"
-	System_NetConsts_SSchemeNotRegistered,	L"\x30B9\x30AD\x30FC\x30E0 ""%s"" \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SCredentialInvalidUserPassword,	L"\x8CC7\x683C\x60C5\x5831\x306B\x30E6\x30FC\x30B6\x30FC\x540D\x307E\x305F\x306F\x30D1\x30B9\x30EF\x30FC\x30C9\x304C\x3042\x308A\x307E\x305B\x3093"
-	System_NetConsts_SNetPlatformFunctionNotImplemented,	L"\x30D7\x30E9\x30C3\x30C8\x30D5\x30A9\x30FC\x30E0\x4F9D\x5B58\x306E\x95A2\x6570\x304C\x5B9F\x88C5\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_NetConsts_SNetSchemeFunctionNotImplemented,	L"\x30B9\x30AD\x30FC\x30E0\x4F9D\x5B58\x306E\x95A2\x6570\x304C\x5B9F\x88C5\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SMimeDuplicateType,	L"\x62E1\x5F35\x5B50\x3068 MIME \x30BF\x30A4\x30D7\x306E\x30DA\x30A2\x304C\x65E2\x306B\x5B58\x5728\x3057\x307E\x3059"
+	System_NetConsts_SMimeTypeEmpty,	L"MIME \x30BF\x30A4\x30D7\x304C\x6307\x5B9A\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SMimeValueEmpty,	L"\x5024\x306E\x540D\x524D\x304C\x5165\x529B\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SMimeWeightOutOfRange,	L"\x54C1\x8CEA\x306E\x91CD\x307F\x304C\x7BC4\x56F2\x5916\x3067\x3059"
+	UzLogGlobal_MSG_INVALID_CHARACTER,	L"Invalid character [%s]"
 	System_NetConsts_SNetUriMethodAlreadyAssigned,	L"\x30E1\x30BD\x30C3\x30C9\x304C\x65E2\x306B\x5272\x308A\x5F53\x3066\x3089\x308C\x3066\x3044\x307E\x3059"
 	System_NetConsts_SNetUriURLAlreadyAssigned,	L"URL \x304C\x65E2\x306B\x5272\x308A\x5F53\x3066\x3089\x308C\x3066\x3044\x307E\x3059"
 	System_NetConsts_SNetUriIndexOutOfRange,	L"\x30D1\x30E9\x30E1\x30FC\x30BF\x306E\x30A4\x30F3\x30C7\x30C3\x30AF\x30B9 (%d) \x304C\x7BC4\x56F2 (%d..%d) \x5916\x3067\x3059"
@@ -1614,11 +1617,11 @@ BEGIN
 	System_NetConsts_SNetHttpInvalidServerCertificate,	L"\x30B5\x30FC\x30D0\x30FC\x8A3C\x660E\x66F8\x304C\x7121\x52B9\x3067\x3042\x308B\x304B\x5B58\x5728\x3057\x307E\x305B\x3093"
 	System_NetConsts_SNetHttpServerCertificateNotAccepted,	L"\x30B5\x30FC\x30D0\x30FC\x8A3C\x660E\x66F8\x304C\x53D7\x7406\x3055\x308C\x307E\x305B\x3093\x3067\x3057\x305F"
 	System_NetConsts_SNetHttpEmptyCertificateList,	L"\x8A3C\x660E\x66F8\x30EA\x30B9\x30C8\x304C\x7A7A\x3067\x3059"
-	IdResourceStrings_RSSetSizeExceeded,	L"\x30BB\x30C3\x30C8\x306E\x30B5\x30A4\x30BA\x3092\x8D85\x3048\x3066\x3044\x307E\x3059\x3002"
-	System_JSONConsts_SUTF8Start,	L"UTF8: \x5148\x982D\x30D0\x30A4\x30C8\x306E\x5F8C\x306B\x5341\x5206\x306A\x7D99\x7D9A\x30D0\x30A4\x30C8\x304C\x3042\x308A\x307E\x305B\x3093"
-	System_JSONConsts_SUTF8UnexpectedByte,	L"UTF8: %d \x30D0\x30A4\x30C8 UTF8 \x306B\x4E88\x671F\x3057\x306A\x3044\x7D99\x7D9A\x30D0\x30A4\x30C8\x304C\x898B\x3064\x304B\x308A\x307E\x3057\x305F"
-	System_JSONConsts_SUTF8InvalidHeaderByte,	L"UTF8: \x30D8\x30C3\x30C0\x30FC \x30D0\x30A4\x30C8\x304B\x3089\x578B\x3092\x6C7A\x5B9A\x3067\x304D\x307E\x305B\x3093"
-	System_JSONConsts_SJSONSyntaxError,	L"\x5165\x529B\x5024\x304C\x6709\x52B9\x306A JSON \x3067\x306F\x3042\x308A\x307E\x305B\x3093"
+	System_NetConsts_SNetHttpUnspecifiedCertificate,	L"\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x304B\x3089\x306E\x8A3C\x660E\x66F8\x304C\x6307\x5B9A\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SNetHttpRejectedCertificate,	L"\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x306B\x3088\x308A\x8A3C\x660E\x66F8\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F"
+	System_NetConsts_SNetHttpClientUnknownError,	L"\x4E0D\x660E\x306A\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x305F\x305F\x3081\x8981\x6C42\x306E\x5B9F\x884C\x304C\x7D42\x4E86\x3057\x307E\x3057\x305F"
+	System_NetConsts_SNetHttpComponentRequestClient,	L"\x8981\x6C42\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x306B\x30AF\x30E9\x30A4\x30A2\x30F3\x30C8\x304C\x5272\x308A\x5F53\x3066\x3089\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SNetHttpHeadersError,	L"\x30D8\x30C3\x30C0\x30FC\x306E\x554F\x3044\x5408\x308F\x305B\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: (%d) %s"
 	System_JSONConsts_SJSONLocation,	L". \x30D1\x30B9 '%s', \x884C %d, \x4F4D\x7F6E %d (\x30AA\x30D5\x30BB\x30C3\x30C8 %d)"
 	System_JSONConsts_STooMuchNesting,	L"JSON\x914D\x5217 / \x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x306E\x5165\x308C\x5B50\x30EC\x30D9\x30EB\x304C %d \x3088\x308A\x5927\x304D\x3044"
 	System_JSONConsts_SValueNotFound,	L"\x5024 '%s' \x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093"
@@ -1630,11 +1633,11 @@ BEGIN
 	System_JSONConsts_SJSONPathInvalidArrayIndex,	L"\x914D\x5217\x306E\x30A4\x30F3\x30C7\x30C3\x30AF\x30B9\x304C\x7121\x52B9\x3067\x3059: %s"
 	System_JSONConsts_SJSONPathUnexpectedIndexedChar,	L"\x30A4\x30F3\x30C7\x30AF\x30B5\x306E\x89E3\x6790\x4E2D\x306B\x4E88\x671F\x3057\x306A\x3044\x6587\x5B57\x304C\x898B\x3064\x304B\x308A\x307E\x3057\x305F: %s"
 	System_JSONConsts_SJSONPathDotsEmptyName,	L"\x30C9\x30C3\x30C8\x8868\x8A18\x3067\x306F\x540D\x524D\x3092\x7A7A\x306B\x306F\x3067\x304D\x307E\x305B\x3093\x3002[''] \x3092\x4F7F\x7528\x3057\x307E\x3059"
-	IdResourceStrings_RSStackETOOMANYREFS,	L"\x53C2\x7167\x304C\x591A\x3059\x304E\x307E\x3059\x3002\x7D99\x304E\x5408\x308F\x305B\x308B\x3053\x3068\x304C\x3067\x304D\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSStackETIMEDOUT,	L"\x63A5\x7D9A\x304C\x30BF\x30A4\x30E0\x30A2\x30A6\x30C8\x3057\x307E\x3057\x305F\x3002"
-	IdResourceStrings_RSStackECONNREFUSED,	L"\x63A5\x7D9A\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F\x3002"
-	IdResourceStrings_RSStackELOOP,	L"\x30B7\x30F3\x30DC\x30EA\x30C3\x30AF \x30EA\x30F3\x30AF\x306E\x30EC\x30D9\x30EB\x304C\x591A\x3059\x304E\x307E\x3059\x3002"
-	IdResourceStrings_RSStackENAMETOOLONG,	L"\x30D5\x30A1\x30A4\x30EB\x540D\x304C\x9577\x3059\x304E\x307E\x3059\x3002"
+	System_NetConsts_SSchemeAlreadyRegistered,	L"\x30B9\x30AD\x30FC\x30E0 ""%s"" \x306F %s \x306B\x65E2\x306B\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x3059"
+	System_NetConsts_SSchemeNotRegistered,	L"\x30B9\x30AD\x30FC\x30E0 ""%s"" \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SCredentialInvalidUserPassword,	L"\x8CC7\x683C\x60C5\x5831\x306B\x30E6\x30FC\x30B6\x30FC\x540D\x307E\x305F\x306F\x30D1\x30B9\x30EF\x30FC\x30C9\x304C\x3042\x308A\x307E\x305B\x3093"
+	System_NetConsts_SNetPlatformFunctionNotImplemented,	L"\x30D7\x30E9\x30C3\x30C8\x30D5\x30A9\x30FC\x30E0\x4F9D\x5B58\x306E\x95A2\x6570\x304C\x5B9F\x88C5\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_NetConsts_SNetSchemeFunctionNotImplemented,	L"\x30B9\x30AD\x30FC\x30E0\x4F9D\x5B58\x306E\x95A2\x6570\x304C\x5B9F\x88C5\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
 	IdResourceStrings_RSStackEHOSTDOWN,	L"\x30DB\x30B9\x30C8\x304C\x505C\x6B62\x3057\x3066\x3044\x307E\x3059\x3002"
 	IdResourceStrings_RSStackEHOSTUNREACH,	L"\x30DB\x30B9\x30C8\x3078\x306E\x30EB\x30FC\x30C8\x304C\x5B58\x5728\x3057\x307E\x305B\x3093\x3002"
 	IdResourceStrings_RSStackENOTEMPTY,	L"\x30C7\x30A3\x30EC\x30AF\x30C8\x30EA\x304C\x7A7A\x3067\x306F\x3042\x308A\x307E\x305B\x3093"
@@ -1646,11 +1649,11 @@ BEGIN
 	IdResourceStrings_RSIPVersionUnsupported,	L"\x8981\x6C42\x3057\x305F IP \x30D0\x30FC\x30B8\x30E7\x30F3/\x30A2\x30C9\x30EC\x30B9 \x30D5\x30A1\x30DF\x30EA\x306F\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
 	IdResourceStrings_RSNotAllBytesSent,	L"\x9001\x4FE1\x3067\x304D\x306A\x304B\x3063\x305F\x30D0\x30A4\x30C8\x304C\x3042\x308A\x307E\x3059\x3002"
 	IdResourceStrings_RSPackageSizeTooBig,	L"\x30D1\x30C3\x30B1\x30FC\x30B8 \x30B5\x30A4\x30BA\x304C\x5927\x304D\x3059\x304E\x307E\x3059\x3002"
-	IdResourceStrings_RSStackEPROTONOSUPPORT,	L"\x30D7\x30ED\x30C8\x30B3\x30EB\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSStackESOCKTNOSUPPORT,	L"\x30BD\x30B1\x30C3\x30C8 \x30BF\x30A4\x30D7\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSStackEOPNOTSUPP,	L"\x30BD\x30B1\x30C3\x30C8\x3067\x64CD\x4F5C\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSStackEPFNOSUPPORT,	L"\x30D7\x30ED\x30C8\x30B3\x30EB \x30D5\x30A1\x30DF\x30EA\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSStackEAFNOSUPPORT,	L"\x30A2\x30C9\x30EC\x30B9 \x30D5\x30A1\x30DF\x30EA\x304C\x30D7\x30ED\x30C8\x30B3\x30EB \x30D5\x30A1\x30DF\x30EA\x3067\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSSetSizeExceeded,	L"\x30BB\x30C3\x30C8\x306E\x30B5\x30A4\x30BA\x3092\x8D85\x3048\x3066\x3044\x307E\x3059\x3002"
+	System_JSONConsts_SUTF8Start,	L"UTF8: \x5148\x982D\x30D0\x30A4\x30C8\x306E\x5F8C\x306B\x5341\x5206\x306A\x7D99\x7D9A\x30D0\x30A4\x30C8\x304C\x3042\x308A\x307E\x305B\x3093"
+	System_JSONConsts_SUTF8UnexpectedByte,	L"UTF8: %d \x30D0\x30A4\x30C8 UTF8 \x306B\x4E88\x671F\x3057\x306A\x3044\x7D99\x7D9A\x30D0\x30A4\x30C8\x304C\x898B\x3064\x304B\x308A\x307E\x3057\x305F"
+	System_JSONConsts_SUTF8InvalidHeaderByte,	L"UTF8: \x30D8\x30C3\x30C0\x30FC \x30D0\x30A4\x30C8\x304B\x3089\x578B\x3092\x6C7A\x5B9A\x3067\x304D\x307E\x305B\x3093"
+	System_JSONConsts_SJSONSyntaxError,	L"\x5165\x529B\x5024\x304C\x6709\x52B9\x306A JSON \x3067\x306F\x3042\x308A\x307E\x305B\x3093"
 	IdResourceStrings_RSStackEADDRINUSE,	L"\x30A2\x30C9\x30EC\x30B9\x306F\x65E2\x306B\x4F7F\x308F\x308C\x3066\x3044\x307E\x3059\x3002"
 	IdResourceStrings_RSStackEADDRNOTAVAIL,	L"\x8981\x6C42\x3055\x308C\x305F\x30A2\x30C9\x30EC\x30B9\x3092\x5272\x308A\x5F53\x3066\x308B\x3053\x3068\x304C\x3067\x304D\x307E\x305B\x3093\x3002"
 	IdResourceStrings_RSStackENETDOWN,	L"\x30CD\x30C3\x30C8\x30EF\x30FC\x30AF\x304C\x505C\x6B62\x3057\x3066\x3044\x307E\x3059\x3002"
@@ -1662,11 +1665,11 @@ BEGIN
 	IdResourceStrings_RSStackEISCONN,	L"\x30BD\x30B1\x30C3\x30C8\x306F\x65E2\x306B\x63A5\x7D9A\x3055\x308C\x3066\x3044\x307E\x3059\x3002"
 	IdResourceStrings_RSStackENOTCONN,	L"\x30BD\x30B1\x30C3\x30C8\x304C\x63A5\x7D9A\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
 	IdResourceStrings_RSStackESHUTDOWN,	L"\x30BD\x30B1\x30C3\x30C8\x304C\x9589\x3058\x305F\x5F8C\x306B\x9001\x4FE1\x3084\x53D7\x4FE1\x3092\x3059\x308B\x3053\x3068\x306F\x3067\x304D\x307E\x305B\x3093\x3002"
-	IdResourceStrings_RSWinsockLoadError,	L"Winsock2 \x30E9\x30A4\x30D6\x30E9\x30EA (%s) \x306E\x8AAD\x307F\x8FBC\x307F\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F"
-	IdResourceStrings_RSStackError,	L"Socket \x30A8\x30E9\x30FC # %d\r\n%s"
-	IdResourceStrings_RSStackEINTR,	L"\x30B7\x30B9\x30C6\x30E0 \x30B3\x30FC\x30EB\x304C\x5272\x308A\x8FBC\x307E\x308C\x307E\x3057\x305F\x3002"
-	IdResourceStrings_RSStackEBADF,	L"\x30D5\x30A1\x30A4\x30EB\x756A\x53F7\x304C\x4E0D\x6B63\x3067\x3059\x3002"
-	IdResourceStrings_RSStackEACCES,	L"\x30A2\x30AF\x30BB\x30B9\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F\x3002"
+	IdResourceStrings_RSStackETOOMANYREFS,	L"\x53C2\x7167\x304C\x591A\x3059\x304E\x307E\x3059\x3002\x7D99\x304E\x5408\x308F\x305B\x308B\x3053\x3068\x304C\x3067\x304D\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSStackETIMEDOUT,	L"\x63A5\x7D9A\x304C\x30BF\x30A4\x30E0\x30A2\x30A6\x30C8\x3057\x307E\x3057\x305F\x3002"
+	IdResourceStrings_RSStackECONNREFUSED,	L"\x63A5\x7D9A\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F\x3002"
+	IdResourceStrings_RSStackELOOP,	L"\x30B7\x30F3\x30DC\x30EA\x30C3\x30AF \x30EA\x30F3\x30AF\x306E\x30EC\x30D9\x30EB\x304C\x591A\x3059\x304E\x307E\x3059\x3002"
+	IdResourceStrings_RSStackENAMETOOLONG,	L"\x30D5\x30A1\x30A4\x30EB\x540D\x304C\x9577\x3059\x304E\x307E\x3059\x3002"
 	IdResourceStrings_RSStackEFAULT,	L"\x30D0\x30C3\x30D5\x30A1 \x30D5\x30A9\x30EB\x30C8\x304C\x767A\x751F\x3057\x307E\x3057\x305F\x3002"
 	IdResourceStrings_RSStackEINVAL,	L"\x5F15\x6570\x304C\x7121\x52B9\x3067\x3059\x3002"
 	IdResourceStrings_RSStackEMFILE,	L"\x958B\x3044\x3066\x3044\x308B\x30D5\x30A1\x30A4\x30EB\x304C\x591A\x3059\x304E\x307E\x3059\x3002"
@@ -1678,11 +1681,11 @@ BEGIN
 	IdResourceStrings_RSStackEMSGSIZE,	L"\x30E1\x30C3\x30BB\x30FC\x30B8\x304C\x9577\x3059\x304E\x307E\x3059\x3002"
 	IdResourceStrings_RSStackEPROTOTYPE,	L"\x30BD\x30B1\x30C3\x30C8\x306E\x30D7\x30ED\x30C8\x30B3\x30EB\x306E\x7A2E\x985E\x304C\x6B63\x3057\x304F\x3042\x308A\x307E\x305B\x3093\x3002"
 	IdResourceStrings_RSStackENOPROTOOPT,	L"\x30D7\x30ED\x30C8\x30B3\x30EB \x30AA\x30D7\x30B7\x30E7\x30F3\x304C\x4E0D\x6B63\x3067\x3059\x3002"
-	System_Bindings_Consts_sStrToFloatDesc,	L""
-	System_Bindings_Consts_sFloatToInteger,	L"FloatToInteger"
-	System_Bindings_Consts_sFloatToIntegerDesc,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x6570\x3092 Round() \x3067\x6574\x6570\x306B\x5909\x63DB"
-	System_Bindings_Consts_sTStringsToString,	L"TStringsToString"
-	System_Bindings_Consts_sTStringToStringDesc,	L""
+	IdResourceStrings_RSStackEPROTONOSUPPORT,	L"\x30D7\x30ED\x30C8\x30B3\x30EB\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSStackESOCKTNOSUPPORT,	L"\x30BD\x30B1\x30C3\x30C8 \x30BF\x30A4\x30D7\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSStackEOPNOTSUPP,	L"\x30BD\x30B1\x30C3\x30C8\x3067\x64CD\x4F5C\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSStackEPFNOSUPPORT,	L"\x30D7\x30ED\x30C8\x30B3\x30EB \x30D5\x30A1\x30DF\x30EA\x304C\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
+	IdResourceStrings_RSStackEAFNOSUPPORT,	L"\x30A2\x30C9\x30EC\x30B9 \x30D5\x30A1\x30DF\x30EA\x304C\x30D7\x30ED\x30C8\x30B3\x30EB \x30D5\x30A1\x30DF\x30EA\x3067\x30B5\x30DD\x30FC\x30C8\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
 	System_Bindings_Consts_sStringToTStrings,	L"StringToTStrings"
 	System_Bindings_Consts_sStringToTStringsDesc,	L""
 	System_Bindings_Consts_sStringToChar,	L"StringToChar"
@@ -1694,11 +1697,11 @@ BEGIN
 	IdResourceStrings_RSInvalidDestinationIndex,	L"Invalid destination index (%d)"
 	IdResourceStrings_RSInvalidCodePage,	L"\x30B3\x30FC\x30C9\x30DA\x30FC\x30B8\x304C\x7121\x52B9\x3067\x3059 (%d)"
 	IdResourceStrings_RSWinsockCallError,	L"Winsock2 \x30E9\x30A4\x30D6\x30E9\x30EA\x95A2\x6570 %s \x3078\x306E\x547C\x3073\x51FA\x3057\x3067\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F"
-	System_Bindings_Consts_sNilToStringDesc,	L""
-	System_Bindings_Consts_sNilToBoolean,	L"NilToBoolean"
-	System_Bindings_Consts_sNilToBooleanDesc,	L""
-	System_Bindings_Consts_sNilToVariant,	L"Nil \x304B\x3089\x30D0\x30EA\x30A2\x30F3\x30C8\x3078"
-	System_Bindings_Consts_sNilToVariantDesc,	L""
+	IdResourceStrings_RSWinsockLoadError,	L"Winsock2 \x30E9\x30A4\x30D6\x30E9\x30EA (%s) \x306E\x8AAD\x307F\x8FBC\x307F\x4E2D\x306B\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F"
+	IdResourceStrings_RSStackError,	L"Socket \x30A8\x30E9\x30FC # %d\r\n%s"
+	IdResourceStrings_RSStackEINTR,	L"\x30B7\x30B9\x30C6\x30E0 \x30B3\x30FC\x30EB\x304C\x5272\x308A\x8FBC\x307E\x308C\x307E\x3057\x305F\x3002"
+	IdResourceStrings_RSStackEBADF,	L"\x30D5\x30A1\x30A4\x30EB\x756A\x53F7\x304C\x4E0D\x6B63\x3067\x3059\x3002"
+	IdResourceStrings_RSStackEACCES,	L"\x30A2\x30AF\x30BB\x30B9\x304C\x62D2\x5426\x3055\x308C\x307E\x3057\x305F\x3002"
 	System_Bindings_Consts_sStringToVariant,	L"StringToVariant"
 	System_Bindings_Consts_sStringToVariantDesc,	L""
 	System_Bindings_Consts_sFloatToVariant,	L"FloatToVariant"
@@ -1710,11 +1713,11 @@ BEGIN
 	System_Bindings_Consts_sVariantToBool,	L"VariantToBool"
 	System_Bindings_Consts_sVariantToBoolDesc,	L""
 	System_Bindings_Consts_sStrToFloat,	L"StrToFloat"
-	System_Bindings_Consts_sNilToNumberDesc,	L""
-	System_Bindings_Consts_sIntegerToString,	L"IntegerToString"
-	System_Bindings_Consts_sIntegerToStringDesc,	L""
-	System_Bindings_Consts_sStringToInteger,	L"StringToInteger"
-	System_Bindings_Consts_sStringToIntegerDesc,	L""
+	System_Bindings_Consts_sStrToFloatDesc,	L""
+	System_Bindings_Consts_sFloatToInteger,	L"FloatToInteger"
+	System_Bindings_Consts_sFloatToIntegerDesc,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x6570\x3092 Round() \x3067\x6574\x6570\x306B\x5909\x63DB"
+	System_Bindings_Consts_sTStringsToString,	L"TStringsToString"
+	System_Bindings_Consts_sTStringToStringDesc,	L""
 	System_Bindings_Consts_sFloatToString,	L"FloatToString"
 	System_Bindings_Consts_sFloatToStringDesc,	L""
 	System_Bindings_Consts_sStrToTDateTime,	L"StrToTDateTime"
@@ -1726,11 +1729,11 @@ BEGIN
 	System_Bindings_Consts_sStrToTTime,	L"TStrTTime"
 	System_Bindings_Consts_sStrToTTimeDesc,	L""
 	System_Bindings_Consts_sNilToString,	L"NilToString"
-	System_Bindings_Consts_sPersistentToPersistentDesc,	L""
-	System_Bindings_Consts_sPersistentToString,	L"PersistentToString"
-	System_Bindings_Consts_sPersistentToStringDesc,	L""
-	System_Bindings_Consts_sBoolToString,	L"BoolToString"
-	System_Bindings_Consts_sBoolToStringDesc,	L""
+	System_Bindings_Consts_sNilToStringDesc,	L""
+	System_Bindings_Consts_sNilToBoolean,	L"NilToBoolean"
+	System_Bindings_Consts_sNilToBooleanDesc,	L""
+	System_Bindings_Consts_sNilToVariant,	L"Nil \x304B\x3089\x30D0\x30EA\x30A2\x30F3\x30C8\x3078"
+	System_Bindings_Consts_sNilToVariantDesc,	L""
 	System_Bindings_Consts_sStringToBool,	L"StringToBool"
 	System_Bindings_Consts_sStringToBoolDesc,	L""
 	System_Bindings_Consts_sBoolToInteger,	L"BoolToInteger"
@@ -1742,11 +1745,11 @@ BEGIN
 	System_Bindings_Consts_sFloatToBool,	L"FloatToBool"
 	System_Bindings_Consts_sFloatToBoolDesc,	L""
 	System_Bindings_Consts_sNilToNumber,	L"NilToNumber"
-	System_Bindings_Consts_sUnsupportedGroup,	L"\x30E1\x30F3\x30D0 \x30E9\x30C3\x30D1\x30FC\x304C IGroup \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x306A\x3044\x305F\x3081\x3001\x7D50\x679C\x30E9\x30C3\x30D1\x30FC\x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093"
-	System_Bindings_Consts_sObjectTypeNotRegistered,	L"\x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x578B %s \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_Bindings_Consts_sScopeClassNotRegistered,	L"\x30B9\x30B3\x30FC\x30D7 \x30AF\x30E9\x30B9 %s \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
-	System_Bindings_Consts_sScopeClassAlreadyRegistered,	L"\x30B9\x30B3\x30FC\x30D7 \x30AF\x30E9\x30B9 %s \x306F\x65E2\x306B\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x3059"
-	System_Bindings_Consts_sInvalidCustomWrapper,	L"\x6307\x5B9A\x3055\x308C\x305F\x30AB\x30B9\x30BF\x30E0 \x30E9\x30C3\x30D1\x30FC\x306F %s \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x307E\x305B\x3093"
+	System_Bindings_Consts_sNilToNumberDesc,	L""
+	System_Bindings_Consts_sIntegerToString,	L"IntegerToString"
+	System_Bindings_Consts_sIntegerToStringDesc,	L""
+	System_Bindings_Consts_sStringToInteger,	L"StringToInteger"
+	System_Bindings_Consts_sStringToIntegerDesc,	L""
 	System_Bindings_Consts_sPropertyNotFound,	L"\x30D7\x30ED\x30D1\x30C6\x30A3 %s \x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093"
 	System_Bindings_Consts_sNoGetterOrSetter,	L"\x5C11\x306A\x304F\x3068\x3082\x53D6\x5F97\x30A2\x30AF\x30BB\x30B5\x307E\x305F\x306F\x8A2D\x5B9A\x30A2\x30AF\x30BB\x30B5\x304C\x5FC5\x8981\x3067\x3059"
 	System_Bindings_Consts_sUpdateOutputLocFailed,	L"%s \x306E\x51FA\x529B\x5F0F\x3092\x518D\x30B3\x30F3\x30D1\x30A4\x30EB\x3067\x304D\x307E\x305B\x3093 (%s)"
@@ -1758,11 +1761,11 @@ BEGIN
 	System_Bindings_Consts_sNilToTStrings,	L"NilToTStrings"
 	System_Bindings_Consts_sNilToTStringsDesc,	L""
 	System_Bindings_Consts_sPersistentToPersistent,	L"PersistentToPersistent"
-	System_Bindings_Consts_sBoolOpFail,	L"""%s"" \x304A\x3088\x3073 ""%s"" \x3067\x30D6\x30FC\x30EA\x30A2\x30F3\x6F14\x7B97\x3092\x5B9F\x884C\x3059\x308B\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059\x3002"
-	System_Bindings_Consts_sBoolNegateOpFail,	L"""%s"" \x306E\x30D6\x30FC\x30EA\x30A2\x30F3\x5426\x5B9A\x3092\x5B9F\x884C\x3059\x308B\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059"
-	System_Bindings_Consts_sParserUnexpected,	L"%s \x304C\x5FC5\x8981\x3067\x3059\x304C\x53D7\x3051\x53D6\x3063\x305F\x306E\x306F %s \x3067\x3059"
-	System_Bindings_Consts_sInvalidFloatingPt,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x5B9A\x6570\x304C\x7121\x52B9\x3067\x3059\x3002""."" \x306E\x5F8C\x306B 1 \x6841\x4EE5\x4E0A\x306E\x6570\x5B57\x304C\x5FC5\x8981\x3067\x3059"
-	System_Bindings_Consts_sInvalidFloatingPtExpt,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x5B9A\x6570\x304C\x7121\x52B9\x3067\x3059\x3002\x6307\x6570\x90E8\x306B\x306F 1 \x6841\x4EE5\x4E0A\x306E\x6570\x5B57\x304C\x5FC5\x8981\x3067\x3059"
+	System_Bindings_Consts_sPersistentToPersistentDesc,	L""
+	System_Bindings_Consts_sPersistentToString,	L"PersistentToString"
+	System_Bindings_Consts_sPersistentToStringDesc,	L""
+	System_Bindings_Consts_sBoolToString,	L"BoolToString"
+	System_Bindings_Consts_sBoolToStringDesc,	L""
 	System_Bindings_Consts_sUnterminatedString,	L"\x7D42\x7AEF\x306E\x306A\x3044\x6587\x5B57\x5217\x304C\x898B\x3064\x304B\x308A\x307E\x3057\x305F"
 	System_Bindings_Consts_sInvalidOperator,	L"\x30BD\x30FC\x30B9 (%s%s) \x5185\x306B\x7121\x52B9\x306A\x6F14\x7B97\x5B50\x304C\x3042\x308A\x307E\x3059"
 	System_Bindings_Consts_sInvalidOperatorNum,	L"\x30BD\x30FC\x30B9 (#%d) \x5185\x306B\x7121\x52B9\x306A\x6587\x5B57\x304C\x3042\x308A\x307E\x3059"
@@ -1774,11 +1777,11 @@ BEGIN
 	System_Bindings_Consts_sLookupError,	L"%s \x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093\x3067\x3057\x305F"
 	System_Bindings_Consts_sInvokeError,	L"\x95A2\x6570/\x30A4\x30F3\x30C7\x30C3\x30AF\x30B9\x4ED8\x304D\x30D7\x30ED\x30D1\x30C6\x30A3\x4EE5\x5916\x306E\x3082\x306E\x3092\x547C\x3073\x51FA\x305D\x3046\x3068\x3057\x307E\x3057\x305F"
 	System_Bindings_Consts_sUnsupportedWrapper,	L"\x30E9\x30C3\x30D1\x30FC\x304C IValue \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x306A\x3044\x305F\x3081\x5024\x3092\x6C7A\x5B9A\x3067\x304D\x307E\x305B\x3093"
-	System_Bindings_Consts_sUnsupportedManager,	L"\x30DE\x30CD\x30FC\x30B8\x30E3\x304C IBindingNotification \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x307E\x305B\x3093\x3002"
-	System_Bindings_Consts_sClassTypeNotFound,	L"ClassType \x3092\x6307\x5B9A\x3059\x308B\x5FC5\x8981\x304C\x3042\x308A\x307E\x3059\x3002"
-	System_Bindings_Consts_sOutputIsReadOnly,	L"\x51FA\x529B\x5F0F\x3067\x8AAD\x307F\x53D6\x308A\x5C02\x7528\x5024\x3092\x8A55\x4FA1\x3057\x3066\x3044\x307E\x3059"
-	System_Bindings_Consts_sUnavailNotifier,	L"\x901A\x77E5\x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x3092\x4F5C\x6210\x3067\x304D\x307E\x305B\x3093"
-	System_Bindings_Consts_sConverterNotFound,	L"%s \x578B\x3068 %s \x578B\x306E\x9593\x3067\x30AD\x30E3\x30B9\x30C8\x304C\x3067\x304D\x305A\x3001\x5909\x63DB\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x3082\x898B\x3064\x304B\x308A\x307E\x305B\x3093\x3002"
+	System_Bindings_Consts_sUnsupportedGroup,	L"\x30E1\x30F3\x30D0 \x30E9\x30C3\x30D1\x30FC\x304C IGroup \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x306A\x3044\x305F\x3081\x3001\x7D50\x679C\x30E9\x30C3\x30D1\x30FC\x304C\x898B\x3064\x304B\x308A\x307E\x305B\x3093"
+	System_Bindings_Consts_sObjectTypeNotRegistered,	L"\x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x578B %s \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_Bindings_Consts_sScopeClassNotRegistered,	L"\x30B9\x30B3\x30FC\x30D7 \x30AF\x30E9\x30B9 %s \x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
+	System_Bindings_Consts_sScopeClassAlreadyRegistered,	L"\x30B9\x30B3\x30FC\x30D7 \x30AF\x30E9\x30B9 %s \x306F\x65E2\x306B\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x3059"
+	System_Bindings_Consts_sInvalidCustomWrapper,	L"\x6307\x5B9A\x3055\x308C\x305F\x30AB\x30B9\x30BF\x30E0 \x30E9\x30C3\x30D1\x30FC\x306F %s \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x307E\x305B\x3093"
 	System_Bindings_Consts_sConverterIDNotFound,	L"\x5909\x63DB\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8 ID \x3092\x6307\x5B9A\x3059\x308B\x5FC5\x8981\x304C\x3042\x308A\x307E\x3059"
 	System_Bindings_Consts_sConverterIDNotRegistered,	L"%s \x3068\x3044\x3046\x540D\x524D\x306E\x5909\x63DB\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x306F\x767B\x9332\x3055\x308C\x3066\x3044\x307E\x305B\x3093"
 	System_Bindings_Consts_sDuplicatedConverterType,	L"\x5165\x529B\x578B (%s) \x304A\x3088\x3073\x51FA\x529B\x578B (%s) \x304C\x540C\x3058\x3067\x3042\x308B ""%s"" \x3068\x3044\x3046\x540D\x524D\x306E\x5909\x63DB\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x304C\x65E2\x306B\x8FFD\x52A0\x3055\x308C\x3066\x3044\x307E\x3059"
@@ -1790,11 +1793,11 @@ BEGIN
 	System_Bindings_Consts_sDivideOpFail,	L"""%s"" \x3068 ""%s"" \x306E\x9664\x7B97\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059"
 	System_Bindings_Consts_sNegateOpFail,	L"""%s"" \x306E\x5426\x5B9A\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059"
 	System_Bindings_Consts_sCompareOpFail,	L"""%s"" \x3068 ""%s"" \x306E\x6BD4\x8F03\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059"
-	UQTCForm_QTC_DONE,	L"Done"
-	UQTCForm_QTC_SEND,	L"Send"
-	UQTCForm_QTC_SENT,	L" Sent"
-	UOperatorEdit_PLEASE_ENTER_OPS_CALLSIGN,	L"Please enter the operator's callsign"
-	UOptions_SELECT_FOLDER,	L"Select folder"
+	System_Bindings_Consts_sBoolOpFail,	L"""%s"" \x304A\x3088\x3073 ""%s"" \x3067\x30D6\x30FC\x30EA\x30A2\x30F3\x6F14\x7B97\x3092\x5B9F\x884C\x3059\x308B\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059\x3002"
+	System_Bindings_Consts_sBoolNegateOpFail,	L"""%s"" \x306E\x30D6\x30FC\x30EA\x30A2\x30F3\x5426\x5B9A\x3092\x5B9F\x884C\x3059\x308B\x65B9\x6CD5\x304C\x4E0D\x660E\x3067\x3059"
+	System_Bindings_Consts_sParserUnexpected,	L"%s \x304C\x5FC5\x8981\x3067\x3059\x304C\x53D7\x3051\x53D6\x3063\x305F\x306E\x306F %s \x3067\x3059"
+	System_Bindings_Consts_sInvalidFloatingPt,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x5B9A\x6570\x304C\x7121\x52B9\x3067\x3059\x3002""."" \x306E\x5F8C\x306B 1 \x6841\x4EE5\x4E0A\x306E\x6570\x5B57\x304C\x5FC5\x8981\x3067\x3059"
+	System_Bindings_Consts_sInvalidFloatingPtExpt,	L"\x6D6E\x52D5\x5C0F\x6570\x70B9\x5B9A\x6570\x304C\x7121\x52B9\x3067\x3059\x3002\x6307\x6570\x90E8\x306B\x306F 1 \x6841\x4EE5\x4E0A\x306E\x6570\x5B57\x304C\x5FC5\x8981\x3067\x3059"
 	UOptions_PLEASE_INPUT_OFFSET_FREQ,	L"Please input the offset frequency in kHz"
 	UOptions_Installed_Plugins_Disabled,	L"Plugins folder changed. Installed plugins will be disabled. Are you sure?"
 	UOptions_DoYouWantTheFollowingBandsToHaveTheSameSettins,	L"Do you want the following bands to have the same settings?"
@@ -1806,11 +1809,11 @@ BEGIN
 	System_Bindings_Consts_sOwnerNotFound,	L"Owner \x306B Nil \x3092\x6307\x5B9A\x3067\x304D\x307E\x305B\x3093\x3002"
 	System_Bindings_Consts_sScopeObjNull,	L"\x30B9\x30B3\x30FC\x30D7 \x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x306F Nil \x306B\x3067\x304D\x307E\x305B\x3093\x3002"
 	System_Bindings_Consts_sUncompiledExpression,	L"\x5F0F\x304C\x307E\x3060\x30B3\x30F3\x30D1\x30A4\x30EB\x3055\x308C\x3066\x3044\x307E\x305B\x3093\x3002"
-	UZLinkForm_Disconnect_ZSERVER,	L"Disconnect from Z-Server"
-	UZLinkForm_FileDownloadFailed,	L"File download failed. (%s)"
-	UZLinkForm_FileDownloadSuccessfully,	L"File download completed successfully."
-	UZLinkForm_NoFilesFoundToUpload,	L"No files found to upload."
-	UZLinkForm_FileUploadSuccessfully,	L"File upload completed successfully."
+	System_Bindings_Consts_sUnsupportedManager,	L"\x30DE\x30CD\x30FC\x30B8\x30E3\x304C IBindingNotification \x3092\x30B5\x30DD\x30FC\x30C8\x3057\x3066\x3044\x307E\x305B\x3093\x3002"
+	System_Bindings_Consts_sClassTypeNotFound,	L"ClassType \x3092\x6307\x5B9A\x3059\x308B\x5FC5\x8981\x304C\x3042\x308A\x307E\x3059\x3002"
+	System_Bindings_Consts_sOutputIsReadOnly,	L"\x51FA\x529B\x5F0F\x3067\x8AAD\x307F\x53D6\x308A\x5C02\x7528\x5024\x3092\x8A55\x4FA1\x3057\x3066\x3044\x307E\x3059"
+	System_Bindings_Consts_sUnavailNotifier,	L"\x901A\x77E5\x30AA\x30D6\x30B8\x30A7\x30AF\x30C8\x3092\x4F5C\x6210\x3067\x304D\x307E\x305B\x3093"
+	System_Bindings_Consts_sConverterNotFound,	L"%s \x578B\x3068 %s \x578B\x306E\x9593\x3067\x30AD\x30E3\x30B9\x30C8\x304C\x3067\x304D\x305A\x3001\x5909\x63DB\x30B3\x30F3\x30DD\x30FC\x30CD\x30F3\x30C8\x3082\x898B\x3064\x304B\x308A\x307E\x305B\x3093\x3002"
 	UZLinkForm_ZServerSettingsNotConfigured,	L"Z-Server settings are not configured."
 	UZLinkForm_ZServerSecureNotConfigured,	L"Z-Server secure settings are not configured."
 	UZLinkForm_ZServerIsNotSecureMode,	L"Z-Server is not in SECURE mode."
@@ -1822,11 +1825,11 @@ BEGIN
 	UComm_UComm_SecondsLeft,	L"%s seconds left to reconnect"
 	UComm_UComm_ExceededLimit,	L"reconnection attempts exceeded limit"
 	UComm_UComm_SiteChanging,	L"You are already connected to the %s. Do you want to disconnect?"
-	OverbyteIcsCharsetUtils_sLatin9,	L"Latin 9 (ISO)"
-	OverbyteIcsCharsetUtils_sThaiWindows,	L"Thai (Windows)"
-	OverbyteIcsCharsetUtils_sTurkishISO,	L"Turkish (ISO)"
-	OverbyteIcsCharsetUtils_sTurkishWindows,	L"Turkish (Windows)"
-	OverbyteIcsCharsetUtils_sUnicodeUTF7,	L"Unicode (UTF-7)"
+	UQTCForm_QTC_DONE,	L"Done"
+	UQTCForm_QTC_SEND,	L"Send"
+	UQTCForm_QTC_SENT,	L" Sent"
+	UOperatorEdit_PLEASE_ENTER_OPS_CALLSIGN,	L"Please enter the operator's callsign"
+	UOptions_SELECT_FOLDER,	L"Select folder"
 	OverbyteIcsCharsetUtils_sUnicodeUTF8,	L"Unicode (UTF-8)"
 	OverbyteIcsCharsetUtils_sVietnameseWindows,	L"Vietnamese (Windows)"
 	OverbyteIcsCharsetUtils_sWesternEuropeanISO,	L"Western European (ISO)"
@@ -1838,11 +1841,11 @@ BEGIN
 	UZLinkForm_This_will_delete_all_data_and_loads_data_using_zlink,	L"This will delete all data and loads data using Z-Link"
 	UZLinkForm_ZServer_connection_failed,	L"Z-Server connection failed."
 	UZLinkForm_Connect_ZSERVER,	L"Connect to Z-Server"
-	OverbyteIcsCharsetUtils_sChineseSimplifiedGB18030,	L"Chinese Simplified (GB18030)"
-	OverbyteIcsCharsetUtils_sChineseSimplifiedGB2312,	L"Chinese Simplified (GB2312)"
-	OverbyteIcsCharsetUtils_sChineseSimplifiedHZ,	L"Chinese Simplified (HZ)"
-	OverbyteIcsCharsetUtils_sCyrillicISO,	L"Cyrillic (ISO)"
-	OverbyteIcsCharsetUtils_sCyrillicKOI8R,	L"Cyrillic (KOI8-R)"
+	UZLinkForm_Disconnect_ZSERVER,	L"Disconnect from Z-Server"
+	UZLinkForm_FileDownloadFailed,	L"File download failed. (%s)"
+	UZLinkForm_FileDownloadSuccessfully,	L"File download completed successfully."
+	UZLinkForm_NoFilesFoundToUpload,	L"No files found to upload."
+	UZLinkForm_FileUploadSuccessfully,	L"File upload completed successfully."
 	OverbyteIcsCharsetUtils_sCyrillicKOI8U,	L"Cyrillic (KOI8-U)"
 	OverbyteIcsCharsetUtils_sCyrillicWindows,	L"Cyrillic (Windows)"
 	OverbyteIcsCharsetUtils_sEstonianISO,	L"Estonian (ISO)"
@@ -1854,11 +1857,11 @@ BEGIN
 	OverbyteIcsCharsetUtils_sJapaneseJIS,	L"Japanese (JIS)"
 	OverbyteIcsCharsetUtils_sKorean,	L"Korean"
 	OverbyteIcsCharsetUtils_sKoreanEUC,	L"Korean (EUC)"
-	Vcl_OleConst_sNoRunningObject,	L"Unable to retrieve a pointer to a running object registered with OLE for %s/%s"
-	Data_DBConsts_SBcdOverflow,	L"BCD overflow"
-	Data_DBConsts_SInvalidBcdValue,	L"%s is not a valid BCD value"
-	Data_DBConsts_SCouldNotParseTimeStamp,	L"Could not parse SQL TimeStamp string"
-	Data_DBConsts_SInvalidSqlTimeStamp,	L"Invalid SQL date/time values"
+	OverbyteIcsCharsetUtils_sLatin9,	L"Latin 9 (ISO)"
+	OverbyteIcsCharsetUtils_sThaiWindows,	L"Thai (Windows)"
+	OverbyteIcsCharsetUtils_sTurkishISO,	L"Turkish (ISO)"
+	OverbyteIcsCharsetUtils_sTurkishWindows,	L"Turkish (Windows)"
+	OverbyteIcsCharsetUtils_sUnicodeUTF7,	L"Unicode (UTF-7)"
 	Vcl_Imaging_JConsts_sChangeJPGSize,	L"Cannot change the size of a JPEG image"
 	Vcl_Imaging_JConsts_sJPEGError,	L"JPEG error #%d"
 	Vcl_Imaging_JConsts_sJPEGImageFile,	L"JPEG Image File"
@@ -1870,11 +1873,11 @@ BEGIN
 	OverbyteIcsCharsetUtils_sCentralEuropeanISO,	L"Central European (ISO)"
 	OverbyteIcsCharsetUtils_sCentralEuropeanWindows,	L"Central European (Windows)"
 	OverbyteIcsCharsetUtils_sChineseTraditionalBig5,	L"Chinese Traditional (Big5)"
-	Vcl_Imaging_pnglang_EPNGUnexpectedEndText,	L"This ""Portable Network Graphics"" image is invalid because the decoder found an unexpected end of the file."
-	Vcl_Imaging_pnglang_EPNGNoImageDataText,	L"This ""Portable Network Graphics"" image contains no data."
-	Vcl_Imaging_pnglang_EPNGCannotAddChunkText,	L"The program tried to add a existent critical chunk to the current image which is not allowed."
-	Vcl_Imaging_pnglang_EPNGCannotAddInvalidImageText,	L"It's not allowed to add a new chunk because the current image is invalid."
-	Vcl_Imaging_pnglang_EPNGCouldNotLoadResourceText,	L"PNG \x753B\x50CF\x306F\x30EA\x30BD\x30FC\x30B9 ID \x304B\x3089\x8AAD\x307F\x8FBC\x3081\x307E\x305B\x3093\x3067\x3057\x305F\x3002"
+	OverbyteIcsCharsetUtils_sChineseSimplifiedGB18030,	L"Chinese Simplified (GB18030)"
+	OverbyteIcsCharsetUtils_sChineseSimplifiedGB2312,	L"Chinese Simplified (GB2312)"
+	OverbyteIcsCharsetUtils_sChineseSimplifiedHZ,	L"Chinese Simplified (HZ)"
+	OverbyteIcsCharsetUtils_sCyrillicISO,	L"Cyrillic (ISO)"
+	OverbyteIcsCharsetUtils_sCyrillicKOI8R,	L"Cyrillic (KOI8-R)"
 	Vcl_Imaging_pnglang_EPNGOutMemoryText,	L"Some operation could not be performed because the system is out of resources. Close some windows and try again."
 	Vcl_Imaging_pnglang_EPNGCannotChangeTransparentText,	L"Setting bit transparency color is not allowed for png images containing alpha value for each pixel (COLOR_RGBALPHA and COLOR_GRAYSCALEALPHA)"
 	Vcl_Imaging_pnglang_EPNGHeaderNotPresentText,	L"This operation is not valid because the current image contains no valid header."
@@ -1886,11 +1889,11 @@ BEGIN
 	Vcl_OleConst_SNoWindowHandle,	L"Could not obtain OLE control window handle"
 	Vcl_OleConst_SInvalidLicense,	L"License information for %s is invalid"
 	Vcl_OleConst_SNotLicensed,	L"License information for %s not found. You cannot use this control in design mode"
-	System_RegularExpressionsConsts_SRegExStringsRequired,	L"Strings \x30D1\x30E9\x30E1\x30FC\x30BF\x306B\x306F\x6709\x52B9\x306A\x5024\x304C\x5FC5\x8981\x3067\x3059"
-	System_RegularExpressionsConsts_SRegExIndexOutOfBounds,	L"\x30A4\x30F3\x30C7\x30C3\x30AF\x30B9\x304C\x7BC4\x56F2\x5916\x3067\x3059 (%d)"
-	Vcl_Imaging_pnglang_EPngInvalidCRCText,	L"This ""Portable Network Graphics"" image is not valid because it contains invalid pieces of data (crc error)"
-	Vcl_Imaging_pnglang_EPNGInvalidIHDRText,	L"""Portable Network Graphics"" \x753B\x50CF\x3092\x8AAD\x307F\x8FBC\x3081\x307E\x305B\x3093\x3067\x3057\x305F\x3002\x30C7\x30FC\x30BF\x306E\x30E1\x30A4\x30F3\x90E8\x5206\x306E 1 \x3064 (IHDR) \x304C\x7834\x640D\x3057\x3066\x3044\x308B\x53EF\x80FD\x6027\x304C\x3042\x308B\x304B\x3089\x3067\x3059\x3002"
-	Vcl_Imaging_pnglang_EPNGMissingMultipleIDATText,	L"This ""Portable Network Graphics"" image is invalid because it has missing image parts."
+	Vcl_OleConst_sNoRunningObject,	L"Unable to retrieve a pointer to a running object registered with OLE for %s/%s"
+	Data_DBConsts_SBcdOverflow,	L"BCD overflow"
+	Data_DBConsts_SInvalidBcdValue,	L"%s is not a valid BCD value"
+	Data_DBConsts_SCouldNotParseTimeStamp,	L"Could not parse SQL TimeStamp string"
+	Data_DBConsts_SInvalidSqlTimeStamp,	L"Invalid SQL date/time values"
 	Vcl_Imaging_pnglang_EPNGZLIBErrorText,	L"Could not decompress the image because it contains invalid compressed data.\r\n Description: "
 	Vcl_Imaging_pnglang_EPNGInvalidPaletteText,	L"The ""Portable Network Graphics"" image contains an invalid palette."
 	Vcl_Imaging_pnglang_EPNGInvalidFileHeaderText,	L"\x8AAD\x307F\x53D6\x3089\x308C\x305F\x30D5\x30A1\x30A4\x30EB\x306F\x6709\x52B9\x306A ""Portable Network Graphics"" \x753B\x50CF\x3067\x306F\x3042\x308A\x307E\x305B\x3093\x3002\x7121\x52B9\x306A\x30D8\x30C3\x30C0\x30FC\x304C\x542B\x307E\x308C\x308B\x304B\x3089\x3067\x3059\x3002 \x3053\x306E\x30D5\x30A1\x30A4\x30EB\x306F\x7834\x640D\x3057\x3066\x3044\x308B\x53EF\x80FD\x6027\x304C\x3042\x308A\x307E\x3059\x3002\x53D6\x5F97\x3092\x3084\x308A\x76F4\x3057\x3066\x304F\x3060\x3055\x3044\x3002"
@@ -1902,11 +1905,11 @@ BEGIN
 	Vcl_Imaging_pnglang_EPNGUnknownInterlaceText,	L"This ""Portable Network Graphics"" image uses an unknown interlace scheme which could not be decoded."
 	Vcl_Imaging_pnglang_EPNGUnknownColorTypeText,	L"\x3053\x306E""\x30DD\x30FC\x30BF\x30D6\x30EB \x30CD\x30C3\x30C8\x30EF\x30FC\x30AF \x30B0\x30E9\x30D5\x30A3\x30C3\x30AF""\x30A4\x30E1\x30FC\x30B8\x306F\x3001\x672A\x77E5\x306E\x30AB\x30E9\x30FC\x578B\x3092\x4F7F\x7528\x3057\x3066\x304A\x308A\x3001\x30C7\x30B3\x30FC\x30C9\x3067\x304D\x307E\x305B\x3093\x3067\x3057\x305F\x3002"
 	Vcl_Imaging_pnglang_EPNGCannotAssignChunkText,	L"The chunks must be compatible to be assigned."
-	JclResources_RsProductTypeDatacenterServer,	L"Datacenter Server"
-	JclResources_RsProductTypeEnterprise,	L"Enterprise"
-	JclResources_RsProductTypeWebEdition,	L"Web Edition"
-	JclResources_RsCannotWriteRefStream,	L"Can not write to a read-only memory stream"
-	JclResources_RsInvalidMMFName,	L"Invalid MMF name ""%s"""
+	Vcl_Imaging_pnglang_EPNGUnexpectedEndText,	L"This ""Portable Network Graphics"" image is invalid because the decoder found an unexpected end of the file."
+	Vcl_Imaging_pnglang_EPNGNoImageDataText,	L"This ""Portable Network Graphics"" image contains no data."
+	Vcl_Imaging_pnglang_EPNGCannotAddChunkText,	L"The program tried to add a existent critical chunk to the current image which is not allowed."
+	Vcl_Imaging_pnglang_EPNGCannotAddInvalidImageText,	L"It's not allowed to add a new chunk because the current image is invalid."
+	Vcl_Imaging_pnglang_EPNGCouldNotLoadResourceText,	L"PNG \x753B\x50CF\x306F\x30EA\x30BD\x30FC\x30B9 ID \x304B\x3089\x8AAD\x307F\x8FBC\x3081\x307E\x305B\x3093\x3067\x3057\x305F\x3002"
 	JclResources_RsInvalidMMFEmpty,	L"The MMF named ""%s"" cannot be created empty"
 	JclResources_RsHasNotTD32Info,	L"File [%s] has not TD32 debug information!"
 	JclResources_RsEUnexpectedEOSeq,	L"Unexpected end of sequence"
@@ -1918,11 +1921,11 @@ BEGIN
 	System_RegularExpressionsConsts_SRegExExpressionError,	L"\x30AA\x30D5\x30BB\x30C3\x30C8 %d \x3067\x6B63\x898F\x8868\x73FE\x306B\x30A8\x30E9\x30FC\x304C\x3042\x308A\x307E\x3059: %s"
 	System_RegularExpressionsConsts_SRegExStudyError,	L"\x6B63\x898F\x8868\x73FE\x306E\x89E3\x6790\x3067\x30A8\x30E9\x30FC\x304C\x767A\x751F\x3057\x307E\x3057\x305F: %s"
 	System_RegularExpressionsConsts_SRegExMatchRequired,	L"\x6B63\x898F\x8868\x73FE\x306B\x4E00\x81F4\x3059\x308B\x3082\x306E\x304C\x5FC5\x8981\x3067\x3059"
-	JclResources_RsOSVersionWin8RT,	L"Windows RT"
-	JclResources_RsOSVersionWinServer2012,	L"Windows Server 2012"
-	JclResources_RsOSVersionWin81,	L"Windows 8.1"
-	JclResources_RsOSVersionWin81RT,	L"Windows RT 8.1"
-	JclResources_RsOSVersionWinServer2012R2,	L"Windows Server 2012 R2"
+	System_RegularExpressionsConsts_SRegExStringsRequired,	L"Strings \x30D1\x30E9\x30E1\x30FC\x30BF\x306B\x306F\x6709\x52B9\x306A\x5024\x304C\x5FC5\x8981\x3067\x3059"
+	System_RegularExpressionsConsts_SRegExIndexOutOfBounds,	L"\x30A4\x30F3\x30C7\x30C3\x30AF\x30B9\x304C\x7BC4\x56F2\x5916\x3067\x3059 (%d)"
+	Vcl_Imaging_pnglang_EPngInvalidCRCText,	L"This ""Portable Network Graphics"" image is not valid because it contains invalid pieces of data (crc error)"
+	Vcl_Imaging_pnglang_EPNGInvalidIHDRText,	L"""Portable Network Graphics"" \x753B\x50CF\x3092\x8AAD\x307F\x8FBC\x3081\x307E\x305B\x3093\x3067\x3057\x305F\x3002\x30C7\x30FC\x30BF\x306E\x30E1\x30A4\x30F3\x90E8\x5206\x306E 1 \x3064 (IHDR) \x304C\x7834\x640D\x3057\x3066\x3044\x308B\x53EF\x80FD\x6027\x304C\x3042\x308B\x304B\x3089\x3067\x3059\x3002"
+	Vcl_Imaging_pnglang_EPNGMissingMultipleIDATText,	L"This ""Portable Network Graphics"" image is invalid because it has missing image parts."
 	JclResources_RsOSVersionWin10,	L"Windows 10"
 	JclResources_RsOSVersionWinServer2016,	L"Windows Server 2016"
 	JclResources_RsOSVersionWinServer2019,	L"Windows Server 2019"
@@ -1934,11 +1937,11 @@ BEGIN
 	JclResources_RsProductTypeAdvancedServer,	L"Advanced Server"
 	JclResources_RsProductTypePersonal,	L"Home Edition"
 	JclResources_RsProductTypeProfessional,	L"Professional"
-	JclResources_RsOSVersionWin95OSR2,	L"Windows 95 OSR2"
-	JclResources_RsOSVersionWin98,	L"Windows 98"
-	JclResources_RsOSVersionWin98SE,	L"Windows 98 SE"
-	JclResources_RsOSVersionWinME,	L"Windows ME"
-	JclResources_RsOSVersionWinNT3,	L"Windows NT 3.%u"
+	JclResources_RsProductTypeDatacenterServer,	L"Datacenter Server"
+	JclResources_RsProductTypeEnterprise,	L"Enterprise"
+	JclResources_RsProductTypeWebEdition,	L"Web Edition"
+	JclResources_RsCannotWriteRefStream,	L"Can not write to a read-only memory stream"
+	JclResources_RsInvalidMMFName,	L"Invalid MMF name ""%s"""
 	JclResources_RsOSVersionWinNT4,	L"Windows NT 4.%u"
 	JclResources_RsOSVersionWin2000,	L"Windows 2000"
 	JclResources_RsOSVersionWinXP,	L"Windows XP"
@@ -1950,11 +1953,11 @@ BEGIN
 	JclResources_RsOSVersionWin7,	L"Windows 7"
 	JclResources_RsOSVersionWinServer2008R2,	L"Windows Server 2008 R2"
 	JclResources_RsOSVersionWin8,	L"Windows 8"
-	JclResources_RsIntelCacheDescrD7,	L"3rd-level cache: 2 MByte, 8-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescrD8,	L"3rd-level cache: 4 MByte, 8-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescrDC,	L"3rd-level cache: 1.5 MByte, 12-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescrDD,	L"3rd-level cache: 3 MByte, 12-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescrDE,	L"3rd-level cache: 6 MByte, 12-way set associative, 64 byte line size"
+	JclResources_RsOSVersionWin8RT,	L"Windows RT"
+	JclResources_RsOSVersionWinServer2012,	L"Windows Server 2012"
+	JclResources_RsOSVersionWin81,	L"Windows 8.1"
+	JclResources_RsOSVersionWin81RT,	L"Windows RT 8.1"
+	JclResources_RsOSVersionWinServer2012R2,	L"Windows Server 2012 R2"
 	JclResources_RsIntelCacheDescrE2,	L"3rd-level cache: 2 MByte, 16-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescrE3,	L"3rd-level cache: 4 MByte, 16-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescrE4,	L"3rd-level cache: 8 MByte, 16-way set associative, 64 byte line size"
@@ -1966,11 +1969,11 @@ BEGIN
 	JclResources_RsIntelCacheDescrFF,	L"CPUID leaf 2 does not report cache descriptor information, use CPUID leaf 4 to query cache parameters"
 	JclResources_RsUnknownAMDModel,	L"Unknown AMD (Model %d)"
 	JclResources_RsOSVersionWin95,	L"Windows 95"
-	JclResources_RsIntelCacheDescr84,	L"2nd-level cache: 1 MBytes, 8-way associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr85,	L"2nd-level cache: 2 MBytes, 8-way associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr86,	L"2nd-level cache: 512 KByte, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr87,	L"2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescrB0,	L"Instruction TLB: 4 KByte pages, 4-way set associative, 128 entries"
+	JclResources_RsOSVersionWin95OSR2,	L"Windows 95 OSR2"
+	JclResources_RsOSVersionWin98,	L"Windows 98"
+	JclResources_RsOSVersionWin98SE,	L"Windows 98 SE"
+	JclResources_RsOSVersionWinME,	L"Windows ME"
+	JclResources_RsOSVersionWinNT3,	L"Windows NT 3.%u"
 	JclResources_RsIntelCacheDescrB1,	L"Instruction TLB: 2 MByte pages, 4-way, 8 entries or 4 MByte pages, 4-way, 4 entries"
 	JclResources_RsIntelCacheDescrB2,	L"Instruction TLB: 4 KByte pages, 4-way set associative, 64 entries"
 	JclResources_RsIntelCacheDescrB3,	L"Data TLB: 4 KByte pages, 4-way set associative, 128 entries"
@@ -1982,11 +1985,11 @@ BEGIN
 	JclResources_RsIntelCacheDescrD1,	L"3rd-level cache: 1 MByte, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescrD2,	L"3rd-level cache: 2 MByte, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescrD6,	L"3rd-level cache: 1 MByte, 8-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr68,	L"1st-level data cache: 32 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr70,	L"Trace cache: 12 K-Ops, 8-way set associative"
-	JclResources_RsIntelCacheDescr71,	L"Trace cache: 16 K-Ops, 8-way set associative"
-	JclResources_RsIntelCacheDescr72,	L"Trace cache: 32 K-Ops, 8-way set associative"
-	JclResources_RsIntelCacheDescr73,	L"Trace cache: 64 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescrD7,	L"3rd-level cache: 2 MByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrD8,	L"3rd-level cache: 4 MByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrDC,	L"3rd-level cache: 1.5 MByte, 12-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrDD,	L"3rd-level cache: 3 MByte, 12-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrDE,	L"3rd-level cache: 6 MByte, 12-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr76,	L"Instruction TLB: 2M/4M pages, fully associative, 8 entries"
 	JclResources_RsIntelCacheDescr78,	L"2nd-level cache: 1 MBytes, 4-way set associative, 64 bytes line size"
 	JclResources_RsIntelCacheDescr79,	L"2nd-level cache: 128 KBytes, 8-way set associative, 64 bytes line size, 2 lines per sector"
@@ -1998,11 +2001,11 @@ BEGIN
 	JclResources_RsIntelCacheDescr80,	L"2nd-level cache: 512 KBytes, 8-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr82,	L"2nd-level cache: 256 KBytes, 8-way associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr83,	L"2nd-level cache: 512 KBytes, 8-way associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr4E,	L"2nd-level cache: 6MByte, 24-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr4F,	L"Instruction TLB: 4 KByte pages, 32 Entries"
-	JclResources_RsIntelCacheDescr50,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 64 Entries"
-	JclResources_RsIntelCacheDescr51,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 128 Entries"
-	JclResources_RsIntelCacheDescr52,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 256 Entries"
+	JclResources_RsIntelCacheDescr84,	L"2nd-level cache: 1 MBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr85,	L"2nd-level cache: 2 MBytes, 8-way associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr86,	L"2nd-level cache: 512 KByte, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr87,	L"2nd-level cache: 1 MByte, 8-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescrB0,	L"Instruction TLB: 4 KByte pages, 4-way set associative, 128 entries"
 	JclResources_RsIntelCacheDescr55,	L"Instruction TLB: 2-MByte or 4-MByte pages, fully associative, 7 entries"
 	JclResources_RsIntelCacheDescr56,	L"Data TLB0: 4 MByte pages, 4-way set associative, 16 entries"
 	JclResources_RsIntelCacheDescr57,	L"Data TLB0: 4 KByte pages, 4-way associative, 16 entries"
@@ -2014,11 +2017,11 @@ BEGIN
 	JclResources_RsIntelCacheDescr60,	L"1st-level data cache: 16 KByte, 8-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr66,	L"1st-level data cache: 8 KBytes, 4-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr67,	L"1st-level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr3D,	L"2nd-level cache: 384 KBytes, 6-way set associative, sectored cache, 64-byte line size"
-	JclResources_RsIntelCacheDescr3E,	L"2nd-level cache: 512 KBytes, 4-way set associative, sectored cache, 64-byte line size"
-	JclResources_RsIntelCacheDescr40,	L"No 2nd-level cache or, if processor contains a valid 2nd-level cache, no 3rd-level cache"
-	JclResources_RsIntelCacheDescr41,	L"2nd-level cache: 128 KBytes, 4-way set associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr42,	L"2nd-level cache: 256 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr68,	L"1st-level data cache: 32 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr70,	L"Trace cache: 12 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr71,	L"Trace cache: 16 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr72,	L"Trace cache: 32 K-Ops, 8-way set associative"
+	JclResources_RsIntelCacheDescr73,	L"Trace cache: 64 K-Ops, 8-way set associative"
 	JclResources_RsIntelCacheDescr43,	L"2nd-level cache: 512 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr44,	L"2nd-level cache: 1 MBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr45,	L"2nd-level cache: 2 MBytes, 4-way set associative, 32 byte line size"
@@ -2030,11 +2033,11 @@ BEGIN
 	JclResources_RsIntelCacheDescr4B,	L"3rd-level cache: 8MByte, 16-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr4C,	L"3rd-level cache: 12MByte, 12-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr4D,	L"3rd-level cache: 16MByte, 16-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr0A,	L"1st level data cache: 8 KBytes, 2-way set associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr0B,	L"Instruction TLB: 4 MByte pages, 4-way set associative, 4 entries"
-	JclResources_RsIntelCacheDescr0C,	L"1st level data cache: 16 KBytes, 4-way set associative, 32 byte line size"
-	JclResources_RsIntelCacheDescr0D,	L"1st level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsIntelCacheDescr0E,	L"1st level data cache: 24 KBytes, 6-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4E,	L"2nd-level cache: 6MByte, 24-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr4F,	L"Instruction TLB: 4 KByte pages, 32 Entries"
+	JclResources_RsIntelCacheDescr50,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 64 Entries"
+	JclResources_RsIntelCacheDescr51,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 128 Entries"
+	JclResources_RsIntelCacheDescr52,	L"Instruction TLB: 4 KByte and 2 MByte or 4 MByte pages, 256 Entries"
 	JclResources_RsIntelCacheDescr21,	L"2nd level cache: 256 KBytes, 8-way set associative, 64 byte line size"
 	JclResources_RsIntelCacheDescr22,	L"3rd level cache: 512 KBytes, 4-way set associative, 64 byte line size, 2 lines per sector"
 	JclResources_RsIntelCacheDescr23,	L"3rd level cache: 1 MBytes, 8-way set associative, 64 byte line size, 2 lines per sector"
@@ -2046,11 +2049,11 @@ BEGIN
 	JclResources_RsIntelCacheDescr3A,	L"2nd-level cache: 192 KBytes, 6-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr3B,	L"2nd-level cache: 128 KBytes, 2-way set associative, sectored cache, 64-byte line size"
 	JclResources_RsIntelCacheDescr3C,	L"2nd-level cache: 256 KBytes, 4-way set associative, sectored cache, 64-byte line size"
-	JclResources_RsPePkgImplicit,	L"Implicit"
-	JclResources_RsUnableToOpenKeyRead,	L"Unable to open key ""%s\\%s"" for read"
-	JclResources_RsUnableToAccessValue,	L"Unable to open key ""%s\\%s"" and access value ""%s"""
-	JclResources_RsWrongDataType,	L"""%s\\%s\\%s"" is of wrong kind or size"
-	JclResources_RsInconsistentPath,	L"""%s"" does not match RootKey"
+	JclResources_RsIntelCacheDescr3D,	L"2nd-level cache: 384 KBytes, 6-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr3E,	L"2nd-level cache: 512 KBytes, 4-way set associative, sectored cache, 64-byte line size"
+	JclResources_RsIntelCacheDescr40,	L"No 2nd-level cache or, if processor contains a valid 2nd-level cache, no 3rd-level cache"
+	JclResources_RsIntelCacheDescr41,	L"2nd-level cache: 128 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr42,	L"2nd-level cache: 256 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsSynchCreateMutex,	L"Failed to create mutex"
 	JclResources_RsSynchOpenMutex,	L"Failed to open mutex"
 	JclResources_RsIntelCacheDescr00,	L"Null descriptor"
@@ -2062,11 +2065,11 @@ BEGIN
 	JclResources_RsIntelCacheDescr06,	L"1st level instruction cache: 8 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr08,	L"1st level instruction cache: 16 KBytes, 4-way set associative, 32 byte line size"
 	JclResources_RsIntelCacheDescr09,	L"1st level instruction cache: 32 KBytes, 4-way set associative, 64 byte line size"
-	JclResources_RsPeDEBUG_OMAP_TO_SRC,	L"OMAP_TO_SRC"
-	JclResources_RsPeDEBUG_OMAP_FROM_SRC,	L"OMAP_FROM_SRC"
-	JclResources_RsPePkgExecutable,	L"Executable"
-	JclResources_RsPePkgPackage,	L"Package"
-	JclResources_PsPePkgLibrary,	L"Library"
+	JclResources_RsIntelCacheDescr0A,	L"1st level data cache: 8 KBytes, 2-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr0B,	L"Instruction TLB: 4 MByte pages, 4-way set associative, 4 entries"
+	JclResources_RsIntelCacheDescr0C,	L"1st level data cache: 16 KBytes, 4-way set associative, 32 byte line size"
+	JclResources_RsIntelCacheDescr0D,	L"1st level data cache: 16 KBytes, 4-way set associative, 64 byte line size"
+	JclResources_RsIntelCacheDescr0E,	L"1st level data cache: 24 KBytes, 6-way set associative, 64 byte line size"
 	JclResources_RsPePkgNeverBuild,	L"NeverBuild"
 	JclResources_RsPePkgDesignOnly,	L"DesignOnly"
 	JclResources_RsPePkgRunOnly,	L"RunOnly"
@@ -2078,11 +2081,11 @@ BEGIN
 	JclResources_RsPePkgMain,	L"Main"
 	JclResources_RsPePkgWeak,	L"Weak"
 	JclResources_RsPePkgOrgWeak,	L"OrgWeak"
-	JclResources_RsPeMACHINE_M32R,	L"M32R little-endian"
-	JclResources_RsPeMACHINE_CEE,	L"CEE"
-	JclResources_RsPeSUBSYSTEM_UNKNOWN,	L"Unknown"
-	JclResources_RsPeSUBSYSTEM_NATIVE,	L"Native"
-	JclResources_RsPeSUBSYSTEM_WINDOWS_GUI,	L"GUI"
+	JclResources_RsPePkgImplicit,	L"Implicit"
+	JclResources_RsUnableToOpenKeyRead,	L"Unable to open key ""%s\\%s"" for read"
+	JclResources_RsUnableToAccessValue,	L"Unable to open key ""%s\\%s"" and access value ""%s"""
+	JclResources_RsWrongDataType,	L"""%s\\%s\\%s"" is of wrong kind or size"
+	JclResources_RsInconsistentPath,	L"""%s"" does not match RootKey"
 	JclResources_RsPeSUBSYSTEM_WINDOWS_CUI,	L"Console"
 	JclResources_RsPeSUBSYSTEM_OS2_CUI,	L"OS/2"
 	JclResources_RsPeSUBSYSTEM_POSIX_CUI,	L"Posix"
@@ -2094,11 +2097,11 @@ BEGIN
 	JclResources_RsPeDEBUG_MISC,	L"MISC"
 	JclResources_RsPeDEBUG_EXCEPTION,	L"EXCEPTION"
 	JclResources_RsPeDEBUG_FIXUP,	L"FIXUP"
-	JclResources_RsPeMACHINE_SH4,	L"SH4 little-endian"
-	JclResources_RsPeMACHINE_SH5,	L"SH5"
-	JclResources_RsPeMACHINE_ARM,	L"ARM Little-Endian"
-	JclResources_RsPeMACHINE_THUMB,	L"THUMB"
-	JclResources_RsPeMACHINE_AM33,	L"AM33"
+	JclResources_RsPeDEBUG_OMAP_TO_SRC,	L"OMAP_TO_SRC"
+	JclResources_RsPeDEBUG_OMAP_FROM_SRC,	L"OMAP_FROM_SRC"
+	JclResources_RsPePkgExecutable,	L"Executable"
+	JclResources_RsPePkgPackage,	L"Package"
+	JclResources_PsPePkgLibrary,	L"Library"
 	JclResources_RsPeMACHINE_POWERPC,	L"IBM PowerPC Little-Endian"
 	JclResources_RsPeMACHINE_POWERPCFP,	L"IBM PowerPC FP"
 	JclResources_RsPeMACHINE_IA64,	L"Intel 64"
@@ -2110,11 +2113,11 @@ BEGIN
 	JclResources_RsPeMACHINE_CEF,	L"CEF"
 	JclResources_RsPeMACHINE_EBC,	L"EFI Byte Code"
 	JclResources_RsPeMACHINE_AMD64,	L"AMD64 (K8)"
-	JclResources_RsPeVirtualMemoryThreshold,	L"VirtualMemoryThreshold"
-	JclResources_RsPeProcessHeapFlags,	L"ProcessHeapFlags"
-	JclResources_RsPeProcessAffinityMask,	L"ProcessAffinityMask"
-	JclResources_RsPeCSDVersion,	L"CSDVersion"
-	JclResources_RsPeReserved,	L"Reserved"
+	JclResources_RsPeMACHINE_M32R,	L"M32R little-endian"
+	JclResources_RsPeMACHINE_CEE,	L"CEE"
+	JclResources_RsPeSUBSYSTEM_UNKNOWN,	L"Unknown"
+	JclResources_RsPeSUBSYSTEM_NATIVE,	L"Native"
+	JclResources_RsPeSUBSYSTEM_WINDOWS_GUI,	L"GUI"
 	JclResources_RsPeEditList,	L"EditList"
 	JclResources_RsPeMACHINE_UNKNOWN,	L"Unknown"
 	JclResources_RsPeMACHINE_I386,	L"Intel 386"
@@ -2126,11 +2129,11 @@ BEGIN
 	JclResources_RsPeMACHINE_SH3,	L"SH3 little-endian"
 	JclResources_RsPeMACHINE_SH3DSP,	L"SH3 DSP"
 	JclResources_RsPeMACHINE_SH3E,	L"SH3E little-endian"
-	JclResources_RsPeSubsystem,	L"Subsystem"
-	JclResources_RsPeDllCharacteristics,	L"Dll Characteristics"
-	JclResources_RsPeSizeOfStackReserve,	L"Size of Stack Reserve"
-	JclResources_RsPeSizeOfStackCommit,	L"Size of Stack Commit"
-	JclResources_RsPeSizeOfHeapReserve,	L"Size of Heap Reserve"
+	JclResources_RsPeMACHINE_SH4,	L"SH4 little-endian"
+	JclResources_RsPeMACHINE_SH5,	L"SH5"
+	JclResources_RsPeMACHINE_ARM,	L"ARM Little-Endian"
+	JclResources_RsPeMACHINE_THUMB,	L"THUMB"
+	JclResources_RsPeMACHINE_AM33,	L"AM33"
 	JclResources_RsPeSizeOfHeapCommit,	L"Size of Heap Commit"
 	JclResources_RsPeLoaderFlags,	L"Loader Flags"
 	JclResources_RsPeNumberOfRvaAndSizes,	L"Number of RVA"
@@ -2142,11 +2145,11 @@ BEGIN
 	JclResources_RsPeDeCommitTotalFreeThreshold,	L"DeCommitTotalFreeThreshold"
 	JclResources_RsPeLockPrefixTable,	L"LockPrefixTable"
 	JclResources_RsPeMaximumAllocationSize,	L"MaximumAllocationSize"
-	JclResources_RsPeSizeOfCode,	L"Size of Code"
-	JclResources_RsPeSizeOfInitializedData,	L"Size of Initialized Data"
-	JclResources_RsPeSizeOfUninitializedData,	L"Size of Uninitialized Data"
-	JclResources_RsPeAddressOfEntryPoint,	L"Address of Entry Point"
-	JclResources_RsPeBaseOfCode,	L"Base of Code"
+	JclResources_RsPeVirtualMemoryThreshold,	L"VirtualMemoryThreshold"
+	JclResources_RsPeProcessHeapFlags,	L"ProcessHeapFlags"
+	JclResources_RsPeProcessAffinityMask,	L"ProcessAffinityMask"
+	JclResources_RsPeCSDVersion,	L"CSDVersion"
+	JclResources_RsPeReserved,	L"Reserved"
 	JclResources_RsPeBaseOfData,	L"Base of Data"
 	JclResources_RsPeImageBase,	L"Image Base"
 	JclResources_RsPeSectionAlignment,	L"Section Alignment"
@@ -2158,11 +2161,11 @@ BEGIN
 	JclResources_RsPeSizeOfImage,	L"Size of Image"
 	JclResources_RsPeSizeOfHeaders,	L"Size of Headers"
 	JclResources_RsPeCheckSum,	L"CheckSum"
-	JclResources_RsPeImg_10,	L"Load configuration"
-	JclResources_RsPeImg_11,	L"Bound Import"
-	JclResources_RsPeImg_12,	L"IAT"
-	JclResources_RsPeImg_13,	L"Delay load import"
-	JclResources_RsPeImg_14,	L"COM run-time"
+	JclResources_RsPeSubsystem,	L"Subsystem"
+	JclResources_RsPeDllCharacteristics,	L"Dll Characteristics"
+	JclResources_RsPeSizeOfStackReserve,	L"Size of Stack Reserve"
+	JclResources_RsPeSizeOfStackCommit,	L"Size of Stack Commit"
+	JclResources_RsPeSizeOfHeapReserve,	L"Size of Heap Reserve"
 	JclResources_RsPeImg_Reserved,	L"reserved [%.2d]"
 	JclResources_RsPeSignature,	L"Signature"
 	JclResources_RsPeMachine,	L"Machine"
@@ -2174,11 +2177,11 @@ BEGIN
 	JclResources_RsPeCharacteristics,	L"Characteristics"
 	JclResources_RsPeMagic,	L"Magic"
 	JclResources_RsPeLinkerVersion,	L"Linker Version"
-	JclResources_RsPeCantOpen,	L"Cannot open file ""%s"""
-	JclResources_RsPeNotPE,	L"This is not a PE format"
-	JclResources_RsPeUnknownTarget,	L"Unknown PE target"
-	JclResources_RsPeNotResDir,	L"Not a resource directory"
-	JclResources_RsPeNotAvailableForAttached,	L"Feature is not available for attached images"
+	JclResources_RsPeSizeOfCode,	L"Size of Code"
+	JclResources_RsPeSizeOfInitializedData,	L"Size of Initialized Data"
+	JclResources_RsPeSizeOfUninitializedData,	L"Size of Uninitialized Data"
+	JclResources_RsPeAddressOfEntryPoint,	L"Address of Entry Point"
+	JclResources_RsPeBaseOfCode,	L"Base of Code"
 	JclResources_RsPeSectionNotFound,	L"Section ""%s"" not found"
 	JclResources_RsPeImg_00,	L"Exports"
 	JclResources_RsPeImg_01,	L"Imports"
@@ -2190,11 +2193,11 @@ BEGIN
 	JclResources_RsPeImg_07,	L"Description"
 	JclResources_RsPeImg_08,	L"Machine Value"
 	JclResources_RsPeImg_09,	L"TLS"
-	JclResources_RsEReplacementChar,	L"Failed to get ANSI replacement character"
-	JclResources_RsDateConversion,	L"Error illegal date or time format"
-	JclResources_RsUnknownFunctionAt,	L"Unknown function at %s"
-	JclResources_RsEWindowsVersionNotSupported,	L"This Windows version is not supported"
-	JclResources_RsEWindowNotValid,	L"The window with handle %d is not valid"
+	JclResources_RsPeImg_10,	L"Load configuration"
+	JclResources_RsPeImg_11,	L"Bound Import"
+	JclResources_RsPeImg_12,	L"IAT"
+	JclResources_RsPeImg_13,	L"Delay load import"
+	JclResources_RsPeImg_14,	L"COM run-time"
 	JclResources_RsEProcessNotValid,	L"The process with ID %d is not valid"
 	JclResources_RsEModuleNotValid,	L"The module with handle %d is not valid"
 	JclResources_RsFileUtilsNoVersionInfo,	L"File contains no version information"
@@ -2206,6 +2209,29 @@ BEGIN
 	JclResources_RsCreateFileMappingView,	L"Failed to create FileMappingView"
 	JclResources_RsFailedToObtainSize,	L"Failed to obtain size of file"
 	JclResources_RsPeReadOnlyStream,	L"Stream is read-only"
+	JclResources_RsPeCantOpen,	L"Cannot open file ""%s"""
+	JclResources_RsPeNotPE,	L"This is not a PE format"
+	JclResources_RsPeUnknownTarget,	L"Unknown PE target"
+	JclResources_RsPeNotResDir,	L"Not a resource directory"
+	JclResources_RsPeNotAvailableForAttached,	L"Feature is not available for attached images"
+	JvResources_RsMenuBar,	L"Menu Bar"
+	JvResources_RsMenuHighlight,	L"Menu Highlight"
+	JvResources_RsFirstButtonCaption,	L"To &Start Page"
+	JvResources_RsLastButtonCaption,	L"To &Last Page"
+	JvResources_RsFinishButtonCaption,	L"&Finish"
+	JvResources_RsWelcome,	L"Welcome"
+	JvResources_RsTitle,	L"Title"
+	JvResources_RsSubtitle,	L"Subtitle"
+	JvResources_RsEInvalidParentControl,	L"The Parent should be TJvWizard or a descendant"
+	JvResources_RsEInvalidWizardPage,	L"The pages belong to another wizard"
+	JvResources_RsETilingError,	L"Tiling only works on images with dimensions > 0"
+	JclResources_RsEReplacementChar,	L"Failed to get ANSI replacement character"
+	JclResources_RsDateConversion,	L"Error illegal date or time format"
+	JclResources_RsUnknownFunctionAt,	L"Unknown function at %s"
+	JclResources_RsEWindowsVersionNotSupported,	L"This Windows version is not supported"
+	JclResources_RsEWindowNotValid,	L"The window with handle %d is not valid"
+	JvResources_RsClAppWorkSpace,	L"Application workspace"
+	JvResources_RsClHighlight,	L"Selection background"
 	JvResources_RsClHighlightText,	L"Selection text"
 	JvResources_RsClBtnFace,	L"Button face"
 	JvResources_RsClBtnShadow,	L"Button shadow"
@@ -2220,8 +2246,8 @@ BEGIN
 	JvResources_RsGradientActiveCaption,	L"Gradient Active Caption"
 	JvResources_RsGradientInactiveCaption,	L"Gradient Inactive Caption"
 	JvResources_RsHotLight,	L"Hot Light"
-	JvResources_RsMenuBar,	L"Menu Bar"
-	JvResources_RsMenuHighlight,	L"Menu Highlight"
+	JvResources_RsClLightGreen,	L"Light Green"
+	JvResources_RsClLightTurquoise,	L"Light Turquoise"
 	JvResources_RsClPaleBlue,	L"Pale Blue"
 	JvResources_RsClLavender,	L"Lavender"
 	JvResources_RsClScrollBar,	L"Scrollbar"
@@ -2236,8 +2262,8 @@ BEGIN
 	JvResources_RsClCaptionText,	L"Active window title bar text"
 	JvResources_RsClActiveBorder,	L"Active window border"
 	JvResources_RsClInactiveBorder,	L"Inactive window border"
-	JvResources_RsClAppWorkSpace,	L"Application workspace"
-	JvResources_RsClHighlight,	L"Selection background"
+	JvResources_RsClBlueGray,	L"Blue Gray"
+	JvResources_RsClGray50,	L"Gray 50%"
 	JvResources_RsClLightOrange,	L"Light Orange"
 	JvResources_RsClSeaGreen,	L"Sea Green"
 	JvResources_RsClLightBlue,	L"Light Blue"
@@ -2252,8 +2278,8 @@ BEGIN
 	JvResources_RsClRose,	L"Rose"
 	JvResources_RsClTan,	L"Tan"
 	JvResources_RsClLightYellow,	L"Light Yellow"
-	JvResources_RsClLightGreen,	L"Light Green"
-	JvResources_RsClLightTurquoise,	L"Light Turquoise"
+	JvResources_RsClAqua,	L"Aqua"
+	JvResources_RsClWhite,	L"White"
 	JvResources_RsClMoneyGreen,	L"Money green"
 	JvResources_RsClSkyBlue,	L"Sky blue"
 	JvResources_RsClCream,	L"Cream"
@@ -2268,8 +2294,8 @@ BEGIN
 	JvResources_RsClDarkRed,	L"Dark Red"
 	JvResources_RsClOrange,	L"Orange"
 	JvResources_RsClDarkYellow,	L"Dark Yellow"
-	JvResources_RsClBlueGray,	L"Blue Gray"
-	JvResources_RsClGray50,	L"Gray 50%"
+	JvResources_RsEDeviceCannotBeOpened,	L"Device cannot be opened"
+	JvResources_RsUnknown,	L"Unknown"
 	JvResources_RsClBlack,	L"Black"
 	JvResources_RsClMaroon,	L"Maroon"
 	JvResources_RsClGreen,	L"Green"
@@ -2284,8 +2310,8 @@ BEGIN
 	JvResources_RsClYellow,	L"Yellow"
 	JvResources_RsClBlue,	L"Blue"
 	JvResources_RsClFuchsia,	L"Fuchsia"
-	JvResources_RsClAqua,	L"Aqua"
-	JvResources_RsClWhite,	L"White"
+	JvResources_RsECannotCreateAContextWithoutAContext,	L"Cannot create a context without a context list owner"
+	JvResources_RsEYouMustSpecifyAProviderBeforeSettin,	L"You must specify a provider before setting the context"
 	JvResources_RsEProviderHasNoContextNameds,	L"Provider has no context named ""%s"""
 	JvResources_RsEProviderDoesNotSupportContexts,	L"Provider does not support contexts"
 	JvResources_RsETheSpecifiedContextIsNotPartOfTheSa,	L"The specified context is not part of the same provider"
@@ -2300,8 +2326,6 @@ BEGIN
 	JvResources_RsEDirectThreadCreationNotAllowed,	L"Direct creation of a TJvDeviceReadThread object is not allowed"
 	JvResources_RsEDirectHidDeviceCreationNotAllowed,	L"Direct creation of a TJvHidDevice object is not allowed"
 	JvResources_RsEDeviceCannotBeIdentified,	L"Device cannot be identified"
-	JvResources_RsEDeviceCannotBeOpened,	L"Device cannot be opened"
-	JvResources_RsUnknown,	L"Unknown"
 	Vcl_ComStrs_sUDAssociated,	L"%s is already associated with %s"
 	Vcl_ComStrs_sPageIndexError,	L"%d \x306F PageIndex \x5024\x3068\x3057\x3066\x7121\x52B9\x3067\x3059\x3002PageIndex \x306F 0 \x304B\x3089 %d \x307E\x3067\x3067\x306A\x3051\x308C\x3070\x306A\x308A\x307E\x305B\x3093"
 	Vcl_ComStrs_sInvalidComCtl32,	L"This control requires version 4.70 or greater of COMCTL32.DLL"
@@ -2312,12 +2336,12 @@ BEGIN
 	Vcl_ComStrs_sFailSetCalMaxSelRange,	L"Failed to set maximum selection range"
 	Vcl_ComStrs_sFailSetCalMinMaxRange,	L"Failed to set calendar min/max range"
 	Vcl_ComStrs_sFailsetCalSelRange,	L"Failed to set calendar selected range"
+	JvResources_RsBackButtonCaption,	L"< &Back"
+	JvResources_RsNextButtonCaption,	L"&Next >"
 	JvResources_RsDataItemRenderHasNoText,	L"(item does not support the IJvDataItemText interface)"
 	JvResources_RsEInternalError,	L"internal error"
 	JvResources_RsEItemCanNotBeDeleted,	L"Item cannot be deleted"
 	JvResources_RsEAContextWithThatNameAlreadyExists,	L"A context with that name already exists"
-	JvResources_RsECannotCreateAContextWithoutAContext,	L"Cannot create a context without a context list owner"
-	JvResources_RsEYouMustSpecifyAProviderBeforeSettin,	L"You must specify a provider before setting the context"
 	System_Win_ComConst_SOleError,	L"OLE error %.8x"
 	System_Win_ComConst_SNoMethod,	L"Method '%s' not supported by automation object"
 	System_Win_ComConst_SVarNotObject,	L"Variant does not reference an automation object"
@@ -2988,6 +3012,7 @@ END
 /* D:\github\zLog_v3000\zlog\USpcViewer.dfm */
 /* D:\github\zLog_v3000\zlog\UOptions3.DFM */
 /* D:\github\zLog_v3000\zlog\UStartup.dfm */
+/* D:\github\zLog_v3000\zlog\UExportWizard.dfm */
 /* D:\github\zLog_v3000\zlog\Main.DFM */
 /* D:\github\zLog_v3000\zlog\UAgeDialog.DFM */
 /* D:\github\zLog_v3000\zlog\UExceptionDialog.dfm */
