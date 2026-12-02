@@ -1897,6 +1897,20 @@ begin
          CompletePoll(strCommand);
       end;
 
+      // VFO-A FA14407011210
+      if strCommand = 'FA' then begin
+         strTemp := string(Copy(S, 3, 9));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[0] := i;
+      end;
+
+      // VFO-B FB144033520;
+      if strCommand = 'FB' then begin
+         strTemp := string(Copy(S, 3, 9));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[1] := i;
+      end;
+
       // TXØ‚è‘Ö‚¦VFO A/BØ‚è‘Ö‚¦
       if strCommand = 'FT' then begin
          if Length(S) < 4 then Exit;
@@ -2239,6 +2253,20 @@ begin
          FXit := StrToBoolDef(strTemp, False);
 
          CompletePoll(strCommand);
+      end;
+
+      // VFO-A FA14407011210
+      if strCommand = 'FA' then begin
+         strTemp := string(Copy(S, 3, 9));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[0] := i;
+      end;
+
+      // VFO-B FB144033520;
+      if strCommand = 'FB' then begin
+         strTemp := string(Copy(S, 3, 9));
+         i := StrToIntDef(strTemp, 0);
+         _currentfreq[1] := i;
       end;
 
       // TXØ‚è‘Ö‚¦VFO A/BØ‚è‘Ö‚¦
