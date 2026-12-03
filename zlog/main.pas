@@ -1123,6 +1123,7 @@ type
     procedure actionDialUpFastExecute(Sender: TObject);
     procedure actionDialDownSlowExecute(Sender: TObject);
     procedure actionDialDownFastExecute(Sender: TObject);
+    procedure popupTimeZonePopup(Sender: TObject);
   private
     FClosing: Boolean;
     FRigControl: TRigControl;
@@ -7554,6 +7555,11 @@ end;
 procedure TMainForm.popupDateStylePopup(Sender: TObject);
 begin
    menuDateStyleLong.Checked := dmZLogGlobal.Settings._displongdatetime;
+end;
+
+procedure TMainForm.popupTimeZonePopup(Sender: TObject);
+begin
+   menuTzUTC.Checked := MyContest.UseUTC;
 end;
 
 procedure TMainForm.menuDateStyleClick(Sender: TObject);
