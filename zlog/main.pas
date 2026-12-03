@@ -9918,9 +9918,10 @@ begin
    FCQRepeatStartMode := mode;
 
    if mode = mCW then begin
-      if (dmZLogGlobal.Settings.CW._cq_random_repeat = True) and (FCQLoopCount > 4) then begin
-         RandCQStr[1] := SetStr(dmZLogGlobal.Settings.CW.AdditionalCQMessages[2], CurrentQSO);
-         RandCQStr[2] := SetStr(dmZLogGlobal.Settings.CW.AdditionalCQMessages[3], CurrentQSO);
+      if (dmZLogGlobal.Settings.CW._cq_random_repeat = True) and
+         (FCQLoopCount >= dmZLogGlobal.Settings.CW._switch_random_cq_count) then begin
+         RandCQStr[1] := SetStr(MyContest.CwMessageCQ[2], CurrentQSO);
+         RandCQStr[2] := SetStr(MyContest.CwMessageCQ[3], CurrentQSO);
 
          n := FCQLoopCount mod 3; // random(3);
          if n > 2 then begin

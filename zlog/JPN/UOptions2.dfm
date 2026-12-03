@@ -22,7 +22,7 @@ object formOptions2: TformOptions2
     Top = 0
     Width = 534
     Height = 534
-    ActivePage = tabsheetCategories
+    ActivePage = tabsheetCW
     Align = alClient
     TabOrder = 0
     object tabsheetMyStation: TTabSheet
@@ -2439,7 +2439,7 @@ object formOptions2: TformOptions2
         object Label15: TLabel
           Left = 20
           Top = 53
-          Width = 140
+          Width = 149
           Height = 13
           AutoSize = False
           Caption = 'CQ'#26368#22823#25968
@@ -2447,13 +2447,13 @@ object formOptions2: TformOptions2
         object Label17: TLabel
           Left = 20
           Top = 26
-          Width = 140
+          Width = 149
           Height = 13
           AutoSize = False
           Caption = 'CQ'#32368#12426#36820#12375#38291#38548' ('#31186')'
         end
         object CQmaxSpinEdit: TSpinEdit
-          Left = 162
+          Left = 179
           Top = 50
           Width = 46
           Height = 22
@@ -2463,7 +2463,7 @@ object formOptions2: TformOptions2
           Value = 15
         end
         object CQRepEdit: TEdit
-          Left = 162
+          Left = 179
           Top = 23
           Width = 41
           Height = 21
@@ -2473,12 +2473,22 @@ object formOptions2: TformOptions2
         end
         object checkUseCQRamdomRepeat: TCheckBox
           Left = 20
-          Top = 78
-          Width = 230
+          Top = 79
+          Width = 149
           Height = 17
           Caption = 'CQ'#12521#12531#12480#12512#20877#29983#12434#20351#29992#12377#12427
           TabOrder = 2
           WordWrap = True
+        end
+        object SwRndCQSpinEdit: TSpinEdit
+          Left = 179
+          Top = 77
+          Width = 41
+          Height = 22
+          MaxValue = 99
+          MinValue = 0
+          TabOrder = 3
+          Value = 5
         end
       end
     end
