@@ -22,7 +22,7 @@ object formOptions2: TformOptions2
     Top = 0
     Width = 534
     Height = 534
-    ActivePage = tabsheetCW
+    ActivePage = tabsheetMyStation
     Align = alClient
     TabOrder = 0
     object tabsheetMyStation: TTabSheet
@@ -2476,7 +2476,7 @@ object formOptions2: TformOptions2
           Top = 79
           Width = 149
           Height = 17
-          Caption = 'CQ'#12521#12531#12480#12512#20877#29983#12434#20351#29992#12377#12427
+          Caption = 'CQ'#12521#12531#12480#12512#20877#29983#12434#20351#29992
           TabOrder = 2
           WordWrap = True
         end
