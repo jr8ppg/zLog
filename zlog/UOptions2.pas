@@ -514,6 +514,9 @@ type
     checkFskReverse: TCheckBox;
     checkUseTxUos: TCheckBox;
     SwRndCQSpinEdit: TSpinEdit;
+    Label90: TLabel;
+    Label92: TLabel;
+    Label93: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormDestroy(Sender: TObject);

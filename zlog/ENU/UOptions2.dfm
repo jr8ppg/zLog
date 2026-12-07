@@ -3413,7 +3413,31 @@ object formOptions2: TformOptions2
           Width = 149
           Height = 13
           AutoSize = False
-          Caption = 'CQ repeat interval (sec)'
+          Caption = 'CQ repeat interval'
+        end
+        object Label90: TLabel
+          Left = 226
+          Top = 80
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'or More times.'
+        end
+        object Label92: TLabel
+          Left = 231
+          Top = 53
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'times.'
+        end
+        object Label93: TLabel
+          Left = 226
+          Top = 26
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'sec.'
         end
         object CQmaxSpinEdit: TSpinEdit
           Left = 179
@@ -3421,7 +3445,7 @@ object formOptions2: TformOptions2
           Width = 46
           Height = 22
           MaxValue = 999
-          MinValue = 0
+          MinValue = 1
           TabOrder = 1
           Value = 15
         end
@@ -3439,7 +3463,7 @@ object formOptions2: TformOptions2
           Top = 79
           Width = 149
           Height = 17
-          Caption = 'Use CQ Random Repeat'
+          Caption = 'Use Random CQ Repeat'
           TabOrder = 2
           WordWrap = True
         end
@@ -3448,6 +3472,7 @@ object formOptions2: TformOptions2
           Top = 77
           Width = 41
           Height = 22
+          MaxLength = 1
           MaxValue = 99
           MinValue = 0
           TabOrder = 3

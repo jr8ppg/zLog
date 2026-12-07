@@ -2450,7 +2450,31 @@ object formOptions2: TformOptions2
           Width = 149
           Height = 13
           AutoSize = False
-          Caption = 'CQ'#32368#12426#36820#12375#38291#38548' ('#31186')'
+          Caption = 'CQ'#32368#12426#36820#12375#38291#38548
+        end
+        object Label90: TLabel
+          Left = 226
+          Top = 80
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = #22238#20197#19978
+        end
+        object Label92: TLabel
+          Left = 231
+          Top = 53
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = #22238
+        end
+        object Label93: TLabel
+          Left = 226
+          Top = 26
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = #31186
         end
         object CQmaxSpinEdit: TSpinEdit
           Left = 179
@@ -2458,7 +2482,7 @@ object formOptions2: TformOptions2
           Width = 46
           Height = 22
           MaxValue = 999
-          MinValue = 0
+          MinValue = 1
           TabOrder = 1
           Value = 15
         end
@@ -2474,9 +2498,9 @@ object formOptions2: TformOptions2
         object checkUseCQRamdomRepeat: TCheckBox
           Left = 20
           Top = 79
-          Width = 149
+          Width = 170
           Height = 17
-          Caption = 'CQ'#12521#12531#12480#12512#20877#29983#12434#20351#29992
+          Caption = 'CQ'#12521#12531#12480#12512#32368#12426#36820#12375#12434#20351#29992
           TabOrder = 2
           WordWrap = True
         end
@@ -2485,6 +2509,7 @@ object formOptions2: TformOptions2
           Top = 77
           Width = 41
           Height = 22
+          MaxLength = 1
           MaxValue = 99
           MinValue = 0
           TabOrder = 3
