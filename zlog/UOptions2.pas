@@ -513,6 +513,10 @@ type
     Label84: TLabel;
     checkFskReverse: TCheckBox;
     checkUseTxUos: TCheckBox;
+    SwRndCQSpinEdit: TSpinEdit;
+    Label90: TLabel;
+    Label92: TLabel;
+    Label93: TLabel;
     procedure FormCreate(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
@@ -1345,6 +1349,9 @@ begin
       // Use CQ Random Repeat
       Settings.CW._cq_random_repeat := checkUseCQRamdomRepeat.Checked;
 
+      // Number of CQs Before Switching to Random CQ
+      Settings.CW._switch_random_cq_count := SwRndCQSpinEdit.Value;
+
       // Switch CW bank with CQ/SP mode
       Settings._switchcqsp := cbCQSP.Checked;
 
@@ -1820,6 +1827,9 @@ begin
 
       // Use CQ Random Repeat
       checkUseCQRamdomRepeat.Checked := Settings.CW._cq_random_repeat;
+
+      // Number of CQs Before Switching to Random CQ
+      SwRndCQSpinEdit.Value := Settings.CW._switch_random_cq_count;
 
       // Switch CW bank with CQ/SP mode
       cbCQSP.Checked := Settings._switchcqsp;

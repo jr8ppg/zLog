@@ -24,6 +24,7 @@ type
     _cqmax : integer;
     _cqrepeat : double;
     _cq_random_repeat: Boolean;
+    _switch_random_cq_count: Integer;
     _FIFO : boolean;
     _interval : integer;
     _zero : char;
@@ -1136,6 +1137,9 @@ begin
       // Use CQ Random Repeat
       Settings.CW._cq_random_repeat := ini.ReadBool('CW', 'CQRandomRepeat', False);
 
+      // Number of CQs Before Switching to Random CQ
+      Settings.CW._switch_random_cq_count := ini.ReadInteger('CW', 'NumSwitchRandomCQ', 5);
+
       // Send NR? automatically
       Settings.CW._send_nr_auto  := ini.ReadBool('CW', 'send_nr_auto', True);
 
@@ -2061,6 +2065,9 @@ begin
 
       // Use CQ Random Repeat
       ini.WriteBool('CW', 'CQRandomRepeat', Settings.CW._cq_random_repeat);
+
+      // Number of CQs Before Switching to Random CQ
+      ini.WriteInteger('CW', 'NumSwitchRandomCQ', Settings.CW._switch_random_cq_count);
 
       // Send NR? automatically
       ini.WriteBool('CW', 'send_nr_auto', Settings.CW._send_nr_auto);

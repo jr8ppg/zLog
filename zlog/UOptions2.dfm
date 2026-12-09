@@ -22,7 +22,7 @@ object formOptions2: TformOptions2
     Top = 0
     Width = 534
     Height = 534
-    ActivePage = tabsheetCategories
+    ActivePage = tabsheetMyStation
     Align = alClient
     TabOrder = 0
     object tabsheetMyStation: TTabSheet
@@ -2439,7 +2439,7 @@ object formOptions2: TformOptions2
         object Label15: TLabel
           Left = 20
           Top = 53
-          Width = 140
+          Width = 149
           Height = 13
           AutoSize = False
           Caption = 'CQ max'
@@ -2447,23 +2447,47 @@ object formOptions2: TformOptions2
         object Label17: TLabel
           Left = 20
           Top = 26
-          Width = 140
+          Width = 149
           Height = 13
           AutoSize = False
-          Caption = 'CQ repeat interval (sec)'
+          Caption = 'CQ repeat interval'
+        end
+        object Label90: TLabel
+          Left = 226
+          Top = 80
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'or More times.'
+        end
+        object Label92: TLabel
+          Left = 231
+          Top = 53
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'times.'
+        end
+        object Label93: TLabel
+          Left = 226
+          Top = 26
+          Width = 73
+          Height = 13
+          AutoSize = False
+          Caption = 'sec.'
         end
         object CQmaxSpinEdit: TSpinEdit
-          Left = 162
+          Left = 179
           Top = 50
           Width = 46
           Height = 22
           MaxValue = 999
-          MinValue = 0
+          MinValue = 1
           TabOrder = 1
           Value = 15
         end
         object CQRepEdit: TEdit
-          Left = 162
+          Left = 179
           Top = 23
           Width = 41
           Height = 21
@@ -2473,12 +2497,23 @@ object formOptions2: TformOptions2
         end
         object checkUseCQRamdomRepeat: TCheckBox
           Left = 20
-          Top = 78
-          Width = 230
+          Top = 79
+          Width = 149
           Height = 17
-          Caption = 'Use CQ Random Repeat'
+          Caption = 'Use Random CQ Repeat'
           TabOrder = 2
           WordWrap = True
+        end
+        object SwRndCQSpinEdit: TSpinEdit
+          Left = 179
+          Top = 77
+          Width = 41
+          Height = 22
+          MaxLength = 1
+          MaxValue = 99
+          MinValue = 0
+          TabOrder = 3
+          Value = 5
         end
       end
     end

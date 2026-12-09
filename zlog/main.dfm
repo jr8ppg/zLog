@@ -9050,6 +9050,7 @@ object MainForm: TMainForm
   object popupTimeZone: TPopupMenu
     AutoHotkeys = maManual
     AutoLineReduction = maManual
+    OnPopup = popupTimeZonePopup
     Left = 400
     Top = 94
     object menuTzJST: TMenuItem
