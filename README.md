@@ -1,4 +1,4 @@
-![Image](https://img.shields.io/badge/Delphi-12.1-brightgreen)
+![Image](https://img.shields.io/badge/Delphi-13-brightgreen)
 ![image](https://img.shields.io/github/v/release/jr8ppg/zLog?include_prereleases)
 ![image](https://img.shields.io/github/license/jr8ppg/zLog)
 # zLog 令和 Edition
@@ -6,7 +6,7 @@
 Amateur Radio Contest Logging Program
 
 # Dependency
-Delphi 12.1
+Delphi 13
 
 # Requirement
 Windows 11(64bit)
@@ -30,33 +30,28 @@ zLog for Windowsは元東京大学アマチュア無線部JA1ZLOの横林洋平�
 https://zlog.org/
 
 ------
-# Delphi 12.1 Community Editionでのビルド方法
+# Delphi 13 Community Editionでのビルド方法
 
 1. TeeChart Standard（Delphi付属）のインストール
    - Delphiインストール時に指定するか、インストール後にウェルカムページ内の「機能拡張」－「プラットフォーム＆拡張マネージャ」よりインストール。（「RAD Studio 追加オプション」ウインドウの「追加オプション」タブ内にある「TeeChart Standard」をチェックON）
 
-2. Delphi CE 12.1 Patch 1 1.0 のインストール
+2. ICS for VCL for Delphi 9.7 のインストール
    - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「Delphi CE 12.1 Patch 1 1.0」を選択し、「インストール」ボタンをクリック。
-   - 後は画面の指示に従ってインストールする。
-     
-3. ICS for VCL for Delphi 9.3 のインストール
-   - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「ICS for VCL for Delphi 9.3」を選択し、「インストール」ボタンをクリック。
+   - 「GetItパッケージマネージャ」ウインドウで「ICS for VCL for Delphi 9.7」を選択し、「インストール」ボタンをクリック。
    - 後は画面の指示に従ってインストールする。
 
-4. VCL Translation Support のインストール
+3. VCL Translation Support のインストール
    - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「VCL Translation Support 23.0.51961.7529」を選択し、「インストール」ボタンをクリック。
+   - 「GetItパッケージマネージャ」ウインドウで「VCL Translation Support 37.0.57242.3601」を選択し、「インストール」ボタンをクリック。
    - 後は画面の指示に従ってインストールする。
 
-5. JEDI Code Library とJEDI Visual Component Library のインストール
+4. JEDI Code Library とJEDI Visual Component Library のインストール
 
    - Community Editionからdcc32.exeが除かれたためGetItからはインストールできません。
    - 次のページの手順で手作業でインストールする必要があります。かなり面倒です。  
    https://github.com/jr8ppg/zLog/wiki/Delphi12-Community-Ed.%E3%81%A7%E3%81%AEJEDI-JCL-JVCL%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95
    
-6. zlog_requires のインストール
+5. zlog_requires のインストール
 
    - 今回Delphi12向けに変更があります。また、新たにTSunTimeコンポーネントを追加しました。
    - VCLフォルダのzlog_requires.dpkを開き、32ビットを選択しビルド→インストール。
@@ -64,8 +59,12 @@ https://zlog.org/
    - ツール－オプション－言語－Delphiでライブラリのライブラリパスに VCLフォルダ\\$(Platform)\\Release を追加。32ビットと64ビットの両方に設定する。
       - ライブラリパス 例「C:\\github\\zLog\VCL\\$(Platform)\\Release」
       - デバッグ用DCUパス 例「C:\\github\\zLog\VCL\\$(Platform)\\Debug」
+6. Windows SDKのインストール
+   - Delphi13CEより、必要なRC.EXEが同梱されなくなったのでWindows SDKをインストールする必要があります。
+   - 下記のページよりWindows11用をインストールして下さい。
+   - https://learn.microsoft.com/ja-jp/windows/apps/windows-sdk/downloads
 7. zlogフォルダのzlog_project.groupprojを開く
-8. 「プロジェクト」－「Languages」－「Update Localized Projects」をクリック
+8. 「プロジェクト」－「言語」－「ローカライズ済みプロジェクトの更新」をクリック
 9. プロジェクトウインドウのzlog.exeを右クリックし「ビルド」をクリック
 10. プロジェクトウインドウのzlog.JPNを右クリックし「ビルド」をクリック
 11. 完成
