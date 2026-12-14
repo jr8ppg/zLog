@@ -53,7 +53,6 @@ https://zlog.org/
    
 5. zlog_requires のインストール
 
-   - 今回Delphi12向けに変更があります。また、新たにTSunTimeコンポーネントを追加しました。
    - VCLフォルダのzlog_requires.dpkを開き、32ビットを選択しビルド→インストール。
    - 次に64ビットを選択しビルド。
    - ツール－オプション－言語－Delphiでライブラリのライブラリパスに VCLフォルダ\\$(Platform)\\Release を追加。32ビットと64ビットの両方に設定する。
