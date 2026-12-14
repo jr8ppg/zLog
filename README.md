@@ -129,10 +129,10 @@ https://use.zlog.org/manual/%E3%83%AA%E3%82%B0%E3%82%B3%E3%83%B3%E3%83%88%E3%83%
 
 ## 第三者著作権情報
 
-* ICS - Internet Component Suite - V9.3 - Delphi 7 to RAD Studio 12
+* ICS - Internet Component Suite - V9.7 - Delphi 7 to RAD Studio 13
 ```
 This product includes software developed by François PIETTE
-Copyright (C) 1997-2024 by François PIETTE
+Copyright (C) 1997-2015 by François PIETTE
 Rue de Grady 24, 4053 Embourg, Belgium
 <francois.piette@overbyte.be>
 http://www.overbyte.be/
