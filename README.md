@@ -60,7 +60,8 @@ https://zlog.org/
       - デバッグ用DCUパス 例「C:\\github\\zLog\VCL\\$(Platform)\\Debug」
 6. Windows SDKのインストール
    - Delphi13CEより、必要なRC.EXEが同梱されなくなったのでWindows SDKをインストールする必要があります。
-   - 下記のページよりWindows11用をインストールして下さい。
+   - 下記のページよりWindows11用をインストールして、RC.EXE を C:\Program Files (x86)\Embarcadero\Studio\37.0\bin フォルダへコピーします。（SDKのBINフォルダへPATHが通っていてもだめです。）
+   - 既に別バージョンのWindows SDKがインストールされている場合は、先にアンインストールする必要がある場合があります。  
    - https://learn.microsoft.com/ja-jp/windows/apps/windows-sdk/downloads
 7. zlogフォルダのzlog_project.groupprojを開く
 8. 「プロジェクト」－「言語」－「ローカライズ済みプロジェクトの更新」をクリック
