@@ -8476,6 +8476,11 @@ begin
       FileSave(Self);
    end;
 
+   if MyContest.SerialType <> stNone then begin
+      CurrentQSO.Serial := Log.GetCurrentSerial(CurrentQSO);
+      DispSerialNumber(CurrentQSO);
+   end;
+
    S := Format(TMainForm_Some_qsos_merged, [IntToStr(i)]);
    WriteStatusLine(S, True);
 

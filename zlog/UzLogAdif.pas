@@ -156,7 +156,7 @@ var
    i: Integer;
 begin
    for i := 0 to FFields.Count - 1 do begin
-      if FFields[i].Name = Name then begin
+      if UpperCase(FFields[i].Name) = UpperCase(Name) then begin
          Result := FFields[i].Value;
          Exit;
       end;

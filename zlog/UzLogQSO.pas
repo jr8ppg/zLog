@@ -4859,6 +4859,7 @@ var
    m: TMode;
    defrst: Integer;
    h: Integer;
+   f: Extended;
 
    //
    function GetMode(adifMode: string): TMode;
@@ -4866,7 +4867,7 @@ var
       m: TMode;
    begin
       for m := mCW to LastMode do begin
-         if ModeString[m] = adifMode then begin
+         if UpperCase(ModeString[m]) = UpperCase(adifMode) then begin
             Result := m;
             Exit;
          end;
@@ -4880,7 +4881,7 @@ var
       b: TBand;
    begin
       for b := b19 to b10g do begin
-         if ADIFBandString[b] = adifBand then begin
+         if UpperCase(ADIFBandString[b]) = UpperCase(adifBand) then begin
             Result := b;
             Exit;
          end;
@@ -4953,6 +4954,7 @@ begin
          end
          else begin
             Q.Serial := StrToIntDef(adif.Items[i].Values['STX'], 0);
+            Q.NrSent := Format('%.3d', [Q.Serial]);
          end;
 
          // ëäéËã«Ç©ÇÁÇ‡ÇÁÇ¡ÇΩÉåÉ|Å[Ég
@@ -4960,16 +4962,17 @@ begin
 
          // ëäéËã«Ç©ÇÁÇ‡ÇÁÇ¡ÇΩNumber
          S := MyContest.ADIF_ExchangeRX_FieldName;
-         if S = '' then begin
+         if S <> '' then begin
+            Q.NrRcvd := adif.Items[i].Values[S];
+         end;
+
+         if Q.NrRcvd = '' then begin
             if MyContest.SerialType = stNone then begin
                Q.NrRcvd := adif.Items[i].Values['SRX_STRING'];
             end
             else begin
                Q.NrRcvd := adif.Items[i].Values['SRX'];
             end;
-         end
-         else begin
-            Q.NrRcvd := adif.Items[i].Values[S];
          end;
 
          // Mode
@@ -5023,8 +5026,14 @@ begin
          // Reserve3
          Q.Reserve3 := 0;
 
-         // 27óÒñ⁄ Freq
+         // 27óÒñ⁄ Freq - QSO frequency in Megahertz
          Q.Freq := adif.Items[i].Values['FREQ'];
+
+         // MHzÇ©ÇÁkHzÇ…ïœä∑
+         f := StrToFloatDef(Q.Freq, 0) * 1000;
+         if f > 0 then begin
+            Q.Freq := Format('%.1f', [f]);
+         end;
 
          // QsyViolation
          Q.QsyViolation := False;

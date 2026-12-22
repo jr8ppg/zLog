@@ -222,6 +222,7 @@ type
   TARRL10Contest = class(TContest)
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function CheckWinSummary(aQSO : TQSO) : string; override;
+    function ADIF_ExchangeRX_FieldName : string; override;
     function GetNewMulti1(aQSO: TQSO): string; override;
   end;
 
@@ -1937,6 +1938,11 @@ begin
       Insert('Ph ', str, 5);
 
    Result := str;
+end;
+
+function TARRL10Contest.ADIF_ExchangeRX_FieldName: string;
+begin
+   Result := 'state';
 end;
 
 function TARRL10Contest.GetNewMulti1(aQSO: TQSO): string;
