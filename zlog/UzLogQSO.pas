@@ -4855,7 +4855,7 @@ var
    dt: string;
    tm: string;
    adif: TAdifFile;
-   yy, mm, dd, hh, nn: Word;
+   yy, mm, dd, hh, nn, ss: Word;
    m: TMode;
    defrst: Integer;
    h: Integer;
@@ -4924,8 +4924,14 @@ begin
          dd := StrToIntDef(Copy(dt, 7, 8), 0);
          hh := StrToIntDef(Copy(tm, 1, 2), 0);
          nn := StrToIntDef(Copy(tm, 3, 2), 0);
+         if Length(tm) >= 6 then begin
+            ss := StrToIntDef(Copy(tm, 5, 2), 0);
+         end
+         else begin
+            ss := 0;
+         end;
 
-         Q.Time := EncodeDateTime(yy, mm, dd, hh, nn, 0, 0);
+         Q.Time := EncodeDateTime(yy, mm, dd, hh, nn, ss, 0);
 
          // JST‚Ìê‡‚Í•ÏŠ·‚·‚é
          if h <> 0 then begin
@@ -5032,6 +5038,7 @@ begin
          // MHz‚©‚çkHz‚É•ÏŠ·
          f := StrToFloatDef(Q.Freq, 0) * 1000;
          if f > 0 then begin
+            f := SimpleRoundTo(f, -1);
             Q.Freq := Format('%.1f', [f]);
          end;
 
