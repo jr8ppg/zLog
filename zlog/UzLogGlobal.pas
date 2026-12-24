@@ -4936,7 +4936,7 @@ var
 begin
    {$IFNDEF ZSERVER}
    // FreqがBandと一致しない場合はBandからActualを求める
-   f := Trunc(StrToFloatDef(strFreq, 0)) * 1000;
+   f := Ceil(StrToFloatDef(strFreq, 0)) * 1000;
    b2 := dmZLogGlobal.BandPlan.FreqToBand(f);
    if (f = 0) or (b <> b2) or (b > b28) then begin
       Result := CabrilloBandString[b];
@@ -4949,7 +4949,7 @@ begin
    end;
    {$ENDIF}
 
-   s := strFreq;
+   s := FloatToStr(f / 1000);
 
    p := Pos('.', s);
    if p = 0 then begin
