@@ -6804,7 +6804,7 @@ begin
    Q.Band := TextToBand(B.Text);
 
    if fLookupOtherBands = True then begin
-      strNumber := MyContest.SpaceBarProc(C.Text, N.Text, Q.Band);
+      strNumber := MyContest.SpaceBarProc(C.Text, N.Text, Q.Band, Q.Mode);
 
       // シリアルナンバータイプはNR自動補完無し
       if (MyContest.SerialType <> stNone) then begin
@@ -9026,6 +9026,7 @@ begin
       6: begin
          dmZLogGlobal.Load_CTYDAT(True);
          MyContest := TNYP.Create(Self, 'NEW YEAR PARTY', mode);
+         Log.Nyp := nypNormal;
       end;
 
       // DX pedi
@@ -9136,6 +9137,13 @@ begin
       22: begin
          dmZLogGlobal.Load_CTYDAT(False);
          MyContest := TBartgHfRTTY.Create(Self, 'BARTG HF RTTY', mode);
+      end;
+
+      // NYP2
+      23: begin
+         dmZLogGlobal.Load_CTYDAT(True);
+         MyContest := TNYP.Create(Self, 'NYP(rule2)', mode);
+         Log.Nyp := nypActivityContest;
       end;
    end;
 

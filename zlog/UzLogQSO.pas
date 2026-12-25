@@ -276,7 +276,7 @@ type
     property SerialStr: string read GetSerialStr;
     property DateTimeStr: string read GetDateTimeStr;
     property TimeStr: string read GetTimeStr;
-//    property DateStr: string read GetDateStr;
+    property DateStr: string read GetDateStr;
     property ShortDateStr: string read GetShortDateStr;
     property LongDateStr: string read GetLongDateStr;
     property BandStr: string read GetBandStr;
@@ -373,6 +373,16 @@ type
     function Compare(const Left, Right: TQSO): Integer; override;
   end;
 
+  TQSODupeNypComparer = class(TComparer<TQSO>)
+  public
+    function Compare(const Left, Right: TQSO): Integer; override;
+  end;
+
+  TQSODupeNyp2Comparer = class(TComparer<TQSO>)
+  public
+    function Compare(const Left, Right: TQSO): Integer; override;
+  end;
+
   TSortMethod = ( soCallsign = 0, soTime, soBand, soMode, soPower, soTxNo,
                   soPoint, soOperator, soMemo, soDupeCheck, soTxNoBandTime, soTxNoTime );
 
@@ -390,6 +400,8 @@ type
     FDupeWithoutModeComparer: TQSODupeWithoutModeComparer;
     FDupeWithModeComparer: TQSODupeWithModeComparer;
     FDupeWithMode2Comparer: TQSODupeWithMode2Comparer;
+    FDupeNypComparer: TQSODupeNypComparer;
+    FDupeNyp2Comparer: TQSODupeNyp2Comparer;
   public
     constructor Create(OwnsObjects: Boolean = True);
     destructor Destroy(); override;
@@ -397,8 +409,8 @@ type
     function IndexOf(Q: TQSO): Integer; overload;
     function MergeFile(filename: string; fFullMatch: Boolean): Integer;
     function MergeFileEx(filename: string; fFullMatch: Boolean): Integer;
-    procedure Sort(SortMethod: TSortMethod; fWithMode: Boolean = False; fAllPhone: Boolean = True); overload;
-    function DupeCheck(aQSO: TQSO; fWithMode: Boolean; fAllPhone: Boolean): TQSO;
+    procedure Sort(SortMethod: TSortMethod; fWithMode: Boolean = False; fAllPhone: Boolean = True; nyp: TNypKind = nypNone); overload;
+    function DupeCheck(aQSO: TQSO; fWithMode: Boolean; fAllPhone: Boolean; nyp: TNypKind): TQSO;
   end;
 
   TQSOListArray = array[b19..HiBand] of TQSOList;
@@ -445,6 +457,7 @@ type
     FBandList: TQSOListArray;
     FTxList: TQSOListArrayByTx;
     FAllPhone: Boolean;    // True: SSB, FM, AM are same
+    FNyp: TNypKind;
     FQsoIdDic: TDictionary<Integer, TQSO>;
     FStartTime: TDateTime;
     FEndTime: TDateTime;
@@ -571,6 +584,7 @@ type
     property ScoreCoeff: Extended read GetScoreCoeff write SetScoreCoeff;
 
     property AllPhone: Boolean read FAllPhone write FAllPhone;
+    property Nyp: TNypKind read FNyp write FNyp;
 
     property StartTime: TDateTime read FStartTime write FStartTime;
     property EndTime: TDateTime read GetEndTime;
@@ -1825,6 +1839,8 @@ begin
    FDupeWithoutModeComparer := TQSODupeWithoutModeComparer.Create();
    FDupeWithModeComparer := TQSODupeWithModeComparer.Create();
    FDupeWithMode2Comparer := TQSODupeWithMode2Comparer.Create();
+   FDupeNypComparer := TQSODupeNypComparer.Create();
+   FDupeNyp2Comparer := TQSODupeNyp2Comparer.Create();
 end;
 
 destructor TQSOList.Destroy();
@@ -1842,6 +1858,8 @@ begin
    FDupeWithoutModeComparer.Free();
    FDupeWithModeComparer.Free();
    FDupeWithMode2Comparer.Free();
+   FDupeNypComparer.Free();
+   FDupeNyp2Comparer.Free();
 end;
 
 function TQSOList.IndexOf(C: string): Integer;
@@ -1957,7 +1975,7 @@ begin
    Result := merged;
 end;
 
-procedure TQSOList.Sort(SortMethod: TSortMethod; fWithMode: Boolean; fAllPhone: Boolean);
+procedure TQSOList.Sort(SortMethod: TSortMethod; fWithMode: Boolean; fAllPhone: Boolean; nyp: TNypKind);
 var
    i: Integer;
 begin
@@ -2003,22 +2021,30 @@ begin
       end;
 
       soDupeCheck: begin
-         if fWithMode = True then begin
-            if fAllPhone = True then begin
-               Sort(FDupeWithMode2Comparer);
+         if nyp = nypNone then begin
+            if fWithMode = True then begin
+               if fAllPhone = True then begin
+                  Sort(FDupeWithMode2Comparer);
+               end
+               else begin
+                  Sort(FDupeWithModeComparer);
+               end;
             end
             else begin
-               Sort(FDupeWithModeComparer);
+               Sort(FDupeWithoutModeComparer);
             end;
          end
-         else begin
-            Sort(FDupeWithoutModeComparer);
+         else if nyp = nypNormal then begin
+            Sort(FDupeNypComparer);
+         end
+         else if nyp = nypActivityContest then begin
+            Sort(FDupeNyp2Comparer);
          end;
       end;
    end;
 end;
 
-function TQSOList.DupeCheck(aQSO: TQSO; fWithMode: Boolean; fAllPhone: Boolean): TQSO;
+function TQSOList.DupeCheck(aQSO: TQSO; fWithMode: Boolean; fAllPhone: Boolean; nyp: TNypKind): TQSO;
 var
    Index: Integer;
    Q: TQSO;
@@ -2029,16 +2055,24 @@ begin
       Q.Assign(aQSO);
       Q.Callsign := CoreCall(Q.Callsign);
 
-      if fWithMode = True then begin
-         if fAllPhone = True then begin
-            C := FDupeWithMode2Comparer;
+      if nyp = nypNormal then begin
+         C := FDupeNypComparer;
+      end
+      else if nyp = nypActivityContest then begin
+         C := FDupeNyp2Comparer;
+      end
+      else begin  // nypNone
+         if fWithMode = True then begin
+            if fAllPhone = True then begin
+               C := FDupeWithMode2Comparer;
+            end
+            else begin
+               C := FDupeWithModeComparer;
+            end;
          end
          else begin
-            C := FDupeWithModeComparer;
+            C := FDupeWithoutModeComparer;
          end;
-      end
-      else begin
-         C := FDupeWithoutModeComparer;
       end;
 
       if BinarySearch(Q, Index, C) = True then begin
@@ -2098,6 +2132,7 @@ begin
    FCountHigherPoints := False;
    FDifferentModePointer := 0;
    FAllPhone := True;
+   FNyp := nypNone;
    FQsoIdDic := TDictionary<Integer, TQSO>.Create(120000);
    FStartTime := 0;
 
@@ -2261,7 +2296,7 @@ begin
 
    FDupeCheckList[b].Add(xQSO);
    if fNoSort = False then begin
-      FDupeCheckList[b].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone);
+      FDupeCheckList[b].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone, FNyp);
    end;
 
    FBandList[b].Add(aQSO);
@@ -4026,7 +4061,7 @@ begin
    end;
 
    for B := b19 to HiBand do begin
-      FDupeCheckList[B].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone);
+      FDupeCheckList[B].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone, FNyp);
    end;
 end;
 
@@ -4035,7 +4070,7 @@ var
    Q: TQSO;
 begin
    // 同一バンドで交信済みか
-   Q := FDupeCheckList[aQSO.FBand].DupeCheck(aQSO, FAcceptDifferentMode, FAllPhone);
+   Q := FDupeCheckList[aQSO.FBand].DupeCheck(aQSO, FAcceptDifferentMode, FAllPhone, FNyp);
    if Q = nil then begin   // 未交信
       Result := nil;
       Exit;
@@ -4073,6 +4108,7 @@ var
    x: Integer;
    i: word;
    str: string;
+   Q: TQSO;
 begin
    FDifferentModePointer := 0;
    x := 0;
@@ -4084,13 +4120,35 @@ begin
          Continue;
       end;
 
-      if IsSameBand(aQSO.FBand, FQsoList[i].Band) and (str = CoreCall(FQsoList[i].CallSign)) then begin
-         if Not(FAcceptDifferentMode) then begin
+      Q := FQsoList[i];
+
+      if FNyp = nypNone then begin
+         if IsSameBand(aQSO.FBand, Q.Band) and (str = CoreCall(Q.CallSign)) then begin
+            if Not(FAcceptDifferentMode) then begin
+               x := i;
+               break;
+            end
+            else begin
+               if aQSO.SameMode(Q, FAllPhone) then begin
+                  x := i;
+                  break;
+               end
+               else { different mode qso exists but not dupe }
+               begin
+                  FDifferentModePointer := i;
+               end;
+            end;
+         end;
+      end
+      else if FNyp = nypNormal then begin
+         if (CompareDate(aQSO.Time, Q.Time) = 0) and IsSameBand(aQSO.FBand, Q.Band) and (str = CoreCall(Q.CallSign)) and (aQSO.SameMode(Q, FAllPhone)) then begin
             x := i;
             break;
-         end
-         else begin
-            if aQSO.SameMode(FQsoList[i], FAllPhone) then begin
+         end;
+      end
+      else if FNyp = nypActivityContest then begin
+         if (CompareDate(aQSO.Time, Q.Time) = 0) and IsSameBand(aQSO.FBand, Q.Band) and (str = CoreCall(Q.CallSign)) then begin
+            if aQSO.SameMode(Q, FAllPhone) then begin
                x := i;
                break;
             end
@@ -4100,6 +4158,8 @@ begin
             end;
          end;
       end;
+
+
    end;
    Result := x;
 end;
@@ -4172,16 +4232,29 @@ begin
          Continue;
       end;
 
-      if AcceptDifferentMode then begin
-         if FAllPhone = True then begin
-            str := core + aQSO.BandStr + aQSO.Mode2Str
+      if FNyp = nypNone then begin
+         if AcceptDifferentMode then begin
+            if FAllPhone = True then begin
+               str := core + aQSO.BandStr + aQSO.Mode2Str
+            end
+            else begin
+               str := core + aQSO.BandStr + aQSO.ModeStr
+            end;
          end
          else begin
-            str := core + aQSO.BandStr + aQSO.ModeStr
+            str := core + aQSO.BandStr;
          end;
       end
-      else begin
-         str := core + aQSO.BandStr;
+      else if FNyp = nypNormal then begin
+         str := core + aQSO.DateStr + aQSO.BandStr + aQSO.ModeStr
+      end
+      else if FNyp = nypActivityContest then begin
+         if FAllPhone = True then begin
+            str := core + aQSO.DateStr + aQSO.BandStr + aQSO.Mode2Str
+         end
+         else begin
+            str := core + aQSO.DateStr + aQSO.BandStr + aQSO.ModeStr
+         end;
       end;
 
       // DUPE CHECK
@@ -5559,7 +5632,7 @@ var
 begin
    // DUPEチェック用Indexをソート
    for b := Low(FDupeCheckList) to High(FDupeCheckList) do begin
-      FDupeCheckList[b].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone);
+      FDupeCheckList[b].Sort(soDupeCheck, FAcceptDifferentMode, FAllPhone, FNyp);
    end;
 
    if Q <> nil then begin
@@ -5583,7 +5656,7 @@ begin
       Q.Band := band;
 
       // BandScopeでは正しいモードがわからないためモード無しでのDupeCheckを行う
-      if FDupeCheckList[band].DupeCheck(Q, False {FAcceptDifferentMode}, FAllPhone) <> nil then begin
+      if FDupeCheckList[band].DupeCheck(Q, False {FAcceptDifferentMode}, FAllPhone, FNyp) <> nil then begin
          Result := True;
       end
       else begin
@@ -5618,7 +5691,7 @@ begin
          Q.Callsign := strCallsign;
          Q.Band := b;
 
-         R := FDupeCheckList[b].DupeCheck(Q, False {FAcceptDifferentMode}, FAllPhone);
+         R := FDupeCheckList[b].DupeCheck(Q, False {FAcceptDifferentMode}, FAllPhone, FNyp);
          if R <> nil then begin
             workdmulti := R.NrRcvd;
             Result := True;
@@ -5936,6 +6009,11 @@ begin
                   end;
                end;
 
+               if FNyp <> nypNone then begin
+                  if CompareDate(CheckQSO.Time, Q2.Time) <> 0 then begin
+                     Q2.Dupe := False;
+                  end;
+               end;
             end;
             FPartialList.Add(Q2);
          end;
@@ -6177,6 +6255,38 @@ begin
       Exit;
 
    Result := Integer(Left.Mode2) - Integer(Right.Mode2);
+end;
+
+{ TQSODupeNypComparer }
+
+function TQSODupeNypComparer.Compare(const Left, Right: TQSO): Integer;
+begin
+   Result := CompareDate(Left.Time, Right.Time);
+   if Result <> 0 then
+      Exit;
+
+   Result := CompareText(CoreCall(Left.Callsign), CoreCall(Right.Callsign));
+   if Result <> 0 then
+      Exit;
+end;
+
+{ TQSODupeNyp2Comparer }
+
+function TQSODupeNyp2Comparer.Compare(const Left, Right: TQSO): Integer;
+begin
+   Result := CompareDate(Left.Time, Right.Time);
+   if Result <> 0 then
+      Exit;
+
+   Result := CompareText(CoreCall(Left.Callsign), CoreCall(Right.Callsign));
+   if Result <> 0 then
+      Exit;
+
+   Result := Integer(Left.Band) - Integer(Right.Band);
+   if Result <> 0 then
+      Exit;
+
+   Result := Integer(Left.Mode) - Integer(Right.Mode);
 end;
 
 { TCabrilloRecord }
