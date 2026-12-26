@@ -4141,7 +4141,7 @@ begin
          end;
       end
       else if FNyp = nypNormal then begin
-         if (CompareDate(aQSO.Time, Q.Time) = 0) and IsSameBand(aQSO.FBand, Q.Band) and (str = CoreCall(Q.CallSign)) and (aQSO.SameMode(Q, FAllPhone)) then begin
+         if (str = CoreCall(Q.CallSign)) then begin
             x := i;
             break;
          end;
@@ -4246,7 +4246,7 @@ begin
          end;
       end
       else if FNyp = nypNormal then begin
-         str := core + aQSO.DateStr + aQSO.BandStr + aQSO.ModeStr
+         str := core;
       end
       else if FNyp = nypActivityContest then begin
          if FAllPhone = True then begin

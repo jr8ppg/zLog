@@ -4850,6 +4850,7 @@ var
    bak_allphone: Boolean;
    bak_counthigher: Boolean;
    bak_coeff: Extended;
+   bak_nyp: TNypKind;
    S: string;
 
    function IsOldOtherExist(): Boolean;
@@ -4889,6 +4890,7 @@ begin
    bak_allphone := Log.AllPhone;
    bak_counthigher := Log.CountHigherPoints;
    bak_coeff := Log.ScoreCoeff;
+   bak_nyp := Log.Nyp;
 
    dmZLogGlobal.CreateLog();
 
@@ -4897,6 +4899,7 @@ begin
    Log.AllPhone := bak_allphone;
    Log.CountHigherPoints := bak_counthigher;
    Log.QsoList[0].Assign(Q); // contest info is set to current contest.
+   Log.Nyp := bak_nyp;
    Q.Free();
 
    Log.LoadFromFile(filename);
