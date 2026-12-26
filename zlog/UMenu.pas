@@ -47,6 +47,7 @@ type
     rbNYP: TRadioButton;
     rbJarlRtty: TRadioButton;
     rbBartgRtty: TRadioButton;
+    rbNYP2: TRadioButton;
       procedure FormCreate(Sender: TObject);
       procedure FormShow(Sender: TObject);
       procedure rbGeneralEnter(Sender: TObject);
@@ -57,7 +58,7 @@ type
       procedure OKButtonClick(Sender: TObject);
       procedure FormDestroy(Sender: TObject);
    private
-      FSelectContest: array[0..22] of TRadioButton;
+      FSelectContest: array[0..23] of TRadioButton;
       FCFGFileName: string;
       FSelectDlg: TSelectUserDefinedContest;
       FModernStyle: Boolean;
@@ -119,6 +120,7 @@ begin
    FSelectContest[20] := rbWAE;
    FSelectContest[21] := rbJarlRtty;
    FSelectContest[22] := rbBartgRtty;
+   FSelectContest[23] := rbNYP2;
 
    FSelectDlg := TSelectUserDefinedContest.Create(Self);
    FModernStyle := True;
@@ -312,7 +314,7 @@ begin
       end;
 
       // NYP
-      6: begin
+      6, 7: begin
          ScoreCoeffEdit.Enabled := False;
          radioSingleOp.Checked := True;
          ModeGroup.Controls[0].Enabled := True;    // MIX

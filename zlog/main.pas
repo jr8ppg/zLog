@@ -4850,6 +4850,7 @@ var
    bak_allphone: Boolean;
    bak_counthigher: Boolean;
    bak_coeff: Extended;
+   bak_nyp: TNypKind;
    S: string;
 
    function IsOldOtherExist(): Boolean;
@@ -4889,6 +4890,7 @@ begin
    bak_allphone := Log.AllPhone;
    bak_counthigher := Log.CountHigherPoints;
    bak_coeff := Log.ScoreCoeff;
+   bak_nyp := Log.Nyp;
 
    dmZLogGlobal.CreateLog();
 
@@ -4897,6 +4899,7 @@ begin
    Log.AllPhone := bak_allphone;
    Log.CountHigherPoints := bak_counthigher;
    Log.QsoList[0].Assign(Q); // contest info is set to current contest.
+   Log.Nyp := bak_nyp;
    Q.Free();
 
    Log.LoadFromFile(filename);
@@ -6804,7 +6807,7 @@ begin
    Q.Band := TextToBand(B.Text);
 
    if fLookupOtherBands = True then begin
-      strNumber := MyContest.SpaceBarProc(C.Text, N.Text, Q.Band);
+      strNumber := MyContest.SpaceBarProc(C.Text, N.Text, Q.Band, Q.Mode);
 
       // シリアルナンバータイプはNR自動補完無し
       if (MyContest.SerialType <> stNone) then begin
@@ -8476,6 +8479,11 @@ begin
       FileSave(Self);
    end;
 
+   if MyContest.SerialType <> stNone then begin
+      CurrentQSO.Serial := Log.GetCurrentSerial(CurrentQSO);
+      DispSerialNumber(CurrentQSO);
+   end;
+
    S := Format(TMainForm_Some_qsos_merged, [IntToStr(i)]);
    WriteStatusLine(S, True);
 
@@ -9021,6 +9029,7 @@ begin
       6: begin
          dmZLogGlobal.Load_CTYDAT(True);
          MyContest := TNYP.Create(Self, 'NEW YEAR PARTY', mode);
+         Log.Nyp := nypNormal;
       end;
 
       // DX pedi
@@ -9131,6 +9140,13 @@ begin
       22: begin
          dmZLogGlobal.Load_CTYDAT(False);
          MyContest := TBartgHfRTTY.Create(Self, 'BARTG HF RTTY', mode);
+      end;
+
+      // NYP2
+      23: begin
+         dmZLogGlobal.Load_CTYDAT(True);
+         MyContest := TNYP.Create(Self, 'NYP(rule2)', mode);
+         Log.Nyp := nypActivityContest;
       end;
    end;
 

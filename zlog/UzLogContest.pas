@@ -69,7 +69,7 @@ type
     FStateForm: TARRLDXMulti;
     FWantedList: TList<TWanted>;
 
-    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string; virtual;
+    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string; virtual;
     function GetUseUTC(): Boolean;
     procedure SetUseUTC(v: Boolean);
     function GetUseContestPeriod(): Boolean;
@@ -90,7 +90,7 @@ type
     procedure SetDefaultMessages(); virtual;
     procedure SetDefaultColumnWidths(); virtual;
 
-    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string; virtual; {called when space is pressed when Callsign Edit
+    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string; virtual; {called when space is pressed when Callsign Edit
                                       is in focus AND the callsign is not DUPE}
     procedure SetNrSent(aQSO: TQSO); virtual;
     procedure SetPoints(aQSO: TQSO); virtual; {Sets QSO.points according to band/mode}
@@ -167,7 +167,7 @@ type
 
   TFDContest = class(TContest)
   private
-    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string; override;
+    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string; override;
   public
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function QTHString(aQSO: TQSO): string; override;
@@ -175,7 +175,7 @@ type
 
   TSixDownContest = class(TContest)
   private
-    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string; override;
+    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string; override;
   public
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function QTHString(aQSO: TQSO): string; override;
@@ -214,7 +214,7 @@ type
   TIOTAContest = class(TContest)
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function QTHString(aQSO: TQSO): string; override;
-    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string; override;
+    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string; override;
     function GetNewMulti1(aQSO: TQSO): string; override;
     procedure SetDefaultMessages(); override;
   end;
@@ -222,6 +222,7 @@ type
   TARRL10Contest = class(TContest)
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function CheckWinSummary(aQSO : TQSO) : string; override;
+    function ADIF_ExchangeRX_FieldName : string; override;
     function GetNewMulti1(aQSO: TQSO): string; override;
   end;
 
@@ -235,6 +236,9 @@ type
   end;
 
   TNYP = class(TContest)
+  private
+    function DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string; override;
+  public
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
     function GetNewMulti1(aQSO: TQSO): string; override;
     function GetNewMulti2(aQSO: TQSO): string; override;
@@ -249,7 +253,7 @@ type
   public
     constructor Create(AOwner: TComponent; N : string; M: TContestMode; fJIDX: Boolean = False); reintroduce;
     destructor Destroy; override;
-    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string; override;
+    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string; override;
     procedure ShowMulti; override;
     function CheckWinSummary(aQSO : TQSO) : string; override;
     function ADIF_ExchangeRX_FieldName : string; override;
@@ -258,7 +262,7 @@ type
 
   TIARUContest = class(TContest)
     constructor Create(AOwner: TComponent; N : string; M: TContestMode); override;
-    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string; override;
+    function SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string; override;
     function ADIF_ExchangeRX_FieldName : string; override;
     function GetNewMulti1(aQSO: TQSO): string; override;
   end;
@@ -511,14 +515,14 @@ begin
    FScoreForm.UpdateData;
 end;
 
-function TContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string;
+function TContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string;
 var
    strNewNumber: string;
 begin
    FMultiFound := False;
 
    if {(strNumber = '') and} (FSameExchange = True) then begin
-      strNewNumber := DispExchangeOnOtherBands(strCallsign, b);
+      strNewNumber := DispExchangeOnOtherBands(strCallsign, b, m);
 
       if strNewNumber <> '' then begin
          FMultiFound := True;
@@ -770,7 +774,7 @@ begin
    end;
 end;
 
-function TContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string;
+function TContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string;
 var
    Q: TQSO;
 begin
@@ -1307,7 +1311,7 @@ begin
    end;
 end;
 
-function TFDContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string;
+function TFDContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string;
 var
    j: Integer;
    str: string;
@@ -1407,7 +1411,7 @@ begin
    end;
 end;
 
-function TSixDownContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand): string;
+function TSixDownContest.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string;
 var
    j: Integer;
    str: string;
@@ -1818,11 +1822,11 @@ begin
    Result := dmZLogGlobal.Settings._myiota;
 end;
 
-function TIOTAContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string;
+function TIOTAContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string;
 var
    Q: TQSO;
 begin
-   strNumber := inherited SpaceBarProc(strCallsign, strNumber, b);
+   strNumber := inherited SpaceBarProc(strCallsign, strNumber, b, m);
 
    Q := TQSO.Create();
    Q.Callsign := strCallsign;
@@ -1939,6 +1943,11 @@ begin
    Result := str;
 end;
 
+function TARRL10Contest.ADIF_ExchangeRX_FieldName: string;
+begin
+   Result := 'state';
+end;
+
 function TARRL10Contest.GetNewMulti1(aQSO: TQSO): string;
 begin
    if aQSO.NewMulti1 then
@@ -2024,7 +2033,7 @@ begin
    UseUTC := False;
    Log.AcceptDifferentMode := True;
 
-   FSameExchange := False;
+   FSameExchange := True;
    FSentStr := '$H';
 
    FBandLow := b19;
@@ -2065,6 +2074,20 @@ end;
 
 function TNYP.GetNewMulti2(aQSO: TQSO): string;
 begin
+   Result := '';
+end;
+
+function TNYP.DispExchangeOnOtherBands(strCallsign: string; aBand: TBand; aMode: TMode): string;
+var
+   j: Integer;
+begin
+   for j := 1 to Log.TotalQSO do begin
+      if (strCallsign = Log.QsoList[j].Callsign) and (aMode = Log.QsoList[j].Mode)  then begin
+         Result := Log.QsoList[j].NrRcvd;
+         Exit;
+      end;
+   end;
+
    Result := '';
 end;
 
@@ -2195,14 +2218,14 @@ begin
    inherited;
 end;
 
-function TCQWWContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string;
+function TCQWWContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string;
 var
    temp: string;
 begin
    temp := FMultiForm.GuessZone(strCallsign);
    Result := temp;
 
-   DispExchangeOnOtherBands(strCallsign, b);
+   DispExchangeOnOtherBands(strCallsign, b, m);
 end;
 
 procedure TCQWWContest.ShowMulti;
@@ -2289,11 +2312,11 @@ begin
    FColWidths[16] := 0;     // QSOID
 end;
 
-function TIARUContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand): string;
+function TIARUContest.SpaceBarProc(strCallsign: string; strNumber: string; b: TBand; m: TMode): string;
 var
    temp: string;
 begin
-   Result := inherited SpaceBarProc(strCallsign, strNumber, b);
+   Result := inherited SpaceBarProc(strCallsign, strNumber, b, m);
 
    if (FMultiFound = False) and (strNumber = '') then begin
       temp := FMultiForm.GuessZone(strCallsign);

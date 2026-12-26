@@ -25,6 +25,7 @@ type
   TExecuteAt = (eaBefore = 0, eaAfter);
   TWebUploadContest = ( wuAllja = 0, wu6d, wuFd, wuAcag, wuAacw, wuAaph, wuNyp, wuOther );
   TMultiKind = ( mkNone = 0, mkContinent );
+  TNypKind = ( nypNone = 0, nypNormal, nypActivityContest );
 
 type
   TPortAction = ( paNone = 0, paPtt, paKey, paAlwaysOn, paAlwaysOff, paHandshake );

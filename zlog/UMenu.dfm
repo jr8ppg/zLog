@@ -39,7 +39,6 @@ object MenuForm: TMenuForm
     Default = True
     TabOrder = 0
     OnClick = OKButtonClick
-    ExplicitTop = 233
   end
   object CancelButton: TButton
     Left = 481
@@ -51,7 +50,6 @@ object MenuForm: TMenuForm
     Caption = 'Cancel'
     ModalResult = 2
     TabOrder = 1
-    ExplicitTop = 233
   end
   object ContestGroup: TGroupBox
     Left = 8
@@ -61,7 +59,6 @@ object MenuForm: TMenuForm
     Anchors = [akLeft, akTop, akRight, akBottom]
     Caption = 'Contest'
     TabOrder = 2
-    ExplicitHeight = 250
     DesignSize = (
       291
       287)
@@ -131,7 +128,7 @@ object MenuForm: TMenuForm
       Width = 105
       Height = 17
       Caption = 'CQ WW'
-      TabOrder = 7
+      TabOrder = 8
       OnClick = SelectContestClick
     end
     object rbJIDXJA: TRadioButton
@@ -141,7 +138,7 @@ object MenuForm: TMenuForm
       Width = 57
       Height = 17
       Caption = 'JIDX'
-      TabOrder = 9
+      TabOrder = 10
       OnClick = SelectContestClick
     end
     object rbCQWPX: TRadioButton
@@ -151,7 +148,7 @@ object MenuForm: TMenuForm
       Width = 65
       Height = 17
       Caption = 'CQ WPX'
-      TabOrder = 8
+      TabOrder = 9
       OnClick = SelectContestClick
     end
     object rbPedi: TRadioButton
@@ -161,7 +158,7 @@ object MenuForm: TMenuForm
       Width = 73
       Height = 17
       Caption = 'DXpedition'
-      TabOrder = 14
+      TabOrder = 15
       OnClick = SelectContestClick
     end
     object rbJIDXDX: TRadioButton
@@ -171,7 +168,7 @@ object MenuForm: TMenuForm
       Width = 81
       Height = 17
       Caption = 'JIDX (DX)'
-      TabOrder = 10
+      TabOrder = 11
       Visible = False
       OnClick = SelectContestClick
     end
@@ -189,11 +186,10 @@ object MenuForm: TMenuForm
       Font.Name = #65325#65331' '#65328#12468#12471#12483#12463
       Font.Style = []
       ParentFont = False
-      TabOrder = 15
+      TabOrder = 16
       OnClick = SelectContestClick
       OnEnter = rbGeneralEnter
       OnExit = rbGeneralExit
-      ExplicitTop = 221
     end
     object rbARRLDX: TRadioButton
       Tag = 107
@@ -202,7 +198,7 @@ object MenuForm: TMenuForm
       Width = 113
       Height = 17
       Caption = 'ARRL DX (DX)'
-      TabOrder = 13
+      TabOrder = 14
       OnClick = SelectContestClick
     end
     object rbARRLW: TRadioButton
@@ -212,7 +208,7 @@ object MenuForm: TMenuForm
       Width = 113
       Height = 17
       Caption = 'ARRL DX (W/VE)'
-      TabOrder = 12
+      TabOrder = 13
       OnClick = SelectContestClick
     end
     object rbAPSprint: TRadioButton
@@ -222,7 +218,7 @@ object MenuForm: TMenuForm
       Width = 89
       Height = 17
       Caption = 'AP Sprint'
-      TabOrder = 11
+      TabOrder = 12
       OnClick = SelectContestClick
     end
     object rbJA0in: TRadioButton
@@ -252,7 +248,7 @@ object MenuForm: TMenuForm
       Width = 73
       Height = 17
       Caption = 'IARU HF'
-      TabOrder = 16
+      TabOrder = 17
       OnClick = SelectContestClick
     end
     object rbAllAsian: TRadioButton
@@ -262,7 +258,7 @@ object MenuForm: TMenuForm
       Width = 133
       Height = 17
       Caption = 'All Asian DX (Asia)'
-      TabOrder = 17
+      TabOrder = 18
       OnClick = SelectContestClick
     end
     object rbIOTA: TRadioButton
@@ -272,7 +268,7 @@ object MenuForm: TMenuForm
       Width = 57
       Height = 17
       Caption = 'IOTA'
-      TabOrder = 18
+      TabOrder = 19
       OnClick = SelectContestClick
     end
     object rbARRL10: TRadioButton
@@ -282,7 +278,7 @@ object MenuForm: TMenuForm
       Width = 89
       Height = 17
       Caption = 'ARRL 10 m'
-      TabOrder = 19
+      TabOrder = 20
       OnClick = SelectContestClick
     end
     object rbWAE: TRadioButton
@@ -292,7 +288,7 @@ object MenuForm: TMenuForm
       Width = 113
       Height = 17
       Caption = 'WAEDC (DX)'
-      TabOrder = 20
+      TabOrder = 21
       OnClick = SelectContestClick
     end
     object rbNYP: TRadioButton
@@ -312,7 +308,7 @@ object MenuForm: TMenuForm
       Width = 141
       Height = 17
       Caption = 'JARL World Wide RTTY'
-      TabOrder = 21
+      TabOrder = 22
       OnClick = SelectContestClick
     end
     object rbBartgRtty: TRadioButton
@@ -322,7 +318,17 @@ object MenuForm: TMenuForm
       Width = 141
       Height = 17
       Caption = 'BARTG HF RTTY'
-      TabOrder = 22
+      TabOrder = 23
+      OnClick = SelectContestClick
+    end
+    object rbNYP2: TRadioButton
+      Tag = 7
+      Left = 8
+      Top = 128
+      Width = 122
+      Height = 17
+      Caption = 'NYP(rule2)'
+      TabOrder = 7
       OnClick = SelectContestClick
     end
   end
