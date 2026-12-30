@@ -1,4 +1,4 @@
-![Image](https://img.shields.io/badge/Delphi-12.1-brightgreen)
+![Image](https://img.shields.io/badge/Delphi-13-brightgreen)
 ![image](https://img.shields.io/github/v/release/jr8ppg/zLog?include_prereleases)
 ![image](https://img.shields.io/github/license/jr8ppg/zLog)
 # zLog 令和 Edition
@@ -6,7 +6,7 @@
 Amateur Radio Contest Logging Program
 
 # Dependency
-Delphi 12.1
+Delphi 13
 
 # Requirement
 Windows 11(64bit)
@@ -30,46 +30,45 @@ zLog for Windowsは元東京大学アマチュア無線部JA1ZLOの横林洋平�
 https://zlog.org/
 
 ------
-# Delphi 12.1 Community Editionでのビルド方法
+# Delphi 13 Community Editionでのビルド方法
 
 1. TeeChart Standard（Delphi付属）のインストール
    - Delphiインストール時に指定するか、インストール後にウェルカムページ内の「機能拡張」－「プラットフォーム＆拡張マネージャ」よりインストール。（「RAD Studio 追加オプション」ウインドウの「追加オプション」タブ内にある「TeeChart Standard」をチェックON）
-
-2. Delphi CE 12.1 Patch 1 1.0 のインストール
-   - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「Delphi CE 12.1 Patch 1 1.0」を選択し、「インストール」ボタンをクリック。
-   - 後は画面の指示に従ってインストールする。
      
-3. ICS for VCL for Delphi 9.3 のインストール
+2. ICS for VCL for Delphi 9.7 のインストール
    - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「ICS for VCL for Delphi 9.3」を選択し、「インストール」ボタンをクリック。
+   - 「GetItパッケージマネージャ」ウインドウで「ICS for VCL for Delphi 9.7」を選択し、「インストール」ボタンをクリック。
    - 後は画面の指示に従ってインストールする。
 
-4. VCL Translation Support のインストール
+3. VCL Translation Support のインストール
    - ウェルカムページの「GetItからアドオンを取得する」をクリック。
-   - 「GetItパッケージマネージャ」ウインドウで「VCL Translation Support 23.0.51961.7529」を選択し、「インストール」ボタンをクリック。
+   - 「GetItパッケージマネージャ」ウインドウで「VCL Translation Support 37.0.57242.3601」を選択し、「インストール」ボタンをクリック。
    - 後は画面の指示に従ってインストールする。
 
-5. JEDI Code Library とJEDI Visual Component Library のインストール
+4. JEDI Code Library とJEDI Visual Component Library のインストール
 
    - Community Editionからdcc32.exeが除かれたためGetItからはインストールできません。
    - 次のページの手順で手作業でインストールする必要があります。かなり面倒です。  
    https://github.com/jr8ppg/zLog/wiki/Delphi12-Community-Ed.%E3%81%A7%E3%81%AEJEDI-JCL-JVCL%E3%81%AE%E3%82%A4%E3%83%B3%E3%82%B9%E3%83%88%E3%83%BC%E3%83%AB%E6%96%B9%E6%B3%95
-   
-6. zlog_requires のインストール
 
-   - 今回Delphi12向けに変更があります。また、新たにTSunTimeコンポーネントを追加しました。
+5. RC.EXEの準備
+   - Delphi13よりMicrosoftのリソース・コンパイラのRC.EXEが同梱されなくなりました。
+   - Delphi12のbinフォルダ(C:\Program Files (x86)\Embarcadero\Studio\23.0\bin\rc.exe)より救出するか、Windows SDKをインストールしてRC.EXEをDelphi13のbinフォルダ(C:\Program Files (x86)\Embarcadero\Studio\37.0\bin\)にコピーして下さい。
+   - Windows11用 Windows SDKの取得先→ [https://learn.microsoft.com/ja-jp/windows/apps/windows-sdk/](https://learn.microsoft.com/ja-jp/windows/apps/windows-sdk/downloads)
+     
+7. zlog_requires のインストール
+
    - VCLフォルダのzlog_requires.dpkを開き、32ビットを選択しビルド→インストール。
    - 次に64ビットを選択しビルド。
    - ツール－オプション－言語－Delphiでライブラリのライブラリパスに VCLフォルダ\\$(Platform)\\Release を追加。32ビットと64ビットの両方に設定する。
       - ライブラリパス 例「C:\\github\\zLog\VCL\\$(Platform)\\Release」
       - デバッグ用DCUパス 例「C:\\github\\zLog\VCL\\$(Platform)\\Debug」
-7. zlogフォルダのzlog_project.groupprojを開く
-8. 「プロジェクト」－「Languages」－「Update Localized Projects」をクリック
-9. プロジェクトウインドウのzlog.exeを右クリックし「ビルド」をクリック
-10. プロジェクトウインドウのzlog.JPNを右クリックし「ビルド」をクリック
-11. 完成
-12. Release/Debug又はWin64/Win32を切り替えた際は、8.から順に再度行う。
+8. zlogフォルダのzlog_project.groupprojを開く
+9. 「プロジェクト」－「言語」－「ローカライズ済みプロジェクトの更新」をクリック
+10. プロジェクトウインドウのzlog.exeを右クリックし「ビルド」をクリック
+11. プロジェクトウインドウのzlog.JPNを右クリックし「ビルド」をクリック
+12. 完成
+13. Release/Debug又はWin64/Win32を切り替えた際は、8.から順に再度行う。
 
 ## オリジナルからの変更点
 
@@ -79,8 +78,7 @@ https://zlog.org/
 4. FT-2000,ICOMのカタログ機種を追加
 5. RIGコントロールのCOMポートをCOM1～COM20まで拡張
 6. RIGコントロールの通信速度を設定可能に
-7. パドル処理廃止
-8. など
+7. など
 
 ## 動作確認済みWindows
 
@@ -93,6 +91,8 @@ https://zlog.org/
 * 6m&DOWNコンテスト
 * フィールドデイコンテスト
 * 全市全郡コンテスト
+* JARL World Wide RTTYコンテスト
+* ALL ASIA(CW/PH)コンテスト
 * ALL JA8コンテスト(allja8.cfg)
 * 東京UHFコンテスト(tokyo_uhf.cfg)
 * ALL JA0コンテスト
@@ -112,7 +112,7 @@ https://zlog.org/
 ## 動作確認済み無線機
 
 ### ICOM
-* IC-706mkII,IC-756PRO,IC-756PRO2,IC-7100,IC-7200,IC-7300,IC-705,IC-905,IC-7851他
+* IC-706mkII,IC-756PRO,IC-756PRO2,IC-7100,IC-7110,IC-7200,IC-7300,IC-705,IC-905,IC-7760,IC-7851他
 ### KENWOOD
 * TS-690/TS-570
 * TS-2000,TS-590,TS-890,TS-990
@@ -120,7 +120,7 @@ https://zlog.org/
 * FT-2000/FT-950/FT-450/FTDX-3000,FTDX-5000,FTDX-9000,FTDX-101,FTDX-10
 * FT-920
 * FT-1000MP
-* FT-991,FT-710
+* FT-991,FT-710,FTX-1
 * FT-847,FT-817
 
 など
@@ -130,7 +130,7 @@ https://use.zlog.org/manual/%E3%83%AA%E3%82%B0%E3%82%B3%E3%83%B3%E3%83%88%E3%83%
 
 ## 第三者著作権情報
 
-* ICS - Internet Component Suite - V9.3 - Delphi 7 to RAD Studio 12
+* ICS - Internet Component Suite - V9.7 - Delphi 7 to RAD Studio 13
 ```
 This product includes software developed by François PIETTE
 Copyright (C) 1997-2024 by François PIETTE
